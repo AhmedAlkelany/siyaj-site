@@ -1,27 +1,23 @@
 {
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
-    "versionName":  "2.0.1",
-    "versionCode":  2,
+    "versionName":  "2.0.2",
+    "versionCode":  3,
     "minSupportedCode":  1,
     "releaseDate":  "2026-12-06",
     "sizeMb":  "71.7 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "1d3e4385b695180cda9a1cc6fccbb683615aaba016dc4e3728631d92ab59650d",
+    "sha256":  "81a9d9e827a60fd5597f0a63b963289e01390eb8f52b41fa1f1b071a6095e464",
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [
-                        "Personal SIEM \u0026 App AI Guard for WhatsApp, Facebook, Messenger, Instagram, Telegram, Gmail \u0026 SMS",
-                        "Full Device Storage Scanner with Magic Bytes signature inspection \u0026 VirusTotal SHA-256 verification",
-                        "Cloud Zero-Click Safe View sandbox for inspecting suspicious links \u0026 hidden redirects",
-                        "Active Defense Canary Traps, Community Threat Radar, Clipboard Anti-Clipper \u0026 Remote Family Guardian",
-                        "On-device Siyaj-ML phishing engine with Firebase ID Token secured API proxy"
+                        "Fixed Link Guard allowlist for official Siyaj updates \u0026 reduced false positives",
+                        "Redesigned Home screen with a dedicated QR scanner box \u0026 unified Scan Hub (Apps + Files + Safe View)",
+                        "Dynamic version checking for updates \u0026 faster Safe View screenshots with instant refresh"
                     ],
     "changelogAr":  [
-                        "مركز Personal SIEM وربط التطبيقات بـ Siyaj AI (واتساب، فيسبوك، ماسنجر، إنستجرام، تيليجرام، Gmail وSMS)",
-                        "الفحص الشامل لملفات الهاتف بالبصمة الداخلية (Magic Bytes) والتحقق من بصمة SHA-256 على VirusTotal",
-                        "غرفة العزل السحابية (Zero-Click Safe View) لفحص الروابط المشبوهة والتحويلات المخفية بدون فتحها",
-                        "روابط الطُعم Canary Traps، شبكة المناعة الجماعية، درع الحافظة، ودرع العائلة عن بُعد",
-                        "محرك Siyaj-ML المحلي وتأمين البروكسي السحابي بتوكن Firebase"
+                        "إصلاح درع الروابط لاستثناء تحديثات سياج الرسمية ومنع الإنذارات الكاذبة",
+                        "إعادة تصميم الشاشة الرئيسية مع مربع QR مستقل وتبويب الفاحص الشامل (تطبيقات + ملفات + غرفة العزل)",
+                        "إصلاح فحص الإصدار التلقائي وتسريع لقطة الشاشة في غرفة العزل مع زر تحديث فوري"
                     ]
 }

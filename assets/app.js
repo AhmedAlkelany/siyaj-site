@@ -26,6 +26,7 @@ let ownerLabMode = false;
 let isRegister = false;
 let activeGalleryCat = "all";
 let activeAiMode = "general";
+let chatStarted = false;
 let versionData = null;
 
 const I18N = {
@@ -108,7 +109,7 @@ const FEATURES = [
   { icon: "&#128373;", ar: ["روابط الطُعم وبيانات CSI", "أنشئ روابط طُعم محايدة لتتبع محاولات التجسس أو التصيد وجمع الأدلة الرقمية في لوحة واحدة.", "يسجل وقت الزيارة، عنوان IP الحقيقي، الدولة، مزوّد الإنترنت (ISP)، رقم ASN، ونوع الجهاز والمتصفح."], en: ["Canary Traps & CSI Intel", "Create neutral decoy links to trace unauthorized access attempts and collect forensic artifacts.", "Logs timestamp, real visitor IP, geolocation, ISP, ASN, device type, and bot status in real time."] },
   { icon: "&#128222;", ar: ["كاشف المتصل والخطوط الساخنة", "ابحث بالأرقام العادية، الخطوط الساخنة (مثل 19623)، أو بالاسم مباشرة مع دعم الأرقام العربية.", "يتصل بقاعدة بيانات SQL على Cloudflare D1 مع إمكانية الإبلاغ المجتمعي عن أرقام النصب."], en: ["Caller ID & Directory", "Look up mobile numbers, short hotlines, or search directly by entity name with Arabic/English digit support.", "Powered by Cloudflare D1 SQL directory with community spam reporting and verification tags."] },
   { icon: "&#9993;", ar: ["البريد المؤقت وفحص التسريبات", "تحقق من تسريب بريدك الإلكتروني وأنشئ بريداً مؤقتاً فورياً للتسجيل الآمن في المواقع.", "يفحص قواعد تسريبات البيانات ويدير صناديق بريد مؤقتة مع تبديل تلقائي وحفظ مستمر لمزوّد الخدمة."], en: ["Temp Mail & Breach Check", "Check if your email appeared in known data breaches and generate disposable inboxes in one tap.", "Queries breach intelligence APIs and persists disposable provider tokens with automatic failover."] },
-  { icon: "&#10024;", ar: ["مساعد سياج الذكي (Siyaj AI)", "مساعد تقني وبرمجي وأمني متكامل يجاوب على أسئلتك، يحلل الروابط والرسائل المشبوهة، ويقدم خطوات استجابة فورية.", "يعمل عبر التحقق السحابي المؤمّن بتوكن Firebase مع أوضاع تحليل متخصصة وأسئلة سريعة جاهزة."], en: ["Siyaj AI Assistant", "Versatile cybersecurity, programming, and technical AI assistant for link/message analysis and instant guidance.", "Authenticates via Firebase ID tokens on Cloudflare Worker with specialized analysis modes and quick prompts."] }
+  { icon: "&#10024;", ar: ["\u0645\u0633\u0627\u0639\u062F \u0633\u064A\u0627\u062C \u0627\u0644\u0630\u0643\u064A (Siyaj AI)", "\u0645\u0633\u0627\u0639\u062F \u062A\u0642\u0646\u064A \u0648\u0628\u0631\u0645\u062C\u064A \u0648\u0623\u0645\u0646\u064A \u0645\u062A\u0643\u0627\u0645\u0644 \u064A\u062C\u0627\u0648\u0628 \u0639\u0644\u0649 \u0623\u0633\u0626\u0644\u062A\u0643 \u0648\u064A\u062D\u0644\u0644 \u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0648\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u0634\u0628\u0648\u0647\u0629.", "\u064A\u0639\u0645\u0644 \u0639\u0628\u0631 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u0633\u062D\u0627\u0628\u064A \u0628\u062A\u0648\u0643\u0646 Firebase \u0645\u0639 \u0623\u0648\u0636\u0627\u0639 \u062A\u062D\u0644\u064A\u0644 \u0645\u062A\u062E\u0635\u0635\u0629 \u0648\u0623\u0633\u0626\u0644\u0629 \u0633\u0631\u064A\u0639\u0629."], en: ["Siyaj AI Assistant", "Versatile cybersecurity, programming, and technical AI assistant for link/message analysis and instant guidance.", "Authenticates via Firebase ID tokens on Cloudflare Worker with specialized modes and quick prompts."] }
 ];
 
 const GALLERY = [
@@ -119,7 +120,7 @@ const GALLERY = [
   { id: 5, cat: "links", file: "assets/screenshots/shot-5.png", ar: ["روابط الطُعم وبيانات ISP", "تتبع الزيارات واستخراج IP و ISP و ASN للتحقيق"], en: ["Canary Traps & ISP Intel", "Forensic visitor logs with IP, ISP, and ASN"] },
   { id: 6, cat: "ai", file: "assets/screenshots/shot-6.png", ar: ["كاشف المتصل والخطوط الساخنة", "البحث بالرقم أو الخط الساخن أو الاسم مباشرة"], en: ["Caller ID & Hotlines", "Search by phone number, hotline, or name"] },
   { id: 7, cat: "ai", file: "assets/screenshots/shot-7.png", ar: ["مساعد سياج الذكي (AI)", "تحليل التهديدات والأسئلة التقنية والبرمجية"], en: ["Siyaj AI Assistant", "Cybersecurity analysis, coding, and quick chat"] },
-  { id: 8, cat: "account", file: "assets/screenshots/shot-8.png", ar: ["الحساب، الخصوصية وإعدادات الدروع", "إدارة الدروع الحية، اللغة، وإعدادات الخصوصية والأمان"], en: ["Account, Privacy & Shields", "Manage active shields, language, and privacy controls"] }
+  { id: 8, cat: "account", file: "assets/screenshots/shot-8.png", ar: ["\u0627\u0644\u062D\u0633\u0627\u0628\u060C \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629 \u0648\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062F\u0631\u0648\u0639", "\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062F\u0631\u0648\u0639 \u0627\u0644\u062D\u064A\u0629\u060C \u0627\u0644\u0644\u063A\u0629\u060C \u0648\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629 \u0648\u0627\u0644\u0623\u0645\u0627\u0646"], en: ["Account, Privacy & Shields", "Manage active shields, language, and privacy controls"] }
 ];
 
 const VIDEOS = [
@@ -281,8 +282,9 @@ function renderAiControls() {
   $("aiAddons").innerHTML = modes.map(([k, l]) => `<button type="button" class="chip ${activeAiMode === k ? "active" : ""}" style="padding:4px 10px;font-size:.74rem" data-m="${k}">${l}</button>`).join("");
   $("aiAddons").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { activeAiMode = b.dataset.m; ownerLabMode = (activeAiMode === "lab"); $("ownerLabToggle").checked = ownerLabMode; renderAiControls(); }));
   const quicks = lang === "ar"
-    ? ["إزاي شغال درع الملفات و EICAR؟", "شرح تحقيق CSI وروابط الطُعم", "إزاي أفعل حارس المتصفحات و VPN؟", "اكتب سكربت بايثون لفحص بورتات"]
-    : ["How does EICAR File Defender work?", "Explain CSI & Canary Traps", "How to enable Browser Guard & VPN?", "Write a Python port check script"];
+    ? ["\u0625\u0632\u0627\u064A \u0634\u063A\u0627\u0644 \u062F\u0631\u0639 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0648 EICAR\u061F", "\u0634\u0631\u062D \u062A\u062D\u0642\u064A\u0642 CSI \u0648\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0637\u064F\u0639\u0645", "\u0625\u0632\u0627\u064A \u0623\u0641\u0639\u0644 \u062D\u0627\u0631\u0633 \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u0627\u062A \u0648 VPN\u061F"]
+    : ["How does EICAR File Defender work?", "Explain CSI & Canary Traps", "How to enable Browser Guard & VPN?"];
+  $("aiQuick").style.display = chatStarted ? "none" : "flex";
   $("aiQuick").innerHTML = quicks.map((q) => `<button type="button" class="q-chip">${q}</button>`).join("");
   $("aiQuick").querySelectorAll(".q-chip").forEach((b) => b.addEventListener("click", () => sendAiMessage(b.textContent)));
   $("aiModeStatus").textContent = currentUser ? (isOwner && ownerLabMode ? "Owner AI Lab Active" : (lang === "ar" ? "متصل بمحرك سياج السحابي" : "Connected to Siyaj Cloud AI")) : (lang === "ar" ? "وضع الدليل السريع (سجّل للذكاء الكامل)" : "Quick Guide Mode (Sign in for full AI)");
@@ -309,6 +311,8 @@ async function sendAiMessage(customText) {
   const input = $("aiInput");
   const text = (customText || input.value || "").trim();
   if (!text) return;
+  chatStarted = true;
+  $("aiQuick").style.display = "none";
   input.value = "";
   appendMsg("user", text);
   if (!currentUser) {
@@ -352,7 +356,9 @@ $("closeMediaBtn").addEventListener("click", closeAllPanels);
 $("overlay").addEventListener("click", closeAllPanels);
 $("ownerLabToggle").addEventListener("change", (e) => { ownerLabMode = e.target.checked; activeAiMode = ownerLabMode ? "lab" : "general"; renderAiControls(); });
 $("aiFab").addEventListener("click", () => $("aiPanel").classList.toggle("open"));
-$("closeAiBtn").addEventListener("click", () => $("aiPanel").classList.remove("open"));
+$("closeAiBtn").addEventListener("click", () => { $("aiPanel").classList.remove("open"); $("aiPanel").classList.remove("expanded"); });
+$("expandAiBtn").addEventListener("click", () => $("aiPanel").classList.toggle("expanded"));
+$("aiInput").addEventListener("input", () => { if ($("aiInput").value.trim().length > 0) $("aiQuick").style.display = "none"; else if (!chatStarted) $("aiQuick").style.display = "flex"; });
 $("heroAiBtn").addEventListener("click", () => $("aiPanel").classList.add("open"));
 $("drawerOpenAiBtn").addEventListener("click", () => { closeAllPanels(); $("aiPanel").classList.add("open"); });
 $("csiAskBtn").addEventListener("click", () => { activeAiMode = "csi"; renderAiControls(); $("aiPanel").classList.add("open"); sendAiMessage(lang === "ar" ? "اشرح لي خطوات تحقيق CSI وروابط الطُعم في سياج" : "Explain CSI investigation and Canary Traps in Siyaj"); });

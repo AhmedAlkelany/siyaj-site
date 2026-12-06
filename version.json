@@ -1,23 +1,23 @@
 {
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
-    "versionName":  "2.0.2",
-    "versionCode":  3,
+    "versionName":  "2.1.0",
+    "versionCode":  4,
     "minSupportedCode":  1,
     "releaseDate":  "2026-12-06",
-    "sizeMb":  "71.7 MB",
+    "sizeMb":  "72 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "81a9d9e827a60fd5597f0a63b963289e01390eb8f52b41fa1f1b071a6095e464",
+    "sha256":  "e549c787b72642b6c27f8caf9add057e75b3385cfbe502e0b1987d68648e2042",
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [
-                        "Fixed Link Guard allowlist for official Siyaj updates \u0026 reduced false positives",
-                        "Redesigned Home screen with a dedicated QR scanner box \u0026 unified Scan Hub (Apps + Files + Safe View)",
-                        "Dynamic version checking for updates \u0026 faster Safe View screenshots with instant refresh"
+                        "Added SQL-backed Caller ID lookup with optional external API support",
+                        "Grouped Canary Traps \u0026 Temp Mail under Stealth \u0026 Alias with quick random alias generator",
+                        "Enabled FLAG_SECURE anti-screenshot/recording, independent assistant scroll \u0026 site SEO"
                     ],
     "changelogAr":  [
-                        "إصلاح درع الروابط لاستثناء تحديثات سياج الرسمية ومنع الإنذارات الكاذبة",
-                        "إعادة تصميم الشاشة الرئيسية مع مربع QR مستقل وتبويب الفاحص الشامل (تطبيقات + ملفات + غرفة العزل)",
-                        "إصلاح فحص الإصدار التلقائي وتسريع لقطة الشاشة في غرفة العزل مع زر تحديث فوري"
+                        "إضافة كاشف هوية الأرقام المدعوم بقاعدة بيانات SQL وجاهزية الربط الخارجي",
+                        "دمج روابط الطُعم والإيميل المؤقت تحت درع التخفي والهوية مع مولّد هوية عشوائية",
+                        "منع التقاط وتسجيل الشاشة (FLAG_SECURE)، فصل سكرول المساعد، وتحسين SEO الموقع"
                     ]
 }

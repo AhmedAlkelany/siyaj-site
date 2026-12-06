@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siyaj Web Portal — بوابة الفحص وتسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050914;
+      --surface: #0b1224;
+      --surface-2: #111b33;
+      --border: rgba(148, 163, 184, 0.16);
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --crimson: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(900px 480px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(760px 460px at 90% 5%, rgba(245, 158, 11, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    html[dir="ltr"] body { font-family: 'Inter', 'Cairo', system-ui, sans-serif; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5, 9, 20, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--text); font-weight: 900; font-size: 18px;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+      display: grid; place-items: center; font-size: 18px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: 13px; font-family: inherit;
+      text-decoration: none; transition: 0.18s;
+    }
+    .btn-ghost:hover { background: rgba(56, 189, 248, 0.14); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.12); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: 13px; font-family: inherit;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Auth Box */
+    .auth-wrap { max-width: 440px; margin: 48px auto; }
+    .auth-wrap h1 { font-size: 24px; font-weight: 900; margin-bottom: 6px; text-align: center; }
+    .auth-wrap .sub { color: var(--muted); font-size: 13.5px; text-align: center; margin-bottom: 22px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
+    .input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: #060b16; border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; font-family: inherit; outline: none;
+    }
+    .input:focus { border-color: var(--cyan); }
+    .btn-primary {
+      width: 100%; padding: 12px 16px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04101a; font-weight: 900; font-size: 14.5px;
+      cursor: pointer; font-family: inherit; transition: 0.18s;
+    }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-google {
+      width: 100%; padding: 11px 16px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05); color: var(--text);
+      border: 1px solid var(--border); font-weight: 700; font-size: 14px;
+      cursor: pointer; font-family: inherit; margin-top: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-google:hover { background: rgba(255, 255, 255, 0.1); }
+    .auth-links {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; font-size: 12.5px; color: var(--muted);
+    }
+    .link-btn {
+      background: none; border: none; color: var(--cyan);
+      cursor: pointer; font-weight: 700; font-family: inherit; font-size: 12.5px;
+    }
+    .msg {
+      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 700; display: none;
+    }
+    .msg.err { display: block; background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .msg.ok { display: block; background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    /* Portal Dashboard */
+    .portal-wrap { margin: 28px auto 60px; display: none; }
+    .user-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; padding: 14px 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    }
+    .tabs {
+      display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 12px; cursor: pointer;
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); font-weight: 800; font-size: 14px; font-family: inherit;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.14); color: var(--cyan);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .scan-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .scan-row .input { flex: 1; min-width: 240px; direction: ltr; text-align: left; }
+    .scan-row .btn-primary { width: auto; min-width: 150px; }
+
+    .result-box {
+      margin-top: 18px; padding: 18px; border-radius: 16px;
+      background: #060b16; border: 1px solid var(--border); display: none;
+    }
+    .badge-status {
+      display: inline-block; padding: 5px 12px; border-radius: 999px;
+      font-weight: 900; font-size: 12.5px; margin-bottom: 10px;
+    }
+    .b-safe { background: rgba(16, 185, 129, 0.16); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .b-warn { background: rgba(245, 158, 11, 0.16); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-danger { background: rgba(239, 68, 68, 0.16); color: var(--crimson); border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .kv-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px; margin-top: 12px;
+    }
+    .kv {
+      background: var(--surface); padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 12.5px;
+    }
+    .kv span { display: block; color: var(--muted); font-size: 11px; }
+    .kv strong { font-family: 'JetBrains Mono', monospace; word-break: break-all; }
+    .warn-list { margin-top: 12px; padding-inline-start: 18px; color: #fcd34d; font-size: 13px; }
+    .breach-chip {
+      display: inline-block; margin: 4px; padding: 5px 10px; border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5; font-size: 12px; font-weight: 700;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="/">
+        <div class="brand-icon">🛡️</div>
+        <span data-ar="بوابة سياج" data-en="Siyaj Web Portal">بوابة سياج</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn-ghost" href="/" data-ar="الموقع الرئيسي" data-en="Main Site">الموقع الرئيسي</a>
+        <button class="btn-ghost" id="langToggle">English</button>
+        <button class="btn-danger hidden" id="logoutBtn" data-ar="تسجيل الخروج" data-en="Sign Out">تسجيل الخروج</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Auth Section -->
+    <section id="authSection" class="auth-wrap">
+      <div class="card">
+        <h1 id="authTitle" data-ar="تسجيل الدخول إلى سياج" data-en="Sign In to Siyaj">تسجيل الدخول إلى سياج</h1>
+        <p class="sub" data-ar="سجّل دخولك لاستخدام فاحص الروابط وفاحص تسريبات الإيميلات مجاناً." data-en="Sign in to access Siyaj URL Sandbox & Email Breach Checker for free.">سجّل دخولك لاستخدام فاحص الروابط وفاحص تسريبات الإيميلات مجاناً.</p>
+
+        <div class="field">
+          <label data-ar="البريد الإلكتروني" data-en="Email Address">البريد الإلكتروني</label>
+          <input type="email" id="emailInput" class="input" placeholder="name@example.com" dir="ltr" />
+        </div>
+        <div class="field">
+          <label data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
+          <input type="password" id="passInput" class="input" placeholder="••••••••" dir="ltr" />
+        </div>
+
+        <button class="btn-primary" id="emailAuthBtn" data-ar="تسجيل الدخول بالبريد" data-en="Sign In with Email">تسجيل الدخول بالبريد</button>
+        <button class="btn-google" id="googleAuthBtn">
+          <span>G</span>
+          <span data-ar="الدخول بحساب Google" data-en="Continue with Google">الدخول بحساب Google</span>
+        </button>
+
+        <div class="auth-links">
+          <button class="link-btn" id="toggleModeBtn" data-ar="إنشاء حساب جديد" data-en="Create New Account">إنشاء حساب جديد</button>
+          <button class="link-btn" id="resetPassBtn" data-ar="نسيت كلمة المرور؟" data-en="Forgot Password?">نسيت كلمة المرور؟</button>
+        </div>
+
+        <div id="authMsg" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Portal Dashboard -->
+    <section id="portalSection" class="portal-wrap">
+      <div class="user-bar">
+        <div>
+          <div style="font-size:12px;color:var(--muted)" data-ar="مرحباً بك في بوابة الفحص الآمن" data-en="Welcome to Siyaj Security Portal">مرحباً بك في بوابة الفحص الآمن</div>
+          <strong id="userEmailLabel" style="color:var(--cyan);font-family:'JetBrains Mono',monospace;"></strong>
+        </div>
+        <a class="btn-ghost" href="/#download" data-ar="تحميل تطبيق الأندرويد" data-en="Download Android App">تحميل تطبيق الأندرويد</a>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabUrl" data-ar="🔍 فاحص الروابط (Safe View + VT)" data-en="🔍 URL Scanner (Safe View + VT)">🔍 فاحص الروابط (Safe View + VT)</button>
+        <button class="tab-btn" id="tabBreach" data-ar="📧 فاحص تسريبات الإيميلات" data-en="📧 Email Breach Checker">📧 فاحص تسريبات الإيميلات</button>
+      </div>
+
+      <!-- URL Scanner Panel -->
+      <div id="urlPanel" class="card">
+        <h2 style="font-size:18px;font-weight:800;" data-ar="فحص الروابط المشبوهة في غرفة العزل السحابية" data-en="Zero-Click Cloud URL Sandbox & VirusTotal">فحص الروابط المشبوهة في غرفة العزل السحابية</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px;" data-ar="يكشف التحويلات المخفية، صفحات التصيد، وحقول سرقة كلمات المرور ويفحص الرابط على VirusTotal." data-en="Detects hidden redirects, phishing forms, malware downloads, and checks VirusTotal.">يكشف التحويلات المخفية، صفحات التصيد، وحقول سرقة كلمات المرور ويفحص الرابط على VirusTotal.</p>
+
+        <div class="scan-row">
+          <input type="url" id="urlInput" class="input" placeholder="https://example.com" />
+          <button class="btn-primary" id="scanUrlBtn" data-ar="فحص الرابط الآن" data-en="Scan URL Now">فحص الرابط الآن</button>
+        </div>
+        <div id="urlResult" class="result-box"></div>
+      </div>
+
+      <!-- Email Breach Panel -->
+      <div id="breachPanel" class="card hidden">
+        <h2 style="font-size:18px;font-weight:800;" data-ar="فحص تسريبات البريد الإلكتروني" data-en="Email Data Breach Check">فحص تسريبات البريد الإلكتروني</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:4px;" data-ar="تحقق مما إذا كان بريدك الإلكتروني قد ظهر في أي تسريب بيانات عالمي." data-en="Check if your email address appeared in known public data breaches.">تحقق مما إذا كان بريدك الإلكتروني قد ظهر في أي تسريب بيانات عالمي.</p>
+
+        <div class="scan-row">
+          <input type="email" id="breachEmailInput" class="input" placeholder="you@example.com" />
+          <button class="btn-primary" id="scanBreachBtn" data-ar="فحص البريد الآن" data-en="Check Email Now">فحص البريد الآن</button>
+        </div>
+        <div id="breachResult" class="result-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signInWithPopup,
+      GoogleAuthProvider,
+      sendPasswordResetEmail,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const WORKER_BASE = "https://siyaj-api-proxy.ahmdalkylany669.workers.dev";
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1IqHim31u1HOiJU3iIz2Gezi9PhA9930",
+      authDomain: "siyaj-87868.firebaseapp.com",
+      projectId: "siyaj-87868",
+      storageBucket: "siyaj-87868.firebasestorage.app",
+      messagingSenderId: "128027917065",
+      appId: "1:128027917065:web:800effce7cb3963236b1d8",
+      measurementId: "G-7J2V6D5NK2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let isAr = true;
+    let isRegisterMode = false;
+    let currentUser = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function applyLang() {
+      document.documentElement.lang = isAr ? "ar" : "en";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+      $("langToggle").textContent = isAr ? "English" : "العربية";
+      document.querySelectorAll("[data-ar]").forEach((el) => {
+        el.textContent = isAr ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+      });
+      updateAuthModeUI();
+    }
+
+    function updateAuthModeUI() {
+      if (isRegisterMode) {
+        $("authTitle").textContent = isAr ? "إنشاء حساب جديد في سياج" : "Create Siyaj Account";
+        $("emailAuthBtn").textContent = isAr ? "إنشاء الحساب" : "Create Account";
+        $("toggleModeBtn").textContent = isAr ? "لديك حساب؟ تسجيل الدخول" : "Have an account? Sign In";
+      } else {
+        $("authTitle").textContent = isAr ? "تسجيل الدخول إلى سياج" : "Sign In to Siyaj";
+        $("emailAuthBtn").textContent = isAr ? "تسجيل الدخول بالبريد" : "Sign In with Email";
+        $("toggleModeBtn").textContent = isAr ? "إنشاء حساب جديد" : "Create New Account";
+      }
+    }
+
+    function showAuthMsg(text, isOk = false) {
+      const box = $("authMsg");
+      box.textContent = text;
+      box.className = "msg " + (isOk ? "ok" : "err");
+    }
+
+    $("langToggle").addEventListener("click", () => {
+      isAr = !isAr;
+      applyLang();
+    });
+
+    $("toggleModeBtn").addEventListener("click", () => {
+      isRegisterMode = !isRegisterMode;
+      $("authMsg").className = "msg";
+      updateAuthModeUI();
+    });
+
+    $("emailAuthBtn").addEventListener("click", async () => {
+      const email = $("emailInput").value.trim();
+      const pass = $("passInput").value.trim();
+      if (!email || !pass) {
+        showAuthMsg(isAr ? "يرجى إدخال البريد وكلمة المرور" : "Please enter email and password");
+        return;
+      }
+      $("emailAuthBtn").disabled = true;
+      try {
+        if (isRegisterMode) {
+          await createUserWithEmailAndPassword(auth, email, pass);
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+      } catch (e) {
+        showAuthMsg(e.message || (isAr ? "فشل تسجيل الدخول" : "Authentication failed"));
+      } finally {
+        $("emailAuthBtn").disabled = false;
+      }
+    });
+
+    $("googleAuthBtn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (e) {
+        showAuthMsg(e.message || (isAr ? "فشل الدخول عبر Google" : "Google Sign-In failed"));
+      }
+    });
+
+    $("resetPassBtn").addEventListener("click", async () => {
+      const email = $("emailInput").value.trim();
+      if (!email) {
+        showAuthMsg(isAr ? "اكتب بريدك الإلكتروني أولاً" : "Enter your email first");
+        return;
+      }
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAuthMsg(
+          isAr ? "تم إرسال رابط استعادة كلمة المرور إلى بريدك" : "Password reset link sent to your email",
+          true
+        );
+      } catch (e) {
+        showAuthMsg(e.message || "Reset failed");
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        $("authSection").classList.add("hidden");
+        $("portalSection").style.display = "block";
+        $("logoutBtn").classList.remove("hidden");
+        $("userEmailLabel").textContent = user.email || user.displayName || "Siyaj User";
+        if (!$("breachEmailInput").value && user.email) {
+          $("breachEmailInput").value = user.email;
+        }
+      } else {
+        $("authSection").classList.remove("hidden");
+        $("portalSection").style.display = "none";
+        $("logoutBtn").classList.add("hidden");
+      }
+    });
+
+    // Tabs
+    $("tabUrl").addEventListener("click", () => {
+      $("tabUrl").classList.add("active");
+      $("tabBreach").classList.remove("active");
+      $("urlPanel").classList.remove("hidden");
+      $("breachPanel").classList.add("hidden");
+    });
+    $("tabBreach").addEventListener("click", () => {
+      $("tabBreach").classList.add("active");
+      $("tabUrl").classList.remove("active");
+      $("breachPanel").classList.remove("hidden");
+      $("urlPanel").classList.add("hidden");
+    });
+
+    // URL Scanner
+    $("scanUrlBtn").addEventListener("click", async () => {
+      const rawUrl = $("urlInput").value.trim();
+      if (!rawUrl || !currentUser) return;
+      const box = $("urlResult");
+      box.style.display = "block";
+      box.innerHTML = `<p style="color:var(--cyan);font-weight:700;">${isAr ? "جاري الفحص في غرفة العزل السحابية وVirusTotal..." : "Scanning in Cloud Sandbox & VirusTotal..."}</p>`;
+      $("scanUrlBtn").disabled = true;
+
+      try {
+        const idToken = await currentUser.getIdToken();
+        const headers = {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${idToken}`
+        };
+
+        const [svRes, vtRes] = await Promise.all([
+          fetch(`${WORKER_BASE}/safe-view`, { method: "POST", headers, body: JSON.stringify({ url: rawUrl }) }),
+          fetch(`${WORKER_BASE}/vt/url`, { method: "POST", headers, body: JSON.stringify({ url: rawUrl }) })
+        ]);
+
+        const sv = await svRes.json();
+        let vtText = isAr ? "غير مفهرس بعد" : "Not indexed yet";
+        if (vtRes.ok) {
+          const vt = await vtRes.json();
+          const stats = vt?.data?.attributes?.last_analysis_stats;
+          if (stats) {
+            vtText = `${stats.malicious || 0} Malicious · ${stats.suspicious || 0} Suspicious · ${stats.harmless || 0} Clean`;
+          }
+        }
+
+        const level = sv.riskLevel || "safe";
+        const badgeClass = level === "danger" ? "b-danger" : level === "suspicious" ? "b-warn" : "b-safe";
+        const badgeLabel = level === "danger"
+          ? (isAr ? "⚠️ رابط خطير / مشبوه جداً" : "⚠️ High Risk / Dangerous")
+          : level === "suspicious"
+            ? (isAr ? "⚡ يتطلب حذراً" : "⚡ Suspicious")
+            : (isAr ? "✅ يبدو آمناً" : "✅ Looks Clean");
+
+        const warns = (isAr ? sv.warningsAr : sv.warningsEn) || [];
+        const warnsHtml = warns.length
+          ? `<ul class="warn-list">${warns.map((w) => `<li>${w}</li>`).join("")}</ul>`
+          : "";
+
+        box.innerHTML = `
+          <span class="badge-status ${badgeClass}">${badgeLabel} (${sv.riskScore ?? 0}/100)</span>
+          <div class="kv-grid">
+            <div class="kv"><span>${isAr ? "الوجهة النهائية" : "Final Host"}</span><strong>${sv.finalHost || "--"}</strong></div>
+            <div class="kv"><span>VirusTotal</span><strong>${vtText}</strong></div>
+            <div class="kv"><span>${isAr ? "تشفير HTTPS" : "HTTPS"}</span><strong>${sv.isHttps ? "Yes" : "No (HTTP)"}</strong></div>
+            <div class="kv"><span>${isAr ? "عدد التحويلات" : "Redirects"}</span><strong>${(sv.redirects || []).length}</strong></div>
+          </div>
+          ${warnsHtml}
+        `;
+      } catch (err) {
+        box.innerHTML = `<p style="color:#fca5a5;">${isAr ? "تعذّر إتمام الفحص. حاول مجدداً." : "Scan failed. Please retry."}</p>`;
+      } finally {
+        $("scanUrlBtn").disabled = false;
+      }
+    });
+
+    // Email Breach Checker
+    $("scanBreachBtn").addEventListener("click", async () => {
+      const email = $("breachEmailInput").value.trim().toLowerCase();
+      if (!email || !email.includes("@") || !currentUser) return;
+      const box = $("breachResult");
+      box.style.display = "block";
+      box.innerHTML = `<p style="color:var(--cyan);font-weight:700;">${isAr ? "جاري فحص التسريبات..." : "Checking data breaches..."}</p>`;
+      $("scanBreachBtn").disabled = true;
+
+      try {
+        const idToken = await currentUser.getIdToken();
+        const res = await fetch(`${WORKER_BASE}/breach/email`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        const summary = data?.BreachesSummary?.site || "";
+        const sites = summary ? summary.split(";").map((s) => s.trim()).filter(Boolean) : [];
+
+        if (sites.length === 0) {
+          box.innerHTML = `
+            <span class="badge-status b-safe">${isAr ? "✅ لا توجد تسريبات مسجّلة" : "✅ No Breaches Found"}</span>
+            <p style="font-size:13px;color:var(--muted);">${isAr ? "لم يتم العثور على هذا البريد في قواعد التسريبات المعروفة." : "This email was not found in known public breaches."}</p>
+          `;
+        } else {
+          box.innerHTML = `
+            <span class="badge-status b-danger">${isAr ? `🚨 تم رصد ${sites.length} تسريب بيانات` : `🚨 Found in ${sites.length} Data Breaches`}</span>
+            <div style="margin-top:8px;">${sites.map((s) => `<span class="breach-chip">${s}</span>`).join("")}</div>
+            <p style="font-size:12.5px;color:#fcd34d;margin-top:12px;">${isAr ? "ننصح بتغيير كلمة المرور وتفعيل المصادقة الثنائية (2FA) فوراً." : "We recommend changing your password and enabling 2FA immediately."}</p>
+          `;
+        }
+      } catch (err) {
+        box.innerHTML = `<p style="color:#fca5a5;">${isAr ? "تعذّر الاتصال بخدمة فحص التسريبات." : "Could not reach breach service."}</p>`;
+      } finally {
+        $("scanBreachBtn").disabled = false;
+      }
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>

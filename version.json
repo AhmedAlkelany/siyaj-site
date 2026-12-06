@@ -1,23 +1,25 @@
 {
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
-    "versionName":  "2.2.0",
-    "versionCode":  5,
+    "versionName":  "2.2.1",
+    "versionCode":  6,
     "minSupportedCode":  1,
     "releaseDate":  "2026-12-06",
     "sizeMb":  "72 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "b148b8a4fe4ed78beb321282eab29a96f705cfb7064051e050e2204b16a90117",
+    "sha256":  "cde8b38865721cc218a9533060011a5de9447ee38c086d91e9962e5fd010c3a6",
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [
-                        "Added SQL-backed Caller ID lookup with optional external API support",
-                        "Grouped Canary Traps \u0026 Temp Mail under Stealth \u0026 Alias with quick random alias generator",
-                        "Enabled FLAG_SECURE anti-screenshot/recording, independent assistant scroll \u0026 site SEO"
+                        "Universal Browser Guard to block phishing and malicious links across all browsers",
+                        "Local Siyaj Security VPN (DNS Firewall) blocking malicious domains",
+                        "Fixed EICAR detection in Full Scanner and Real-Time File Defender",
+                        "Added hotlines \u0026 name search in Caller ID and improved Canary Trap ISP intel"
                     ],
     "changelogAr":  [
-                        "إضافة كاشف هوية الأرقام المدعوم بقاعدة بيانات SQL وجاهزية الربط الخارجي",
-                        "دمج روابط الطُعم والإيميل المؤقت تحت درع التخفي والهوية مع مولّد هوية عشوائية",
-                        "منع التقاط وتسجيل الشاشة (FLAG_SECURE)، فصل سكرول المساعد، وتحسين SEO الموقع"
+                        "حارس المتصفحات الشامل لحظر الروابط الخبيثة والتصيد",
+                        "درع Siyaj VPN المحلي لحماية DNS وحجب النطاقات الخطرة",
+                        "إصلاح رصد EICAR في الفحص الشامل ودرع الملفات اللحظي",
+                        "دعم الخطوط الساخنة والبحث بالاسم في كاشف المتصل وتحسين روابط الطعم"
                     ]
 }

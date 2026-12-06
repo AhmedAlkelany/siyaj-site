@@ -1,536 +1,263 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
-  <meta name="google-site-verification" content="4Fv30hnUvpHaEz2bCEx95BlQYpmoxUsyvXEKWYfNqyo" />   <meta charset="UTF-8" />
+  <meta name="google-site-verification" content="4Fv30hnUvpHaEz2bCEx95BlQYpmoxUsyvXEKWYfNqyo" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siyaj — Personal SOC & Mobile Cybersecurity Suite</title>
-  <meta name="description" content="Siyaj is an all-in-one Android cybersecurity suite featuring Personal SIEM, Magic-Bytes file scanning, Zero-Click Safe View sandbox, Canary Traps, and on-device Siyaj-ML AI." />
+  <title>سياج — Siyaj Cybersecurity & Personal SOC Suite</title>
+  <meta name="description" content="Siyaj is an all-in-one cybersecurity suite featuring Real-Time File Defender, Universal Browser Guard, DNS Security VPN, Canary Traps, Caller ID, and Siyaj AI." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #050914;
-      --surface: #0b1224;
-      --surface-2: #111b33;
-      --border: rgba(148, 163, 184, 0.16);
-      --cyan: #38bdf8;
-      --gold: #f59e0b;
-      --emerald: #10b981;
-      --crimson: #ef4444;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background:
-        radial-gradient(900px 480px at 15% -5%, rgba(56, 189, 248, 0.14), transparent 60%),
-        radial-gradient(760px 460px at 90% 5%, rgba(245, 158, 11, 0.10), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-    html[dir="rtl"] body { font-family: 'Cairo', 'Inter', sans-serif; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-
-    /* Navbar */
-    nav {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(5, 9, 20, 0.82);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px; gap: 16px;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none; color: var(--text); font-weight: 900; font-size: 18px;
-      letter-spacing: 0.4px;
-    }
-    .brand-icon {
-      width: 38px; height: 38px; border-radius: 11px;
-      background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
-      display: grid; place-items: center;
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
-    }
-    .nav-links { display: flex; align-items: center; gap: 18px; }
-    .nav-links a {
-      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
-      transition: color 0.18s;
-    }
-    .nav-links a:hover { color: var(--cyan); }
-    .lang-btn {
-      background: var(--surface-2); color: var(--cyan);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 7px 14px; border-radius: 10px; cursor: pointer;
-      font-weight: 800; font-size: 13px; font-family: inherit;
-      transition: all 0.18s;
-    }
-    .lang-btn:hover { background: rgba(56, 189, 248, 0.15); }
-
-    /* Hero */
-    .hero { padding: 72px 0 48px; text-align: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.10);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: var(--cyan); font-size: 12.5px; font-weight: 700;
-      margin-bottom: 20px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    h1 {
-      font-size: clamp(32px, 5vw, 54px); font-weight: 900; line-height: 1.16;
-      max-width: 840px; margin: 0 auto 18px;
-      background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      max-width: 680px; margin: 0 auto 30px; color: var(--muted); font-size: 17px;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #04101a; text-decoration: none; font-weight: 900; font-size: 15.5px;
-      padding: 14px 26px; border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.32);
-      transition: transform 0.18s, box-shadow 0.18s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(56, 189, 248, 0.45); }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--surface); color: var(--text); text-decoration: none;
-      border: 1px solid var(--border); font-weight: 700; font-size: 14.5px;
-      padding: 14px 22px; border-radius: 14px; transition: border-color 0.18s;
-    }
-    .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
-
-    /* Release Box */
-    .release-card {
-      max-width: 860px; margin: 38px auto 0; text-align: start;
-      background: linear-gradient(180deg, rgba(17, 27, 51, 0.9), rgba(11, 18, 36, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 20px; padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    .release-meta {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px; margin-bottom: 18px;
-    }
-    .meta-box {
-      background: rgba(5, 9, 20, 0.65); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px 14px;
-    }
-    .meta-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-    .meta-val { font-size: 14.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
-    .sha-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #040812; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 14px; margin-bottom: 16px;
-    }
-    .sha-text {
-      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--emerald);
-      overflow-x: auto; white-space: nowrap; direction: ltr;
-    }
-    .copy-btn {
-      background: rgba(16, 185, 129, 0.15); color: var(--emerald);
-      border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 8px;
-      padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
-      white-space: nowrap; font-family: inherit;
-    }
-    .changelog-title { font-size: 13.5px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-    .changelog-list { list-style: none; display: grid; gap: 6px; }
-    .changelog-list li {
-      font-size: 13.5px; color: #cbd5e1; display: flex; gap: 8px; align-items: flex-start;
-    }
-    .changelog-list li::before { content: "▸"; color: var(--cyan); font-weight: 900; }
-
-    /* Features Grid */
-    section { padding: 56px 0; }
-    .section-head { text-align: center; margin-bottom: 34px; }
-    .section-head h2 { font-size: clamp(24px, 3.5vw, 34px); font-weight: 900; margin-bottom: 8px; }
-    .section-head p { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 15px; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 22px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .card:hover { transform: translateY(-3px); border-color: rgba(56, 189, 248, 0.45); }
-    .card-icon {
-      width: 44px; height: 44px; border-radius: 12px;
-      display: grid; place-items: center; font-size: 20px; margin-bottom: 14px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-    .card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 8px; }
-    .card p { font-size: 13.8px; color: var(--muted); line-height: 1.6; }
-
-    /* Install Steps */
-    .steps {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-    .step {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px;
-    }
-    .step-num {
-      display: inline-block; font-family: 'JetBrains Mono', monospace;
-      font-size: 12px; font-weight: 800; color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12); padding: 4px 10px; border-radius: 8px;
-      margin-bottom: 10px;
-    }
-    .step h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-    .step p { font-size: 13.3px; color: var(--muted); }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border); padding: 34px 0 48px;
-      margin-top: 30px; color: var(--muted); font-size: 13.5px;
-    }
-    .footer-inner {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 16px;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
-    .footer-links a:hover { color: var(--cyan); }
-
-    @media (max-width: 640px) {
-      .nav-links a.hide-sm { display: none; }
-      .hero { padding-top: 46px; }
-    }
-  </style>
-  <meta name="keywords" content="Siyaj, Siyaj Cybersecurity, تطبيق سياج, الأمن السيبراني, Android SIEM, Magic Bytes Scanner, Anti-Phishing Android, Safe View Sandbox, Ahmed Khalfallah, Ahmed Alkelany" />
-  <meta name="author" content="Ahmed Khalfallah (Alkelany)" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://siyaj-site.vercel.app/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://siyaj-site.vercel.app/" />
-  <meta property="og:title" content="Siyaj — Personal SOC & Mobile Cybersecurity Suite" />
-  <meta property="og:description" content="All-in-one Android cybersecurity suite: Personal SIEM, Magic-Bytes file scanner, Zero-Click Safe View sandbox, Canary Traps, and on-device Siyaj-ML AI." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Siyaj — Personal SOC & Mobile Cybersecurity Suite" />
-  <meta name="twitter:description" content="Defend your Android device against phishing, disguised malware, and account takeovers." />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Siyaj Cybersecurity Suite",
-    "alternateName": "تطبيق سياج للأمن السيبراني",
-    "operatingSystem": "Android 8.0+",
-    "applicationCategory": "SecurityApplication",
-    "softwareVersion": "2.0.0",
-    "url": "https://siyaj-site.vercel.app/",
-    "downloadUrl": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "author": { "@type": "Person", "name": "Ahmed Khalfallah (Alkelany)" }
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
-  <nav>
+  <header class="navbar">
     <div class="container nav-inner">
-      <a class="brand" href="/">
-        <span class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        <span data-i18n="brand">SIYAJ</span>
+      <a href="#top" class="brand">
+        <img src="assets/logo.png" alt="Siyaj Logo" />
+        <span data-i18n="brandName">سياج | Siyaj</span>
       </a>
-      <div class="nav-links">
-        <a href="#features" class="hide-sm" data-i18n="navFeatures">Features</a>
-        <a href="#install" class="hide-sm" data-i18n="navInstall">Install & Updates</a>
-        <a href="/privacy" data-i18n="navPrivacy">Privacy Policy</a>
-        <button id="langToggle" class="lang-btn" type="button">عربي</button>
+      <nav class="nav-links">
+        <a href="#pipeline" data-i18n="navPipeline">آلية العمل و CSI</a>
+        <a href="#features" data-i18n="navFeatures">المميزات</a>
+        <a href="#gallery" data-i18n="navGallery">معرض الصور</a>
+        <a href="#videos" data-i18n="navVideos">فيديوهات الشرح</a>
+        <a href="#download" data-i18n="navDownload">التحميل والتحقق</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
+        <button id="loginBtn" class="btn btn-primary" type="button" data-i18n="navLogin">تسجيل الدخول</button>
+        <button id="accountPill" class="account-pill" type="button" style="display:none">
+          <div class="avatar" id="navAvatar">S</div>
+          <div class="account-meta">
+            <span class="account-name" id="navUserName">User</span>
+            <span class="account-role" id="navUserRole">Verified</span>
+          </div>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">&#9881;</button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container">
+  <main id="top">
     <section class="hero">
-      <div class="badge">
-        <span class="dot"></span>
-        <span id="heroBadge" data-i18n="heroBadge">Official Signed Release · com.siyaj.security</span>
-      </div>
-      <h1 data-i18n="heroTitle">Your Personal SOC & Mobile Cybersecurity Suite</h1>
-      <p data-i18n="heroSub">
-        Defend your Android device against phishing, disguised malware, account takeovers, and clipboard hijackers with on-device AI, Magic-Bytes inspection, and cloud sandboxing.
-      </p>
-      <div class="cta-row">
-        <a id="downloadBtn" class="btn-primary" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span id="downloadBtnLabel" data-i18n="downloadCta">Download Siyaj APK (v2.0.0)</span>
-        </a>
-        <a id="releasesBtn" class="btn-secondary" href="https://github.com/AhmedAlkelany/siyaj-releases/releases" target="_blank" rel="noopener">
-          <span data-i18n="githubCta">GitHub Releases</span>
-        </a>
-        <a class="btn-secondary" href="/privacy">
-          <span data-i18n="privacyCta">Privacy Policy</span>
-        </a>
-      </div>
-
-      <div class="release-card">
-        <div class="release-meta">
-          <div class="meta-box">
-            <div class="meta-label" data-i18n="metaVersion">Latest Version</div>
-            <div class="meta-val" id="vName">v2.0.0</div>
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-live"><span class="dot"></span><span id="liveVerBadge">v2.2.1 — Active Protection</span></div>
+          <h1><span data-i18n="heroTitle1">منصة الحماية والتحقيق السيبراني</span> <span class="grad-text" data-i18n="heroTitle2">الشاملة على هاتفك</span></h1>
+          <p data-i18n="heroDesc">درع ملفات لحظي، حارس شامل لجميع المتصفحات، حماية شبكة DNS VPN محلية، روابط طُعم لتتبع الاختراقات، كاشف هوية الأرقام، ومساعد ذكاء اصطناعي متكامل في تطبيق واحد.</p>
+          <div class="hero-cta">
+            <a id="heroDownloadBtn" href="#download" class="btn btn-primary" data-i18n="ctaDownload">تحميل نسخة أندرويد (APK)</a>
+            <a href="portal.html" class="btn btn-ghost" data-i18n="ctaPortal">بوابة الويب (Web Portal)</a>
+            <button id="heroAiBtn" type="button" class="btn btn-gold" data-i18n="ctaAi">تحدث مع سياج AI</button>
           </div>
-          <div class="meta-box">
-            <div class="meta-label" data-i18n="metaDate">Release Date</div>
-            <div class="meta-val" id="vDate">2026-12-05</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label" data-i18n="metaSize">APK Size</div>
-            <div class="meta-val" id="vSize">--</div>
-          </div>
-          <div class="meta-box">
-            <div class="meta-label" data-i18n="metaPkg">Package ID</div>
-            <div class="meta-val" style="font-family:'JetBrains Mono',monospace;font-size:13px;">com.siyaj.security</div>
+          <div class="hero-stats">
+            <div class="stat-box"><div class="stat-val">6+</div><div class="stat-lbl" data-i18n="stat1">دروع حماية نشطة</div></div>
+            <div class="stat-box"><div class="stat-val" id="heroSizeVal">72 MB</div><div class="stat-lbl" data-i18n="stat2">إصدار خفيف وموقّع</div></div>
+            <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl" data-i18n="stat3">رصد فوري بالخلفية</div></div>
           </div>
         </div>
-
-        <div class="sha-bar">
-          <span class="sha-text" id="vSha">SHA-256: Loading...</span>
-          <button class="copy-btn" id="copyShaBtn" type="button" data-i18n="copySha">Copy SHA-256</button>
-        </div>
-
-        <div class="changelog-title" data-i18n="whatsNew">What's Included in This Release</div>
-        <ul class="changelog-list" id="changelogList"></ul>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="section-head">
-        <h2 data-i18n="featTitle">Enterprise Blue-Team Tools, Built for Your Phone</h2>
-        <p data-i18n="featSub">Privacy-first local detection paired with Firebase-authenticated cloud threat intelligence.</p>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <div class="card-icon">🛡️</div>
-          <h3 data-i18n="f1t">Personal SIEM & App AI Guard</h3>
-          <p data-i18n="f1d">Monitors selected apps (WhatsApp, Facebook, Messenger, Instagram, Telegram, Gmail, SMS) for login takeover alerts, extracted attacker IPs, and scam messages with instant SOAR containment playbooks.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔬</div>
-          <h3 data-i18n="f2t">Full Storage Magic-Bytes Scanner</h3>
-          <p data-i18n="f2d">Inspects real binary headers across photos, videos, PDFs, and APKs to catch disguised executables, double extensions, JPEG polyglot payloads, and embedded scripts with one-tap VirusTotal SHA-256 checks.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧪</div>
-          <h3 data-i18n="f3t">Cloud Zero-Click Safe View</h3>
-          <p data-i18n="f3d">Detonates suspicious links inside an isolated Cloudflare Worker sandbox to trace hidden redirect chains, detect forced downloads and phishing forms, and render a remote preview without exposing your IP.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🎯</div>
-          <h3 data-i18n="f4t">Active Defense Canary Traps</h3>
-          <p data-i18n="f4d">Generate private decoy links to detect unauthorized access to your files or accounts, logging visitor IP, ISP, geolocation, and device fingerprint straight to your private dashboard.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">📡</div>
-          <h3 data-i18n="f5t">Community Threat Radar & Siyaj-ML</h3>
-          <p data-i18n="f5d">On-device machine learning scores URLs locally in under 1ms, reinforced by anonymized SHA-256 community indicators for emerging regional scams and phishing domains.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">👨‍👩‍👧‍👦</div>
-          <h3 data-i18n="f6t">Clipboard Shield & Family Guardian</h3>
-          <p data-i18n="f6d">100% local Anti-Clipper protection for crypto/IBAN addresses, spyware permission auditing, Wi-Fi/Proxy guard, k-Anonymity breach checks, and mutual-consent remote Family Shield.</p>
+        <div class="hero-card">
+          <div class="hero-card-head">
+            <strong data-i18n="radarTitle">حالة دروع سياج الحية</strong>
+            <span class="pill-ok" data-i18n="radarStatus">محمي 100%</span>
+          </div>
+          <div class="shield-list">
+            <div class="shield-row"><div><strong data-i18n="sh1">درع الملفات اللحظي + EICAR</strong><span data-i18n="sh1s">فحص Magic-Bytes و ZIP وحذف فوري</span></div><span class="pill-ok">ON</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh2">حارس المتصفحات الشامل</strong><span data-i18n="sh2s">حظر روابط التصيد و WormGPT في كل المتصفحات</span></div><span class="pill-ok">ON</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh3">درع Siyaj Security VPN</strong><span data-i18n="sh3s">حماية DNS عبر Cloudflare Security و Quad9</span></div><span class="pill-ok">ON</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh4">روابط الطُعم وتحقيق CSI</strong><span data-i18n="sh4s">جمع IP ومزوّد الشبكة ISP و ASN تلقائياً</span></div><span class="pill-ok">LIVE</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh5">محرك سياج الذكي (AI)</strong><span data-i18n="sh5s">تحليل تهديدات، برمجة، وأسئلة سريعة</span></div><span class="pill-ok">READY</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="install">
-      <div class="section-head">
-        <h2 data-i18n="instTitle">Seamless Installation & Future Updates</h2>
-        <p data-i18n="instSub">Signed with a permanent release key so every future update installs directly over your existing app without losing data.</p>
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" data-i18n="pipeKicker">INPUT -> ENGINE -> OUTPUT & CSI</div>
+            <h2 data-i18n="pipeTitle">كيف يحوّل سياج أي تهديد إلى قرار آمن؟</h2>
+          </div>
+          <p data-i18n="pipeSub">دورة تحليل متكاملة تبدأ من لحظة وصول الملف أو الرابط أو المكالمة وحتى التوثيق والاحتواء الفوري.</p>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-card"><div class="pipe-num">01</div><h3 data-i18n="p1t">المدخلات الحقيقية (Input)</h3><p data-i18n="p1d">ملف نزل في Download، رابط فُتح في أي متصفح، رسالة إشعار مشبوهة، رقم هاتف أو خط ساخن، أو زيارة لرابط طُعم.</p></div>
+          <div class="pipe-card"><div class="pipe-num">02</div><h3 data-i18n="p2t">محرك التحليل والدرع (Engine)</h3><p data-i18n="p2d">فحص البصمة الحقيقية للملفات (Magic-Bytes & EICAR)، تصفية DNS VPN، فحص النطاقات عبر VirusTotal و Siyaj-ML، واسترجاع بيانات الشبكة ISP/ASN.</p></div>
+          <div class="pipe-card"><div class="pipe-num">03</div><h3 data-i18n="p3t">المخرجات والاحتواء (Output)</h3><p data-i18n="p3d">حذف فوري للتهديد، شاشة حظر حمراء مع الرجوع الآمن، كشف هوية المتصل، أو خطوات استجابة وتقرير CSI مفصل.</p></div>
+        </div>
+        <div class="csi-banner">
+          <div>
+            <h3 style="color:var(--gold);margin-bottom:6px" data-i18n="csiTitle">مسار التحقيق الرقمي والاستجابة للحوادث (CSI / Personal SOC)</h3>
+            <p style="color:var(--muted);font-size:.9rem;max-width:780px" data-i18n="csiDesc">يجمع سياج الأدلة الرقمية تلقائياً من سجل حوادث الـ SOC، روابط الطُعم (عنوان IP، الدولة، مزوّد الشبكة ISP، نوع المتصفح والجهاز)، وسجل الملفات المرصودة، لتمريرها مباشرة لغرفة العزل أو المساعد الذكي وتصدير تقرير موثّق.</p>
+          </div>
+          <button id="csiAskBtn" type="button" class="btn btn-gold" data-i18n="csiBtn">اسأل البوت عن تحقيق CSI</button>
+        </div>
       </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">STEP 01</span>
-          <h4 data-i18n="s1t">Download Signed APK</h4>
-          <p data-i18n="s1d">Tap the Download button above to fetch the official release directly from GitHub Releases.</p>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" data-i18n="featKicker">COMPLETE SECURITY ARCHITECTURE</div>
+            <h2 data-i18n="featTitle">كل مميزات التطبيق وكيف تعمل بالتفصيل</h2>
+          </div>
+          <p data-i18n="featSub">كل أداة داخل سياج مصممة بآلية عمل شفافة تجمع بين الفحص المحلي السريع والاستخبارات السحابية المؤمّنة.</p>
         </div>
-        <div class="step">
-          <span class="step-num">STEP 02</span>
-          <h4 data-i18n="s2t">Install or Update</h4>
-          <p data-i18n="s2d">Open the downloaded APK. If prompted, allow installing unknown apps for your browser once. Future versions will simply show "Update".</p>
+        <div class="features-grid" id="featuresGrid"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" data-i18n="galKicker">APP INTERFACE GALLERY</div>
+            <h2 data-i18n="galTitle">معرض صور تطبيق سياج</h2>
+          </div>
+          <p data-i18n="galSub">تصفح شاشات التطبيق الفعلية حسب كل قسم واضغط على أي لقطة للمعاينة بالحجم الكامل.</p>
         </div>
-        <div class="step">
-          <span class="step-num">STEP 03</span>
-          <h4 data-i18n="s3t">Verify Integrity (Optional)</h4>
-          <p data-i18n="s3d">Compare the downloaded APK's SHA-256 checksum against the official fingerprint displayed above.</p>
+        <div class="filter-row" id="galleryFilters"></div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section id="videos" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" data-i18n="vidKicker">AI EDUCATIONAL VIDEO HUB</div>
+            <h2 data-i18n="vidTitle">فيديوهات الشرح والريلز التعليمية</h2>
+          </div>
+          <p data-i18n="vidSub">شروحات مرئية قصيرة لآلية عمل الدروع وسيناريوهات الـ Input / Output، مرتبطة مباشرة بالتطبيق والموقع.</p>
+        </div>
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="verify-card">
+          <div>
+            <div class="sec-kicker" data-i18n="dlKicker">VERIFIED ANDROID RELEASE</div>
+            <h2 id="dlTitle">Siyaj v2.2.1 (Android)</h2>
+            <p style="color:var(--muted);margin:8px 0 14px" id="dlMeta">Android 8.0+ | 72 MB</p>
+            <ul id="dlChangelog" style="padding-inline-start:18px;color:#cbd5e1;font-size:.9rem;margin-bottom:18px"></ul>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a id="dlApkBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk" class="btn btn-primary" data-i18n="dlBtn">تحميل ملف APK الرسمي</a>
+              <a id="dlRelBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="dlGithub">صفحة الإصدار على GitHub</a>
+            </div>
+          </div>
+          <div>
+            <strong style="font-size:.9rem" data-i18n="shaTitle">بصمة التحقق الرقمية (SHA-256)</strong>
+            <div class="hash-box" id="shaBox">cde8b38865721cc218a9533060011a5de9447ee38c086d91e9962e5fd010c3a6</div>
+            <button id="copyShaBtn" type="button" class="btn btn-ghost" style="width:100%" data-i18n="copySha">نسخ بصمة SHA-256</button>
+            <p style="font-size:.76rem;color:var(--muted);margin-top:10px" data-i18n="shaNote">تحقق من تطابق البصمة بعد التحميل لضمان سلامة الملف وعدم تعديله.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="footer">
     <div class="container footer-inner">
-      <div data-i18n="copyright">© 2026 Siyaj Cybersecurity Suite · Built by Ahmed Khalfallah (Alkelany)</div>
-      <div class="footer-links">
-        <a href="/privacy" data-i18n="navPrivacy">Privacy Policy</a>
-        <a href="/version.json" target="_blank">version.json</a>
-        <a href="https://github.com/AhmedAlkelany" target="_blank" rel="noopener">GitHub</a>
-        <a href="mailto:support@siyaj.app">support@siyaj.app</a>
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Suite</strong> — Engineered by Ahmed Khalfallah</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="portal.html" data-i18n="footPortal">بوابة الويب</a>
+        <a href="privacy.html" data-i18n="footPrivacy">سياسة الخصوصية</a>
+        <a href="version.json" target="_blank">version.json</a>
+        <a href="https://github.com/AhmedAlkelany/siyaj-releases" target="_blank" rel="noopener">GitHub Releases</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    const dict = {
-      en: {
-        brand: "SIYAJ",
-        navFeatures: "Features",
-        navInstall: "Install & Updates",
-        navPrivacy: "Privacy Policy",
-        heroBadge: "Official Signed Release · com.siyaj.security",
-        heroTitle: "Your Personal SOC & Mobile Cybersecurity Suite",
-        heroSub: "Defend your Android device against phishing, disguised malware, account takeovers, and clipboard hijackers with on-device AI, Magic-Bytes inspection, and cloud sandboxing.",
-        downloadCta: "Download Siyaj APK",
-        githubCta: "GitHub Releases",
-        privacyCta: "Privacy Policy",
-        metaVersion: "Latest Version",
-        metaDate: "Release Date",
-        metaSize: "APK Size",
-        metaPkg: "Package ID",
-        copySha: "Copy SHA-256",
-        copied: "Copied!",
-        whatsNew: "What's Included in This Release",
-        featTitle: "Enterprise Blue-Team Tools, Built for Your Phone",
-        featSub: "Privacy-first local detection paired with Firebase-authenticated cloud threat intelligence.",
-        f1t: "Personal SIEM & App AI Guard",
-        f1d: "Monitors selected apps (WhatsApp, Facebook, Messenger, Instagram, Telegram, Gmail, SMS) for login takeover alerts, extracted attacker IPs, and scam messages with instant SOAR containment playbooks.",
-        f2t: "Full Storage Magic-Bytes Scanner",
-        f2d: "Inspects real binary headers across photos, videos, PDFs, and APKs to catch disguised executables, double extensions, JPEG polyglot payloads, and embedded scripts with one-tap VirusTotal SHA-256 checks.",
-        f3t: "Cloud Zero-Click Safe View",
-        f3d: "Detonates suspicious links inside an isolated Cloudflare Worker sandbox to trace hidden redirect chains, detect forced downloads and phishing forms, and render a remote preview without exposing your IP.",
-        f4t: "Active Defense Canary Traps",
-        f4d: "Generate private decoy links to detect unauthorized access to your files or accounts, logging visitor IP, ISP, geolocation, and device fingerprint straight to your private dashboard.",
-        f5t: "Community Threat Radar & Siyaj-ML",
-        f5d: "On-device machine learning scores URLs locally in under 1ms, reinforced by anonymized SHA-256 community indicators for emerging regional scams and phishing domains.",
-        f6t: "Clipboard Shield & Family Guardian",
-        f6d: "100% local Anti-Clipper protection for crypto/IBAN addresses, spyware permission auditing, Wi-Fi/Proxy guard, k-Anonymity breach checks, and mutual-consent remote Family Shield.",
-        instTitle: "Seamless Installation & Future Updates",
-        instSub: "Signed with a permanent release key so every future update installs directly over your existing app without losing data.",
-        s1t: "Download Signed APK",
-        s1d: "Tap the Download button above to fetch the official release directly from GitHub Releases.",
-        s2t: "Install or Update",
-        s2d: "Open the downloaded APK. If prompted, allow installing unknown apps for your browser once. Future versions will simply show \"Update\".",
-        s3t: "Verify Integrity (Optional)",
-        s3d: "Compare the downloaded APK's SHA-256 checksum against the official fingerprint displayed above.",
-        copyright: "© 2026 Siyaj Cybersecurity Suite · Built by Ahmed Khalfallah (Alkelany)"
-      },
-      ar: {
-        brand: "سياج · SIYAJ",
-        navFeatures: "المميزات",
-        navInstall: "التثبيت والتحديثات",
-        navPrivacy: "سياسة الخصوصية",
-        heroBadge: "إصدار رسمي موقّع · com.siyaj.security",
-        heroTitle: "مركز SOC الشخصي ومنظومة الأمن السيبراني لهاتفك",
-        heroSub: "احمِ هاتفك وحساباتك من التصيد والملفات المموّهة واختراق الحسابات وسرقة الحافظة عبر ذكاء اصطناعي محلي وفحص Magic Bytes وغرفة عزل سحابية.",
-        downloadCta: "تحميل تطبيق سياج APK",
-        githubCta: "إصدارات GitHub",
-        privacyCta: "سياسة الخصوصية",
-        metaVersion: "أحدث إصدار",
-        metaDate: "تاريخ الإصدار",
-        metaSize: "حجم الملف",
-        metaPkg: "معرّف الحزمة",
-        copySha: "نسخ SHA-256",
-        copied: "تم النسخ!",
-        whatsNew: "أبرز ما يتضمنه هذا الإصدار",
-        featTitle: "أدوات Blue Team احترافية في جيبك",
-        featSub: "كشف محلي يحترم خصوصيتك مدعوم باستخبارات تهديدات سحابية مؤمّنة بتوكن Firebase.",
-        f1t: "مركز Personal SIEM وربط التطبيقات بـ AI",
-        f1d: "يراقب التطبيقات التي تختارها (واتساب، فيسبوك، ماسنجر، إنستجرام، تيليجرام، Gmail وSMS) لرصد محاولات اختراق الحسابات واستخراج الـ IP وخطوات الاستجابة الفورية SOAR.",
-        f2t: "الفحص الشامل لملفات الهاتف (Magic Bytes)",
-        f2d: "يفحص البصمة الثنائية الحقيقية للصور والفيديوهات والـ PDF وملفات APK لكشف التمويه والامتدادات المزدوجة والسكربتات المخفية مع التحقق عبر VirusTotal.",
-        f3t: "غرفة العزل السحابية (Zero-Click Safe View)",
-        f3d: "تفحص الروابط المشبوهة داخل حاوية Cloudflare معزولة لتتبع التحويلات المخفية وكشف التحميل الإجباري ونماذج التصيد وعرض لقطة آمنة بدون كشف عنوان IP الخاص بك.",
-        f4t: "روابط الطُعم الدفاعية (Canary Traps)",
-        f4d: "أنشئ روابط طُعم خاصة بك لكشف أي وصول غير مصرح به لملفاتك أو حساباتك مع تسجيل الـ IP ومزود الخدمة ونوع الجهاز في سجلك الخاص.",
-        f5t: "شبكة المناعة الجماعية ومحرك Siyaj-ML",
-        f5d: "نموذج تعلم آلي يعمل محلياً على هاتفك في أقل من 1 مللي ثانية، مدعوم ببلاغات مجتمعية مجهّلة الهوية ببصمات SHA-256.",
-        f6t: "درع الحافظة ودرع العائلة عن بُعد",
-        f6d: "حماية محلية 100% ضد سرقة عناوين العملات وIBAN، وتدقيق صلاحيات التجسس، وحارس الشبكة، وفحص التسريبات ببروتوكول k-Anonymity، ودرع العائلة بموافقة متبادلة.",
-        instTitle: "تثبيت سهل وتحديثات مستمرة فوق النسخة القديمة",
-        instSub: "التطبيق موقّع بمفتاح Release دائم ليتحدث تلقائياً فوق النسخة الحالية بدون حذف التطبيق أو فقدان بياناتك.",
-        s1t: "حمّل ملف الـ APK الموقّع",
-        s1d: "اضغط زر التحميل بالأعلى لتنزيل أحدث إصدار رسمي مباشرة من GitHub Releases.",
-        s2t: "تثبيت أو تحديث مباشر",
-        s2d: "افتح الملف؛ وفي المرة الأولى فقط اسمح للمتصفح بتثبيت التطبيقات. في أي إصدار قادم سيظهر لك زر «تحديث» مباشرة.",
-        s3t: "التحقق من السلامة (اختياري)",
-        s3d: "قارن بصمة SHA-256 الخاصة بملف الـ APK مع البصمة الرسمية المعروضة بالأعلى.",
-        copyright: "© 2026 منظومة سياج للأمن السيبراني · تطوير أحمد خلف الله (الكيلاني)"
-      }
-    };
+  <div class="overlay" id="overlay"></div>
 
-    let currentLang = "en";
-    let versionData = null;
+  <aside class="side-drawer" id="sideDrawer" aria-label="Settings and Account">
+    <div class="drawer-head">
+      <strong data-i18n="drawerTitle">الحساب والإعدادات</strong>
+      <button id="closeDrawerBtn" class="icon-btn" type="button">&times;</button>
+    </div>
+    <div class="drawer-sec">
+      <h4 data-i18n="drAccount">الملف الشخصي والحساب</h4>
+      <div class="drawer-card" id="drawerAccountCard"></div>
+    </div>
+    <div class="drawer-sec" id="drawerOwnerSec" style="display:none">
+      <h4 data-i18n="drOwner">صلاحيات المالك (Owner)</h4>
+      <div class="drawer-card">
+        <div class="drawer-row"><span data-i18n="drOwnerBadge">حالة التحقق السحابي</span><span class="pill-ok">VERIFIED OWNER</span></div>
+        <div class="drawer-row"><span data-i18n="drOwnerLab">مختبر السكربتات (AI Lab)</span><input id="ownerLabToggle" type="checkbox" style="width:18px;height:18px;accent-color:#00e5ff" /></div>
+      </div>
+    </div>
+    <div class="drawer-sec">
+      <h4 data-i18n="drPrefs">تفضيلات الواجهة والإضافات</h4>
+      <div class="drawer-card">
+        <div class="drawer-row"><span data-i18n="drLang">اللغة (عربي / English)</span><button id="drawerLangBtn" type="button" class="btn btn-ghost" style="padding:6px 12px">تبديل</button></div>
+        <div class="drawer-row"><span data-i18n="drPortal">بوابة أدوات الويب المتقدمة</span><a href="portal.html" class="btn btn-ghost" style="padding:6px 12px" data-i18n="openBtn">فتح</a></div>
+        <div class="drawer-row"><span data-i18n="drAiQuick">المساعد الذكي العائم</span><button id="drawerOpenAiBtn" type="button" class="btn btn-primary" style="padding:6px 12px" data-i18n="openBtn">فتح</button></div>
+      </div>
+    </div>
+    <div class="drawer-sec">
+      <h4 data-i18n="drLegal">الخصوصية والإصدار</h4>
+      <div class="drawer-card">
+        <div class="drawer-row"><span data-i18n="drVer">أحدث إصدار</span><strong id="drawerVerVal" style="color:var(--cyan)">v2.2.1</strong></div>
+        <div class="drawer-row"><span data-i18n="footPrivacy">سياسة الخصوصية</span><a href="privacy.html" style="color:var(--cyan)" data-i18n="viewBtn">عرض</a></div>
+      </div>
+    </div>
+  </aside>
 
-    function applyLang(lang) {
-      currentLang = lang;
-      const html = document.documentElement;
-      html.lang = lang;
-      html.dir = lang === "ar" ? "rtl" : "ltr";
-      document.getElementById("langToggle").textContent = lang === "ar" ? "EN" : "عربي";
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <div class="drawer-head" style="margin-bottom:14px">
+        <strong id="authTitle" data-i18n="authSignIn">تسجيل الدخول إلى سياج</strong>
+        <button id="closeAuthBtn" class="icon-btn" type="button">&times;</button>
+      </div>
+      <button id="googleSignInBtn" type="button" class="btn btn-primary" style="width:100%;margin-bottom:14px" data-i18n="authGoogle">المتابعة باستخدام Google</button>
+      <div style="text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:12px" data-i18n="authOr">أو بالبريد الإلكتروني وكلمة المرور</div>
+      <input id="authEmail" class="field" type="email" placeholder="name@example.com" />
+      <input id="authPass" class="field" type="password" placeholder="••••••••" />
+      <div id="authErr" style="color:var(--red);font-size:.8rem;margin-bottom:10px;min-height:18px"></div>
+      <button id="emailSubmitBtn" type="button" class="btn btn-gold" style="width:100%;margin-bottom:10px" data-i18n="authSubmitIn">دخول</button>
+      <button id="toggleAuthModeBtn" type="button" class="btn btn-ghost" style="width:100%;font-size:.82rem" data-i18n="authToUp">ليس لديك حساب؟ إنشاء حساب جديد</button>
+    </div>
+  </div>
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[lang][key]) el.textContent = dict[lang][key];
-      });
-      renderVersionData();
-    }
+  <div class="modal" id="mediaModal">
+    <div class="modal-box wide">
+      <div class="drawer-head" style="margin-bottom:14px">
+        <strong id="mediaTitle">Preview</strong>
+        <button id="closeMediaBtn" class="icon-btn" type="button">&times;</button>
+      </div>
+      <div id="mediaBody"></div>
+    </div>
+  </div>
 
-    function renderVersionData() {
-      if (!versionData) return;
-      const vTag = "v" + versionData.versionName;
-      document.getElementById("vName").textContent = vTag + " (Build " + versionData.versionCode + ")";
-      document.getElementById("vDate").textContent = versionData.releaseDate || "--";
-      document.getElementById("vSize").textContent = versionData.sizeMb || "--";
-      document.getElementById("vSha").textContent = "SHA-256: " + (versionData.sha256 || "--");
-      document.getElementById("downloadBtn").href = versionData.downloadUrl;
-      document.getElementById("releasesBtn").href = versionData.releaseUrl || versionData.downloadUrl;
-      document.getElementById("downloadBtnLabel").textContent =
-        dict[currentLang].downloadCta + " (" + vTag + ")";
+  <button id="aiFab" class="ai-fab" type="button">
+    <span>&#10024;</span>
+    <span data-i18n="aiFabLabel">سياج AI</span>
+  </button>
 
-      const items = currentLang === "ar" ? versionData.changelogAr : versionData.changelogEn;
-      const list = document.getElementById("changelogList");
-      list.innerHTML = "";
-      (items || []).forEach((line) => {
-        const li = document.createElement("li");
-        li.textContent = line;
-        list.appendChild(li);
-      });
-    }
+  <section id="aiPanel" class="ai-panel" aria-label="Siyaj AI Assistant">
+    <div class="ai-head">
+      <div>
+        <strong style="display:block;font-size:.95rem" data-i18n="aiHeadTitle">مساعد سياج الذكي (AI)</strong>
+        <span id="aiModeStatus" style="font-size:.73rem;color:var(--cyan)">Cloud & Guide Ready</span>
+      </div>
+      <button id="closeAiBtn" class="icon-btn" type="button" style="width:34px;height:34px">&times;</button>
+    </div>
+    <div class="ai-addons" id="aiAddons"></div>
+    <div class="ai-msgs" id="aiMsgs"></div>
+    <div class="ai-quick" id="aiQuick"></div>
+    <div class="ai-input-bar">
+      <input id="aiInput" type="text" placeholder="اكتب سؤالك أو الصق رابطاً هنا..." />
+      <button id="aiSendBtn" type="button" class="btn btn-primary" style="padding:8px 14px" data-i18n="sendBtn">إرسال</button>
+    </div>
+  </section>
 
-    document.getElementById("langToggle").addEventListener("click", () => {
-      applyLang(currentLang === "en" ? "ar" : "en");
-    });
-
-    document.getElementById("copyShaBtn").addEventListener("click", async () => {
-      if (!versionData?.sha256) return;
-      try {
-        await navigator.clipboard.writeText(versionData.sha256);
-        const btn = document.getElementById("copyShaBtn");
-        btn.textContent = dict[currentLang].copied;
-        setTimeout(() => { btn.textContent = dict[currentLang].copySha; }, 1800);
-      } catch (_) {}
-    });
-
-    fetch("/version.json", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((data) => { versionData = data; renderVersionData(); })
-      .catch(() => {});
-
-    applyLang("en");
-  </script>
+  <script type="module" src="assets/app.js"></script>
 </body>
 </html>

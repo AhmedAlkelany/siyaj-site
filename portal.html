@@ -90,6 +90,15 @@
       color: var(--text); font-size: 14px; font-family: inherit; outline: none;
     }
     .input:focus { border-color: var(--cyan); }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap .input { padding-inline-end: 44px; }
+    .eye-btn {
+      position: absolute; inset-inline-end: 10px;
+      background: none; border: none; color: var(--muted);
+      cursor: pointer; font-size: 16px; line-height: 1;
+      padding: 4px; border-radius: 8px;
+    }
+    .eye-btn:hover { color: var(--cyan); }
     .btn-primary {
       width: 100%; padding: 12px 16px; border-radius: 12px; border: none;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
@@ -202,7 +211,10 @@
         </div>
         <div class="field">
           <label data-ar="كلمة المرور" data-en="Password">كلمة المرور</label>
-          <input type="password" id="passInput" class="input" placeholder="••••••••" dir="ltr" />
+          <div class="pass-wrap">
+            <input type="password" id="passInput" class="input" placeholder="••••••••" dir="ltr" />
+            <button type="button" class="eye-btn" id="togglePassBtn" aria-label="Show or hide password" title="Show / Hide">👁️</button>
+          </div>
         </div>
 
         <button class="btn-primary" id="emailAuthBtn" data-ar="تسجيل الدخول بالبريد" data-en="Sign In with Email">تسجيل الدخول بالبريد</button>
@@ -326,6 +338,13 @@
     $("langToggle").addEventListener("click", () => {
       isAr = !isAr;
       applyLang();
+    });
+
+    $("togglePassBtn").addEventListener("click", () => {
+      const inp = $("passInput");
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      $("togglePassBtn").textContent = isHidden ? "🙈" : "👁️";
     });
 
     $("toggleModeBtn").addEventListener("click", () => {

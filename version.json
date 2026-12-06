@@ -5,9 +5,9 @@
     "versionCode":  2,
     "minSupportedCode":  1,
     "releaseDate":  "2026-12-06",
-    "sizeMb":  "71.5 MB",
+    "sizeMb":  "71.7 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "afa832a6ecf6e77eeef456f3f634c5f18bf57e6513d0d61fba4d570e17bea88f",
+    "sha256":  "1d3e4385b695180cda9a1cc6fccbb683615aaba016dc4e3728631d92ab59650d",
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [

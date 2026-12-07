@@ -172,7 +172,7 @@ function renderGallery() {
   const items = activeGalleryCat === "all" ? GALLERY : GALLERY.filter((g) => g.cat === activeGalleryCat);
   $("galleryGrid").innerHTML = items.map((g) => {
     const d = g[lang];
-    return `<article class="shot-card" data-shot="${g.id}"><div class="shot-media"><img src="${g.file}" alt="${d[0]}" loading="lazy" /><div class="shot-fallback" style="display:none"><span class="mock-badge">Siyaj v2.2.2</span><strong>${d[0]}</strong><span style="font-size:.76rem;color:var(--muted)">${d[1]}</span><code style="font-size:.7rem;color:var(--cyan)">${g.file}</code></div></div><div class="shot-info"><h4>${d[0]}</h4><p>${d[1]}</p></div></article>`;
+    return `<article class="shot-card" data-shot="${g.id}"><div class="shot-media"><img src="${g.file}" alt="${d[0]}" loading="lazy" /><div class="shot-fallback" style="display:none"><span class="mock-badge">Siyaj v2.2.3</span><strong>${d[0]}</strong><span style="font-size:.76rem;color:var(--muted)">${d[1]}</span><code style="font-size:.7rem;color:var(--cyan)">${g.file}</code></div></div><div class="shot-info"><h4>${d[0]}</h4><p>${d[1]}</p></div></article>`;
   }).join("");
   $("galleryGrid").querySelectorAll(".shot-card").forEach((card) => {
     const img = card.querySelector("img");

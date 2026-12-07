@@ -1,13 +1,13 @@
 {
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
-    "versionName":  "2.2.2",
-    "versionCode":  8,
+    "versionName": "2.2.3",
+    "versionCode": 9,
     "minSupportedCode":  1,
-    "releaseDate":  "2026-12-07",
-    "sizeMb":  "72.1 MB",
+    "releaseDate": "2026-12-07",
+    "sizeMb": "72.17 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "673f45b3373ed74f6649741ec68ab77c8015ddb09e0b585ae3eb3529d0ce08c6",
+    "sha256": "e9a1196b40275cf12374010162c0e0607e10bf9616ac5c33578772559dd68711",
     "downloadUrl":  "https://github.com/siyaj-security/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/siyaj-security/siyaj-releases/releases/latest",
     "changelogEn":  [

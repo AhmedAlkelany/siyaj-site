@@ -2,26 +2,24 @@
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
     "versionName":  "2.2.2",
-    "versionCode":  7,
+    "versionCode":  8,
     "minSupportedCode":  1,
     "releaseDate":  "2026-12-07",
     "sizeMb":  "72.1 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "2353d83c6c8fcc212354c6e6c16373510b88f46b62016746e913eeb8723092bf",
+    "sha256":  "cd97629357f51ca0feb41bf9655a5bb3bf8066abad5118e40d2af4a4dbb43fdb",
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [
                         "Added Scan QR from Gallery Image with instant VirusTotal \u0026 Siyaj AI inspection",
-                        "Improved Real-Time File Defender and EICAR signature detection across encodings",
-                        "Upgraded full-screen Browser Guard block UI with zero-flash Safe Back",
-                        "Added Siyaj Security VPN blocked domains log and deduplicated counter",
-                        "Instant sign-out reliability and quick scroll-to-bottom button in Siyaj AI"
+                        "Instant 302 canary trap redirection after logging visitor intelligence",
+                        "Full-screen Browser Guard block UI with Chrome return and clear override button",
+                        "Siyaj Security VPN blocked domains log, deduplicated counter, and AI input expansion"
                     ],
     "changelogAr":  [
                         "إضافة فحص رمز QR من صور المعرض مع التحليل الأمني الفوري",
-                        "تحسين درع الملفات اللحظي ورصد EICAR بشكل فوري",
-                        "تطوير صفحة حظر المتصفحات والرجوع الآمن الفوري",
-                        "إضافة سجل النطاقات المحظورة لدرع Siyaj VPN وضبط العداد",
-                        "تسريع تسجيل الخروج وإضافة سهم النزول السريع في المساعد الذكي"
+                        "توجيه مباشر فوري لروابط الطُعم بعد تسجيل بيانات الزائر",
+                        "صفحة حظر متكاملة لحارس المتصفحات ورجوع مباشر للمتصفح",
+                        "سجل النطاقات المحظورة للـ VPN وتوسع خانة الكتابة في المساعد"
                     ]
 }

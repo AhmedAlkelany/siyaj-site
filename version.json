@@ -8,8 +8,8 @@
     "sizeMb":  "72.17 MB",
     "minAndroid":  "Android 8.0+",
     "sha256":  "e9a1196b40275cf12374010162c0e0607e10bf9616ac5c33578772559dd68711",
-    "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj/releases/latest/download/siyaj-release.apk",
-    "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj/releases/latest",
+    "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+    "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [
                         "Enhanced File Defender, Browser Guard, and DNS Security VPN shields",
                         "Upgraded Siyaj AI assistant and threat investigation workflows",

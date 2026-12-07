@@ -8,8 +8,8 @@
     "sizeMb":  "72.1 MB",
     "minAndroid":  "Android 8.0+",
     "sha256":  "673f45b3373ed74f6649741ec68ab77c8015ddb09e0b585ae3eb3529d0ce08c6",
-    "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
+    "downloadUrl":  "https://github.com/siyaj-security/siyaj-releases/releases/latest/download/siyaj-release.apk",
+    "releaseUrl":  "https://github.com/siyaj-security/siyaj-releases/releases/latest",
     "changelogEn":  [
                         "Added Scan QR from Gallery Image with instant VirusTotal \u0026 Siyaj AI inspection",
                         "Instant 302 canary trap redirection after logging visitor intelligence",

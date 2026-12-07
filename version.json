@@ -1,25 +1,25 @@
 {
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
-    "versionName": "2.2.3",
-    "versionCode": 9,
+    "versionName":  "2.2.3",
+    "versionCode":  9,
     "minSupportedCode":  1,
-    "releaseDate": "2026-12-07",
-    "sizeMb": "72.17 MB",
+    "releaseDate":  "2026-12-07",
+    "sizeMb":  "72.17 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256": "e9a1196b40275cf12374010162c0e0607e10bf9616ac5c33578772559dd68711",
+    "sha256":  "e9a1196b40275cf12374010162c0e0607e10bf9616ac5c33578772559dd68711",
     "downloadUrl":  "https://github.com/siyaj-security/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/siyaj-security/siyaj-releases/releases/latest",
     "changelogEn":  [
-                        "Added Scan QR from Gallery Image with instant VirusTotal \u0026 Siyaj AI inspection",
-                        "Instant 302 canary trap redirection after logging visitor intelligence",
-                        "Full-screen Browser Guard block UI with Chrome return and clear override button",
-                        "Siyaj Security VPN blocked domains log, deduplicated counter, and AI input expansion"
+                        "Enhanced File Defender, Browser Guard, and DNS Security VPN shields",
+                        "Upgraded Siyaj AI assistant and threat investigation workflows",
+                        "Improved background service stability and Android compatibility",
+                        "UI refinements and overall performance optimizations"
                     ],
     "changelogAr":  [
-                        "إضافة فحص رمز QR من صور المعرض مع التحليل الأمني الفوري",
-                        "توجيه مباشر فوري لروابط الطُعم بعد تسجيل بيانات الزائر",
-                        "صفحة حظر متكاملة لحارس المتصفحات ورجوع مباشر للمتصفح",
-                        "سجل النطاقات المحظورة للـ VPN وتوسع خانة الكتابة في المساعد"
+                        "تطوير دروع الحماية: File Defender وBrowser Guard وDNS Security VPN",
+                        "تحسين المساعد الذكي Siyaj AI ومسارات فحص وتحليل التهديدات",
+                        "رفع استقرار خدمات العمل في الخلفية والتوافق مع أنظمة أندرويد",
+                        "تحسينات في واجهة المستخدم وسرعة استجابة التطبيق"
                     ]
 }

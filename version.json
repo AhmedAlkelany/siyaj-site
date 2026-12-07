@@ -1,25 +1,27 @@
 {
     "appName":  "Siyaj Cybersecurity Suite",
     "packageName":  "com.siyaj.security",
-    "versionName":  "2.2.1",
-    "versionCode":  6,
+    "versionName":  "2.2.2",
+    "versionCode":  7,
     "minSupportedCode":  1,
-    "releaseDate":  "2026-12-06",
-    "sizeMb":  "72 MB",
+    "releaseDate":  "2026-12-07",
+    "sizeMb":  "72.1 MB",
     "minAndroid":  "Android 8.0+",
-    "sha256":  "cde8b38865721cc218a9533060011a5de9447ee38c086d91e9962e5fd010c3a6",
+    "sha256":  "2353d83c6c8fcc212354c6e6c16373510b88f46b62016746e913eeb8723092bf",
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest",
     "changelogEn":  [
-                        "Universal Browser Guard to block phishing and malicious links across all browsers",
-                        "Local Siyaj Security VPN (DNS Firewall) blocking malicious domains",
-                        "Fixed EICAR detection in Full Scanner and Real-Time File Defender",
-                        "Added hotlines \u0026 name search in Caller ID and improved Canary Trap ISP intel"
+                        "Added Scan QR from Gallery Image with instant VirusTotal \u0026 Siyaj AI inspection",
+                        "Improved Real-Time File Defender and EICAR signature detection across encodings",
+                        "Upgraded full-screen Browser Guard block UI with zero-flash Safe Back",
+                        "Added Siyaj Security VPN blocked domains log and deduplicated counter",
+                        "Instant sign-out reliability and quick scroll-to-bottom button in Siyaj AI"
                     ],
     "changelogAr":  [
-                        "حارس المتصفحات الشامل لحظر الروابط الخبيثة والتصيد",
-                        "درع Siyaj VPN المحلي لحماية DNS وحجب النطاقات الخطرة",
-                        "إصلاح رصد EICAR في الفحص الشامل ودرع الملفات اللحظي",
-                        "دعم الخطوط الساخنة والبحث بالاسم في كاشف المتصل وتحسين روابط الطعم"
+                        "إضافة فحص رمز QR من صور المعرض مع التحليل الأمني الفوري",
+                        "تحسين درع الملفات اللحظي ورصد EICAR بشكل فوري",
+                        "تطوير صفحة حظر المتصفحات والرجوع الآمن الفوري",
+                        "إضافة سجل النطاقات المحظورة لدرع Siyaj VPN وضبط العداد",
+                        "تسريع تسجيل الخروج وإضافة سهم النزول السريع في المساعد الذكي"
                     ]
 }

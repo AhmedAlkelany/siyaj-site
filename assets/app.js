@@ -172,7 +172,7 @@ function renderGallery() {
   const items = activeGalleryCat === "all" ? GALLERY : GALLERY.filter((g) => g.cat === activeGalleryCat);
   $("galleryGrid").innerHTML = items.map((g) => {
     const d = g[lang];
-    return `<article class="shot-card" data-shot="${g.id}"><div class="shot-media"><img src="${g.file}" alt="${d[0]}" loading="lazy" /><div class="shot-fallback" style="display:none"><span class="mock-badge">Siyaj v2.2.3</span><strong>${d[0]}</strong><span style="font-size:.76rem;color:var(--muted)">${d[1]}</span><code style="font-size:.7rem;color:var(--cyan)">${g.file}</code></div></div><div class="shot-info"><h4>${d[0]}</h4><p>${d[1]}</p></div></article>`;
+    return `<article class="shot-card" data-shot="${g.id}"><div class="shot-media"><img src="${g.file}" alt="${d[0]}" loading="lazy" /><div class="shot-fallback" style="display:none"><span class="mock-badge">Siyaj v2.3.0</span><strong>${d[0]}</strong><span style="font-size:.76rem;color:var(--muted)">${d[1]}</span><code style="font-size:.7rem;color:var(--cyan)">${g.file}</code></div></div><div class="shot-info"><h4>${d[0]}</h4><p>${d[1]}</p></div></article>`;
   }).join("");
   $("galleryGrid").querySelectorAll(".shot-card").forEach((card) => {
     const img = card.querySelector("img");
@@ -216,9 +216,9 @@ function renderVersionUI() {
   if (!versionData) return;
   const v = versionData;
   $("liveVerBadge").textContent = `v${v.versionName} — ${lang === "ar" ? "الإصدار الرسمي الأحدث" : "Latest Verified Build"}`;
-  $("heroSizeVal").textContent = v.sizeMb || "72 MB";
+  $("heroSizeVal").textContent = v.sizeMb || "83.53 MB";
   $("dlTitle").textContent = `Siyaj v${v.versionName} (Android)`;
-  $("dlMeta").textContent = `${v.minAndroid || "Android 8.0+"} | ${v.sizeMb || "72 MB"} | Build ${v.versionCode || 6}`;
+  $("dlMeta").textContent = `${v.minAndroid || "Android 8.0+"} | ${v.sizeMb || "83.53 MB"} | Build ${v.versionCode || 6}`;
   $("drawerVerVal").textContent = `v${v.versionName}`;
   if (v.sha256) $("shaBox").textContent = v.sha256;
   if (v.downloadUrl) { $("dlApkBtn").href = v.downloadUrl; $("heroDownloadBtn").href = v.downloadUrl; }

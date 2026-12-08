@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+(function () {
+  if (/\.vercel\.app$/i.test(window.location.hostname)) {
+    var target = "https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash;
+    window.location.replace(target);
+  }
+})();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siyaj Web Portal — بوابة الفحص وتسجيل الدخول</title>
@@ -192,7 +200,7 @@
     "name": "Siyaj — تطبيق سياج للأمن السيبراني",
     "operatingSystem": "Android",
     "applicationCategory": "SecurityApplication",
-    "url": "https://siyaj.cloud/",
+    "url": "https://www.siyaj.cloud/",
     "author": {
       "@type": "Person",
       "name": "Siyaj Security"

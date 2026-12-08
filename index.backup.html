@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script>
+(function () {
+  if (/\.vercel\.app$/i.test(window.location.hostname)) {
+    var target = "https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash;
+    window.location.replace(target);
+  }
+})();
+</script>
   <meta name="google-site-verification" content="4Fv30hnUvpHaEz2bCEx95BlQYpmoxUsyvXEKWYfNqyo" />   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Siyaj — Personal SOC & Mobile Cybersecurity Suite</title>
@@ -213,9 +221,9 @@
   <meta name="keywords" content="Siyaj, Siyaj Cybersecurity, تطبيق سياج, الأمن السيبراني, Android SIEM, Magic Bytes Scanner, Anti-Phishing Android, Safe View Sandbox, Siyaj Security, Siyaj Security" />
   <meta name="author" content="Siyaj Security" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://siyaj.cloud/" />
+  <link rel="canonical" href="https://www.siyaj.cloud/" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://siyaj.cloud/" />
+  <meta property="og:url" content="https://www.siyaj.cloud/" />
   <meta property="og:title" content="Siyaj — Personal SOC & Mobile Cybersecurity Suite" />
   <meta property="og:description" content="All-in-one Android cybersecurity suite: Personal SIEM, Magic-Bytes file scanner, Zero-Click Safe View sandbox, Canary Traps, and on-device Siyaj-ML AI." />
   <meta name="twitter:card" content="summary_large_image" />
@@ -230,7 +238,7 @@
     "operatingSystem": "Android 8.0+",
     "applicationCategory": "SecurityApplication",
     "softwareVersion": "2.0.0",
-    "url": "https://siyaj.cloud/",
+    "url": "https://www.siyaj.cloud/",
     "downloadUrl": "https://github.com/siyaj-security/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "author": { "@type": "Person", "name": "Siyaj Security" }

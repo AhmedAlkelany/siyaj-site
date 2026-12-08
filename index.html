@@ -69,7 +69,7 @@
         <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="#videos" data-i18n="navVideos">Videos</a>
         <a href="#download" data-i18n="navDownload">Download</a>
-        <a href="/academy.html">الأكاديمية</a>
+        <a href="/academy.html" data-i18n="navAcademy">الأكاديمية</a>
       </nav>
       <div class="nav-actions">
         <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
@@ -309,5 +309,24 @@
   </section>
 
   <script type="module" src="assets/app.js"></script>
+<script>
+(function () {
+  const academyLabels = { ar: "الأكاديمية", en: "Academy" };
+  function syncAcademyNav() {
+    const el = document.querySelector('[data-i18n="navAcademy"]');
+    if (!el) return;
+    const isEn = document.documentElement.lang === "en" ||
+                 (document.getElementById("langBtn")?.textContent || "").trim().toUpperCase() === "AR";
+    el.textContent = isEn ? academyLabels.en : academyLabels.ar;
+  }
+  window.addEventListener("DOMContentLoaded", () => {
+    syncAcademyNav();
+    ["langBtn", "drawerLangBtn"].forEach((id) => {
+      const btn = document.getElementById(id);
+      if (btn) btn.addEventListener("click", () => setTimeout(syncAcademyNav, 0));
+    });
+  });
+})();
+</script>
 </body>
 </html>

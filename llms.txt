@@ -1,0 +1,18 @@
+# Siyaj Cybersecurity Suite (siyaj.cloud)
+
+> Mobile cybersecurity suite, threat defense platform, and Siyaj Academy.
+
+## Official Links
+- Home: https://siyaj.cloud/
+- Siyaj Academy: https://siyaj.cloud/academy
+- User Portal: https://siyaj.cloud/portal
+- Privacy Policy: https://siyaj.cloud/privacy
+- Release Metadata: https://siyaj.cloud/version.json
+
+## Core Tracks & Capabilities
+- Identity & Account Defense
+- Link & URL Threat Inspection
+- File Defense & Malware Analysis
+- Network, Wi-Fi & DNS Security
+- Breach Awareness & Incident Response
+- Siyaj Academy (Structured Cybersecurity Curriculum)

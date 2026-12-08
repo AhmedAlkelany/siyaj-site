@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://siyaj.cloud/sitemap.xml
+# AI / LLM discovery guide: https://siyaj.cloud/llms.txt

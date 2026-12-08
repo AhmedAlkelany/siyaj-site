@@ -158,3 +158,70 @@ html[dir="rtl"] .side-drawer{transform:translateX(-105%);}
     font-size: 0.72rem;
   }
 }
+/* === Siyaj Academy & Contact Styles === */
+.main-content {
+  padding: 2.5rem 0 4rem;
+}
+
+.hero-box {
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 2.5rem;
+}
+
+.hero-box h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.tracks-section,
+.lessons-section,
+.support-box {
+  margin-top: 2.5rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.15rem;
+}
+
+.card ul {
+  margin: 0.85rem 0 0;
+  padding-inline-start: 1.2rem;
+}
+
+.card li {
+  margin-bottom: 0.45rem;
+  line-height: 1.6;
+}
+
+.support-box {
+  padding: 1.75rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}

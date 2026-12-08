@@ -4,9 +4,9 @@ Contact: support@siyaj.cloud
 
 ## Key Pages
 - Home: https://www.siyaj.cloud/
-- Academy: https://www.siyaj.cloud/academy
-- Portal: https://www.siyaj.cloud/portal
-- Privacy Policy: https://www.siyaj.cloud/privacy
+- Academy: https://www.siyaj.cloud/academy.html
+- Portal: https://www.siyaj.cloud/portal.html
+- Privacy Policy: https://www.siyaj.cloud/privacy.html
 
 ## Scope
 Siyaj focuses on digital identity protection, URL and file inspection, network/DNS defense, leak awareness, and practical cybersecurity education in Arabic and English.

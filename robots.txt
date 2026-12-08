@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siyaj-site.vercel.app/sitemap.xml
+Sitemap: https://siyaj.cloud/sitemap.xml

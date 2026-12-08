@@ -11,5 +11,19 @@
       "destination": "https://www.siyaj.cloud/:path*",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/academy",
+      "destination": "/academy.html"
+    },
+    {
+      "source": "/portal",
+      "destination": "/portal.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    }
   ]
 }

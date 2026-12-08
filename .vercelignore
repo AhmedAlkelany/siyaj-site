@@ -1,0 +1,6 @@
+*.ps1
+*.backup.*
+index.backup.html
+raw-shots/
+.env
+.env.*

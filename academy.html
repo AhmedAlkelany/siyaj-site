@@ -256,13 +256,99 @@
       cta1: "Explore Tracks & Lessons",
       cta2: "Open Portal",
       tracksTitle: "Integrated Learning Tracks",
+      lessonsTitle: "Featured Practical Lessons",
+      playbookTitle: "Step-by-Step Practical Playbook",
       contactTitle: "Contact & Technical Support",
       contactP: "For technical inquiries about Siyaj, curriculum and lesson suggestions in the Academy, or direct security reports, reach us at our official email:",
       navHome: "Home",
       navAcademy: "Academy",
       navPortal: "User Portal",
       navPrivacy: "Privacy",
-      navContact: "Contact Us"
+      navContact: "Contact Us",
+      tracks: [
+        {
+          h3: "01. Identity, Accounts & Access Security",
+          p: "Build resilient protection for digital accounts using unique high-entropy passwords, multi-factor authentication (MFA / Passkeys), active session and device reviews, and reduced attack surface across email and financial accounts.",
+          li: [
+            "Detect credential stuffing and password reuse risks.",
+            "Secure primary email as the first defense line for account recovery.",
+            "Audit permissions granted to third-party apps and services."
+          ]
+        },
+        {
+          h3: "02. URL Anatomy, Redirects & Phishing Detection",
+          p: "Understand modern phishing links, redirect chains, lookalike/homograph domains, and tracking parameters—and how to inspect a link safely before opening it.",
+          li: [
+            "Read the true domain and distinguish subdomains from the apex domain.",
+            "Spot shortened links and deceptive pages mimicking official services.",
+            "Clean tracking parameters and verify final destination safety."
+          ]
+        },
+        {
+          h3: "03. File Inspection, Cryptography & Hashes",
+          p: "Handle downloaded, executable, and archive files safely; understand cryptographic digests like SHA-256; and evaluate suspicious file behavior before execution.",
+          li: [
+            "Verify file integrity and hash matching (Hash Verification).",
+            "Distinguish safe files from packed or disguised extensions.",
+            "Isolate and remove high-risk files immediately when detected."
+          ]
+        },
+        {
+          h3: "04. Network, DNS & Secure Connection Defense",
+          p: "Analyze public and home network risks, understand DNS and encryption via DNS-over-HTTPS / Private DNS, and detect unexpected interception, proxies, or rogue hotspots.",
+          li: [
+            "Block known malicious domains at the network/DNS layer.",
+            "Inspect connection posture, VPN, proxy, and Private DNS status.",
+            "Avoid exposing sensitive data over untrusted Wi-Fi networks."
+          ]
+        },
+        {
+          h3: "05. Breach Monitoring & Threat Intelligence",
+          p: "Understand how data leaks from compromised databases are abused in follow-up attacks, with structured steps to assess impact and secure affected accounts immediately.",
+          li: [
+            "Identify leaked data types (email, password, phone, session tokens).",
+            "Rotate compromised credentials and revoke active sessions promptly.",
+            "Monitor accounts post-breach for follow-up intrusion attempts."
+          ]
+        },
+        {
+          h3: "06. Rapid Digital Incident Response",
+          p: "Follow a clear action framework when encountering a malicious link, scam message, or suspected account/device compromise to contain impact and prevent escalation.",
+          li: [
+            "Disconnect or terminate suspicious sessions upon active suspicion.",
+            "Preserve evidence and indicators (URLs, messages, timestamps) before remediation.",
+            "Execute staged recovery starting with critical accounts then devices."
+          ]
+        }
+      ],
+      lessons: [
+        {
+          h3: "Practical Lesson: Spot a Phishing Message in 60 Seconds",
+          p: "Start by checking sender identity and the actual link domain rather than display text, watch for artificial urgency or threats, and verify through official channels directly."
+        },
+        {
+          h3: "Practical Lesson: Quick Checklist Before Opening Any Link or File",
+          p: "Verify link origin and context, inspect domain and redirects, avoid running unverified files from unknown sources, and check before granting permissions."
+        }
+      ],
+      playbook: [
+        {
+          h3: "Phase 1: Harden Accounts",
+          p: "Enable MFA on email and core accounts, use long unique passwords, and remove unfamiliar sessions or connected apps."
+        },
+        {
+          h3: "Phase 2: Inspect Links & Files",
+          p: "Verify the true domain before clicking, avoid files from untrusted sources, and check file safety before opening."
+        },
+        {
+          h3: "Phase 3: Secure Network & Connection",
+          p: "Use trusted networks, enable DNS protection and encrypted transport, and avoid sensitive entry on open networks."
+        },
+        {
+          h3: "Phase 4: Respond to Breaches",
+          p: "If a leak affects your email or account, change passwords immediately, enable sign-in alerts, and watch for unusual activity."
+        }
+      ]
     },
     ar: {
       dir: "rtl",
@@ -275,13 +361,99 @@
       cta1: "استعراض المسارات والدروس",
       cta2: "الدخول إلى البوابة",
       tracksTitle: "المسارات التعليمية المتكاملة",
+      lessonsTitle: "دروس تطبيقية مختارة",
+      playbookTitle: "دليل التطبيق العملي خطوة بخطوة",
       contactTitle: "تواصل معنا والدعم الفني",
       contactP: "للاستفسارات التقنية حول منصة سياج، مقترحات الدروس والمناهج في الأكاديمية، أو البلاغات والملاحظات الأمنية المباشرة، تواصل معنا عبر البريد الرسمي:",
       navHome: "الرئيسية",
       navAcademy: "الأكاديمية",
       navPortal: "بوابة المستخدم",
       navPrivacy: "الخصوصية",
-      navContact: "تواصل معنا"
+      navContact: "تواصل معنا",
+      tracks: [
+        {
+          h3: "01. تأمين الهوية والحسابات والوصول",
+          p: "بناء منظومة حماية متماسكة للحسابات الرقمية عبر كلمات مرور فريدة عالية العشوائية، تفعيل المصادقة متعددة العوامل (MFA / Passkeys)، مراجعة الجلسات والأجهزة المتصلة، وتقليل مساحات الهجوم في البريد والحسابات المالية.",
+          li: [
+            "كشف هجمات حشو بيانات الاعتماد (Credential Stuffing) وإعادة استخدام كلمات المرور.",
+            "تأمين البريد الأساسي كخط دفاع أول لاستعادة الحسابات.",
+            "مراجعة الصلاحيات الممنوحة للتطبيقات والخدمات الخارجية."
+          ]
+        },
+        {
+          h3: "02. تشريح الروابط والتوجيهات وكشف التصيّد",
+          p: "فهم كيفية عمل روابط التصيّد الحديثة، سلاسل إعادة التوجيه (Redirect Chains)، النطاقات المتشابهة والمضلّلة (Lookalike / Homograph Domains)، ومعاملات التتبع وكيف يتم تحليل الرابط قبل فتحه.",
+          li: [
+            "قراءة النطاق الحقيقي والتمييز بين النطاق الفرعي والنطاق الأساسي.",
+            "رصد الروابط المختصرة والصفحات الوهمية المقلّدة للخدمات الرسمية.",
+            "تنظيف معاملات التتبع وفحص سلامة الوجهة النهائية."
+          ]
+        },
+        {
+          h3: "03. فحص الملفات وسلامة التشفير والتجزئة (Hashes)",
+          p: "التعامل الآمن مع الملفات المحمّلة والملفات التنفيذية والمضغوطة، فهم البصمات الرقمية مثل SHA-256، وكيفية تقييم السلوك المشبوه للملفات قبل تشغيلها أو فتحها.",
+          li: [
+            "التحقق من سلامة الملفات وتطابق التجزئة (Hash Verification).",
+            "الفرق بين الملفات الآمنة والملفات المعبأة أو المموّهة بامتدادات مضللة.",
+            "إجراءات العزل والحذف الفوري عند رصد ملف عالي الخطورة."
+          ]
+        },
+        {
+          h3: "04. حماية الشبكات والـ DNS والاتصال الآمن",
+          p: "تحليل مخاطر الشبكات العامة والمنزلية، فهم دور نظام أسماء النطاقات (DNS) والتشفير عبر DNS-over-HTTPS / Private DNS، وكشف محاولات الاعتراض أو الـ Proxy غير المتوقع أو نقاط الوصول المشبوهة.",
+          li: [
+            "حجب النطاقات الخبيثة ومعروفة الخطورة على مستوى الشبكة.",
+            "فحص حالة الاتصال والـ VPN والـ Proxy والـ Private DNS.",
+            "تجنب تسريب البيانات الحساسة على شبكات Wi-Fi غير الموثوقة."
+          ]
+        },
+        {
+          h3: "05. رصد التسريبات واستخبارات التهديدات",
+          p: "فهم كيف تتسرب البيانات من قواعد البيانات المخترقة وكيف تُستغل في هجمات لاحقة، مع خطوات عملية منظمة لتقييم خطورة التسريب وتأمين الحسابات المتضررة فوراً.",
+          li: [
+            "تحديد نوع البيانات المسرّبة (بريد، كلمة مرور، رقم هاتف، بيانات جلسة).",
+            "تغيير بيانات الدخول المتأثرة وإلغاء الجلسات النشطة فوراً.",
+            "مراقبة الحسابات بعد التسريب لرصد أي محاولات اختراق متابعة."
+          ]
+        },
+        {
+          h3: "06. الاستجابة السريعة للحوادث الرقمية",
+          p: "إطار عملي واضح للتصرف عند التعرض لرابط خبيث أو رسالة احتيال أو اشتباه في اختراق حساب أو جهاز، لتقليل الأثر ومنع تفاقم الضرر.",
+          li: [
+            "فصل الاتصال أو إيقاف الجلسات المشبوهة عند الاشتباه الفعلي.",
+            "توثيق الأدلة والمؤشرات (روابط، رسائل، توقيتات) قبل المعالجة.",
+            "تطبيق خطة تعافٍ متدرجة تبدأ بالحسابات الحساسة ثم الأجهزة."
+          ]
+        }
+      ],
+      lessons: [
+        {
+          h3: "درس عملي: كيف تكتشف رسالة التصيّد الاحتيالية خلال 60 ثانية؟",
+          p: "ابدأ بفحص هوية المرسل والنطاق الفعلي للرابط لا النص الظاهر، ثم راقب عنصر الاستعجال أو التهديد المصطنع، وتحقق من القناة الرسمية مباشرة دون الاعتماد على روابط الرسالة."
+        },
+        {
+          h3: "درس عملي: قائمة الفحص السريع قبل فتح أي رابط أو ملف",
+          p: "تحقق من مصدر الرابط وسياقه، افحص النطاق والتوجيهات، تجنّب تشغيل ملفات غير موثوقة من مصادر مجهولة، واعتمد على الفحص والتحقق المسبق قبل منح أي صلاحيات."
+        }
+      ],
+      playbook: [
+        {
+          h3: "المرحلة الأولى: تحصين الحسابات",
+          p: "فعّل المصادقة متعددة العوامل على البريد والحسابات الأساسية، استخدم كلمات مرور فريدة طويلة، واحذف الجلسات أو التطبيقات غير المعروفة."
+        },
+        {
+          h3: "المرحلة الثانية: فحص الروابط والملفات",
+          p: "تأكد من النطاق الحقيقي للرابط قبل الضغط، تجنّب الملفات القادمة من مصادر غير موثوقة، وتحقق من سلامة الملفات قبل فتحها."
+        },
+        {
+          h3: "المرحلة الثالثة: تأمين الاتصال والشبكة",
+          p: "استخدم شبكات موثوقة، فعّل حماية DNS والاتصال الآمن، وتجنّب إدخال بيانات حساسة على اتصالات عامة غير مشفّرة."
+        },
+        {
+          h3: "المرحلة الرابعة: التعامل مع التسريبات",
+          p: "عند ظهور تسريب مرتبط ببريدك أو حسابك، غيّر كلمة المرور فوراً، فعّل تنبيهات الدخول، وراقب أي نشاط غير معتاد."
+        }
+      ]
     }
   };
 
@@ -298,6 +470,22 @@
     return "ar";
   }
 
+  function applyCards(cards, items) {
+    if (!cards || !items) return;
+    for (var i = 0; i < cards.length && i < items.length; i++) {
+      var h3 = cards[i].querySelector("h3");
+      var p = cards[i].querySelector("p");
+      if (h3 && items[i].h3) h3.textContent = items[i].h3;
+      if (p && items[i].p) p.textContent = items[i].p;
+      if (items[i].li) {
+        var lis = cards[i].querySelectorAll("ul li");
+        for (var j = 0; j < lis.length && j < items[i].li.length; j++) {
+          lis[j].textContent = items[i].li[j];
+        }
+      }
+    }
+  }
+
   function applyLang(code) {
     var d = dict[code] || dict.ar;
     document.documentElement.lang = d.lang;
@@ -308,7 +496,7 @@
     var h1 = document.querySelector(".hero-box h1");
     var heroP = document.querySelector(".hero-box > p");
     var actions = document.querySelectorAll(".hero-actions a");
-    var tracksH2 = document.querySelector("#curriculum > h2");
+    var sections = document.querySelectorAll("main > section");
     var contactH2 = document.querySelector("#contact > h2");
     var contactP = document.querySelector("#contact > p");
     var navLinks = document.querySelectorAll(".nav-links a");
@@ -319,7 +507,20 @@
     if (heroP) heroP.textContent = d.heroP;
     if (actions[0]) actions[0].textContent = d.cta1;
     if (actions[1]) actions[1].textContent = d.cta2;
-    if (tracksH2) tracksH2.textContent = d.tracksTitle;
+
+    if (sections.length >= 4) {
+      var hTracks = sections[1].querySelector("h2");
+      var hLessons = sections[2].querySelector("h2");
+      var hPlaybook = sections[3].querySelector("h2");
+      if (hTracks) hTracks.textContent = d.tracksTitle;
+      if (hLessons) hLessons.textContent = d.lessonsTitle;
+      if (hPlaybook) hPlaybook.textContent = d.playbookTitle;
+
+      applyCards(sections[1].querySelectorAll(".cards-grid .card"), d.tracks);
+      applyCards(sections[2].querySelectorAll(".cards-grid .card"), d.lessons);
+      applyCards(sections[3].querySelectorAll(".cards-grid .card"), d.playbook);
+    }
+
     if (contactH2) contactH2.textContent = d.contactTitle;
     if (contactP) contactP.textContent = d.contactP;
 
@@ -339,8 +540,7 @@
     } catch (e) {}
   }
 
-  var current = detectLang();
-  applyLang(current);
+  applyLang(detectLang());
 
   var switcher = document.getElementById("langSwitchBtn");
   if (switcher) {

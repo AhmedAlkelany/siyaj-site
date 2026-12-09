@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>أكاديمية سياج التفاعلية | Siyaj Interactive SOC, Splunk & CTF Labs</title>
-  <meta name="description" content="مختبرات أمن سيبراني تفاعلية حقيقية: محرك استعلامات Splunk SPL، طرفية تحقيق رقمي DFIR Terminal، وتحديات CTF مع نظام نقاط ورتب." />
+  <title>أكاديمية سياج التفاعلية | Siyaj Live SOC, Pentest & Courses</title>
+  <meta name="description" content="بيئة تدريب أمن سيبراني حية متكاملة: Splunk SIEM، طرفية DFIR، اختراق الويب OWASP (SQLi/IDOR/JWT)، AttackBox لاختبار الاختراق، وقسم الكورسات المرئية." />
   <link rel="canonical" href="https://www.siyaj.cloud/academy.html" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,53 +12,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
   <style>
-    .arena-bar{display:grid;grid-template-columns:1.2fr 1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(12,22,43,.95),rgba(17,31,59,.92));border:1px solid rgba(0,229,255,.28);border-radius:20px;padding:18px 20px;margin:20px 0;}
+    .arena-bar{display:grid;grid-template-columns:1.25fr 1fr auto;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(12,22,43,.95),rgba(17,31,59,.92));border:1px solid rgba(0,229,255,.28);border-radius:20px;padding:18px 20px;margin:20px 0;}
     .xp-track{height:10px;border-radius:999px;background:#040812;border:1px solid var(--border);overflow:hidden;margin-top:8px;}
     .xp-fill{height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#10b981);transition:width .35s ease;}
     .rank-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:var(--gold);font-size:.8rem;font-weight:900;}
     .room-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px;}
-    .room-tab{text-align:start;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);color:var(--txt);cursor:pointer;transition:.2s;font-family:inherit;display:flex;flex-direction:column;gap:6px;}
-    .room-tab:hover{border-color:rgba(0,229,255,.45);}
-    .room-tab.active{background:linear-gradient(155deg,rgba(0,229,255,.14),rgba(16,185,129,.08));border-color:var(--cyan);box-shadow:0 10px 28px rgba(0,229,255,.12);}
+    .room-tab{text-align:start;padding:14px 15px;border-radius:16px;background:var(--card);border:1px solid var(--border);color:var(--txt);cursor:pointer;transition:.2s;font-family:inherit;display:flex;flex-direction:column;gap:5px;}
+    .room-tab:hover{border-color:rgba(0,229,255,.45);transform:translateY(-2px);}
+    .room-tab.active{background:linear-gradient(155deg,rgba(0,229,255,.15),rgba(16,185,129,.09));border-color:var(--cyan);box-shadow:0 10px 28px rgba(0,229,255,.14);}
     .room-tab .rt-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;}
-    .room-tab strong{font-size:.96rem;}
-    .room-tab span.rt-sub{font-size:.78rem;color:var(--muted);}
+    .room-tab strong{font-size:.93rem;}
+    .room-tab span.rt-sub{font-size:.76rem;color:var(--muted);line-height:1.45;}
+    .badge-red{background:rgba(239,68,68,.14)!important;color:#f87171!important;border-color:rgba(239,68,68,.35)!important;}
+    .badge-gold{background:rgba(245,158,11,.14)!important;color:#fbbf24!important;border-color:rgba(245,158,11,.35)!important;}
     .room-panel{display:none;}
     .room-panel.active{display:block;}
     .lab-split{display:grid;grid-template-columns:1.35fr .95fr;gap:18px;align-items:start;}
-    .lab-box{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
-    .lab-head{padding:14px 16px;background:rgba(4,8,18,.78);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .lab-box{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:16px;}
+    .lab-head{padding:13px 16px;background:rgba(4,8,18,.82);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
     .lab-body{padding:16px;}
-    /* Splunk Workbench */
+    /* Splunk & Terminal */
     .spl-bar{display:flex;gap:8px;margin-bottom:10px;direction:ltr;}
-    .spl-input{flex:1;min-width:0;font-family:"JetBrains Mono",monospace;font-size:.82rem;padding:11px 13px;border-radius:12px;background:#040812;border:1px solid rgba(0,229,255,.32);color:#7dd3fc;outline:none;direction:ltr;text-align:left;}
-    .spl-input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,229,255,.15);}
+    .spl-input{flex:1;min-width:0;font-family:"JetBrains Mono",monospace;font-size:.82rem;padding:10px 12px;border-radius:12px;background:#040812;border:1px solid rgba(0,229,255,.32);color:#7dd3fc;outline:none;direction:ltr;text-align:left;}
+    .spl-input:focus{border-color:var(--cyan);}
     .quick-cmds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;direction:ltr;}
     .cmd-chip{font-family:"JetBrains Mono",monospace;font-size:.72rem;padding:5px 9px;border-radius:8px;background:#071022;border:1px solid var(--border);color:#cbd5e1;cursor:pointer;transition:.15s;}
     .cmd-chip:hover{border-color:var(--cyan);color:var(--cyan);}
     .log-wrap{max-height:420px;overflow:auto;border:1px solid var(--border);border-radius:12px;background:#040812;direction:ltr;text-align:left;}
-    .log-table{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:.74rem;}
+    .log-table{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:.73rem;}
     .log-table th{position:sticky;top:0;background:#0b152b;color:var(--cyan);padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;}
     .log-table td{padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.1);color:#e2e8f0;vertical-align:top;word-break:break-word;}
-    .log-table tr:hover td{background:rgba(0,229,255,.05);}
     .sev-high{color:#f87171;font-weight:700;}
     .sev-med{color:#fbbf24;font-weight:700;}
     .sev-low{color:#34d399;}
-    /* Interactive Terminal */
-    .term-screen{background:#030711;border:1px solid rgba(16,185,129,.35);border-radius:14px;padding:14px;font-family:"JetBrains Mono",monospace;font-size:.78rem;line-height:1.6;color:#d1fae5;height:360px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;}
+    .term-screen{background:#030711;border:1px solid rgba(16,185,129,.35);border-radius:14px;padding:14px;font-family:"JetBrains Mono",monospace;font-size:.77rem;line-height:1.6;color:#d1fae5;height:360px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;}
+    .term-screen.red-box{border-color:rgba(239,68,68,.42);color:#e2e8f0;}
     .term-line-cmd{color:#38bdf8;font-weight:700;}
     .term-line-err{color:#f87171;}
     .term-line-flag{color:#fbbf24;font-weight:700;}
+    .term-line-ok{color:#34d399;font-weight:700;}
     .term-input-row{display:flex;align-items:center;gap:8px;margin-top:10px;background:#040812;border:1px solid var(--border);border-radius:12px;padding:6px 10px;direction:ltr;}
-    .term-prompt{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--emerald);font-weight:700;white-space:nowrap;}
+    .term-prompt{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--emerald);font-weight:700;white-space:nowrap;}
+    .term-prompt.red{color:#f87171;}
     .term-input{flex:1;min-width:0;background:transparent;border:none;color:#f8fafc;font-family:"JetBrains Mono",monospace;font-size:.82rem;outline:none;direction:ltr;text-align:left;}
-    /* Tasks & Flags */
+    /* Tasks */
     .task-card{background:rgba(5,9,20,.65);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;transition:.2s;}
     .task-card.solved{border-color:rgba(16,185,129,.5);background:rgba(16,185,129,.07);}
     .task-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
     .task-xp{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(0,229,255,.12);color:var(--cyan);}
     .task-card.solved .task-xp{background:rgba(16,185,129,.2);color:var(--emerald);}
-    .task-q{font-size:.86rem;color:#e2e8f0;margin-bottom:10px;line-height:1.55;}
+    .task-q{font-size:.85rem;color:#e2e8f0;margin-bottom:10px;line-height:1.55;}
     .flag-row{display:flex;gap:8px;direction:ltr;}
     .flag-input{flex:1;min-width:0;padding:9px 11px;border-radius:10px;background:#040812;border:1px solid var(--border);color:var(--txt);font-family:"JetBrains Mono",monospace;font-size:.79rem;outline:none;direction:ltr;text-align:left;}
     .flag-input:focus{border-color:var(--cyan);}
@@ -67,16 +70,33 @@
     .task-msg.err{color:var(--red);}
     .hint-btn{background:none;border:none;color:var(--gold);font-size:.75rem;font-weight:700;cursor:pointer;margin-top:6px;padding:0;font-family:inherit;}
     .hint-box{display:none;margin-top:6px;padding:8px 10px;border-radius:9px;background:rgba(245,158,11,.1);border:1px dashed rgba(245,158,11,.38);font-size:.77rem;color:#fde68a;}
+    /* Pentest Sub-tabs & HTTP Inspector */
+    .sub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+    .sub-btn{padding:7px 13px;border-radius:10px;background:#071022;border:1px solid var(--border);color:var(--muted);font-size:.8rem;font-weight:800;cursor:pointer;font-family:inherit;}
+    .sub-btn.active{background:rgba(239,68,68,.15);border-color:#f87171;color:#fca5a5;}
+    .pentest-pane{display:none;}
+    .pentest-pane.active{display:block;}
+    .http-box{font-family:"JetBrains Mono",monospace;font-size:.75rem;background:#040812;border:1px solid var(--border);border-radius:12px;padding:12px;direction:ltr;text-align:left;color:#cbd5e1;white-space:pre-wrap;word-break:break-word;margin-top:10px;min-height:110px;}
     .eml-box{font-family:"JetBrains Mono",monospace;font-size:.75rem;background:#040812;border:1px solid var(--border);border-radius:12px;padding:14px;direction:ltr;text-align:left;overflow-x:auto;line-height:1.65;color:#cbd5e1;white-space:pre-wrap;}
     .eml-bad{color:#f87171;font-weight:700;}
     .eml-warn{color:#fbbf24;font-weight:700;}
+    /* Animated Firewall Visualizer (Courses Room) */
+    .fw-stage{background:#040915;border:1px solid rgba(0,229,255,.28);border-radius:18px;padding:18px;margin-bottom:18px;}
+    .fw-diagram{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:16px 0;position:relative;}
+    .fw-node{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;}
+    .fw-wall{background:linear-gradient(180deg,rgba(239,68,68,.18),rgba(245,158,11,.15));border:2px solid #f59e0b;border-radius:16px;padding:14px 18px;text-align:center;min-width:130px;box-shadow:0 0 24px rgba(245,158,11,.22);}
+    .fw-log{font-family:"JetBrains Mono",monospace;font-size:.74rem;background:#03060f;border:1px solid var(--border);border-radius:10px;padding:10px;max-height:140px;overflow-y:auto;direction:ltr;text-align:left;}
+    .course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px;}
+    .course-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;}
+    .course-thumb{padding:18px;background:linear-gradient(135deg,#0f1e3a,#060b18);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    .course-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1;}
     @media(max-width:960px){
-      .arena-bar,.room-tabs,.lab-split{grid-template-columns:1fr;}
+      .arena-bar,.room-tabs,.lab-split,.fw-diagram{grid-template-columns:1fr;}
     }
     @media(max-width:640px){
       .spl-bar,.flag-row{flex-direction:column;}
       .spl-bar .btn,.flag-row .btn{width:100%;}
-      .term-screen{height:300px;font-size:.73rem;}
+      .term-screen{height:290px;font-size:.73rem;}
     }
   </style>
 </head>
@@ -89,7 +109,7 @@
       </a>
       <nav class="nav-links">
         <a href="/" data-ac="navHome">الرئيسية</a>
-        <a href="#arena" class="active" data-ac="navArena">مختبرات العمليات (Labs)</a>
+        <a href="#arena" class="active" data-ac="navArena">المعامل الحية (Live Labs)</a>
         <a href="portal.html" data-ac="navPortal">بوابة الويب</a>
         <a href="/#contact" data-ac="navContact">تواصل معنا</a>
       </nav>
@@ -101,17 +121,17 @@
   </header>
 
   <main id="arena" class="container" style="padding-bottom:48px">
-    <!-- Top Progress & Gamification Bar -->
+    <!-- Top Progress & Rank Bar -->
     <section class="arena-bar">
       <div>
-        <div class="sec-kicker" data-ac="kicker">HANDS-ON SOC • SPLUNK SIEM • DFIR TERMINAL • CTF</div>
-        <h1 style="font-size:clamp(1.35rem,2.6vw,1.95rem);font-weight:900;line-height:1.25" data-ac="title">ساحة التدريب السيبراني العملي (Siyaj Labs)</h1>
-        <p style="font-size:.86rem;color:var(--muted);margin-top:4px" data-ac="sub">طبّق بنفسك كما في TryHackMe: اكتب استعلامات Splunk SPL حقيقية، شغّل أوامر الـ Terminal على ملفات حادث فعلي، واستخرج الأعلام (Flags).</p>
+        <div class="sec-kicker" data-ac="kicker">LIVE SOC • SPLUNK SIEM • OWASP PENTEST • ATTACKBOX • COURSES</div>
+        <h1 style="font-size:clamp(1.35rem,2.6vw,1.95rem);font-weight:900;line-height:1.25" data-ac="title">ساحة سياج الحية للعمليات الأمنية واختبار الاختراق</h1>
+        <p style="font-size:.86rem;color:var(--muted);margin-top:4px" data-ac="sub">6 غرف عملية حقيقية: تحليل Splunk، طرفية DFIR، استغلال ثغرات SQLi/IDOR/JWT، صندوق هجوم AttackBox، وقسم الكورسات المرئية المتحركة.</p>
       </div>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <span class="rank-pill" id="rankBadge">&#128737; SOC Trainee</span>
-          <strong style="font-size:.86rem;color:var(--cyan)"><span id="xpVal">0</span> / 1000 XP (<span id="solvedVal">0</span>/10)</strong>
+          <strong style="font-size:.86rem;color:var(--cyan)"><span id="xpVal">0</span> / 1800 XP (<span id="solvedVal">0</span>/18)</strong>
         </div>
         <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
       </div>
@@ -120,32 +140,47 @@
       </div>
     </section>
 
-    <!-- 3 Interactive Rooms Selector -->
+    <!-- 6 Interactive Rooms Selector -->
     <div class="room-tabs" role="tablist">
       <button class="room-tab active" data-room="room1" type="button">
-        <div class="rt-top"><span class="track-badge">ROOM 01 • SPLUNK SIEM</span><span class="pill-ok" id="r1Stat">0/4</span></div>
+        <div class="rt-top"><span class="track-badge">01 • SPLUNK SIEM</span><span class="pill-ok" id="r1Stat">0/4</span></div>
         <strong data-ac="r1Title">تحقيق هجوم حي عبر Splunk SPL</strong>
-        <span class="rt-sub" data-ac="r1Sub">ابحث داخل سجلات Auth وWindows وDNS واكشف المهاجم وC2</span>
+        <span class="rt-sub" data-ac="r1Sub">سجلات Auth وWindows وDNS وProxy لكشف المهاجم وC2</span>
       </button>
       <button class="room-tab" data-room="room2" type="button">
-        <div class="rt-top"><span class="track-badge">ROOM 02 • DFIR TERMINAL</span><span class="pill-ok" id="r2Stat">0/3</span></div>
+        <div class="rt-top"><span class="track-badge">02 • DFIR TERMINAL</span><span class="pill-ok" id="r2Stat">0/3</span></div>
         <strong data-ac="r2Title">طرفية التحقيق الرقمي وفحص الملفات</strong>
-        <span class="rt-sub" data-ac="r2Sub">شغّل file وsha256sum وstrings وbase64 -d لاستخراج الأعلام</span>
+        <span class="rt-sub" data-ac="r2Sub">أوامر file وsha256sum وstrings وbase64 على أدلة فعلية</span>
       </button>
       <button class="room-tab" data-room="room3" type="button">
-        <div class="rt-top"><span class="track-badge">ROOM 03 • EMAIL & DMARC</span><span class="pill-ok" id="r3Stat">0/3</span></div>
+        <div class="rt-top"><span class="track-badge">03 • EMAIL & DMARC</span><span class="pill-ok" id="r3Stat">0/3</span></div>
         <strong data-ac="r3Title">تحليل ترويسات التصيد وSPF/DMARC</strong>
-        <span class="rt-sub" data-ac="r3Sub">افحص ترويسة بريد احتيالي بنكي وحدد نقاط الفشل والانتحال</span>
+        <span class="rt-sub" data-ac="r3Sub">كشف الانتحال البنكي وتحديد سياسة DNS الصحيحة</span>
+      </button>
+      <button class="room-tab" data-room="room4" type="button">
+        <div class="rt-top"><span class="track-badge badge-red">04 • OWASP PENTEST</span><span class="pill-ok" id="r4Stat">0/4</span></div>
+        <strong data-ac="r4Title">معمل اختراق الويب (SQLi / IDOR / JWT)</strong>
+        <span class="rt-sub" data-ac="r4Sub">استغلال ثغرات ويب حقيقية + أداة Repeater لتعديل الطلبات</span>
+      </button>
+      <button class="room-tab" data-room="room5" type="button">
+        <div class="rt-top"><span class="track-badge badge-red">05 • LIVE ATTACKBOX</span><span class="pill-ok" id="r5Stat">0/4</span></div>
+        <strong data-ac="r5Title">صندوق الهجوم (Nmap / Gobuster / SSH)</strong>
+        <span class="rt-sub" data-ac="r5Sub">اختراق سيرفر هدف 10.10.99.50 حتى صلاحيات Root + لينكس حي</span>
+      </button>
+      <button class="room-tab" data-room="room6" type="button">
+        <div class="rt-top"><span class="track-badge badge-gold">06 • VIDEO COURSES</span><span class="pill-ok">LIVE</span></div>
+        <strong data-ac="r6Title">الكورسات المرئية والمحاكي المتحرك</strong>
+        <span class="rt-sub" data-ac="r6Sub">محاكي الفايروول المتحرك + مسارات فيديوهات الكورس الاحترافية</span>
       </button>
     </div>
 
-    <!-- ROOM 1: LIVE SPLUNK SIEM WORKBENCH -->
+    <!-- ROOM 1: LIVE SPLUNK SIEM -->
     <section id="room1" class="room-panel active">
       <div class="lab-split">
         <div class="lab-box">
           <div class="lab-head">
             <strong data-ac="splHead">محرك بحث السجلات (Siyaj SPL Simulator)</strong>
-            <span style="font-size:.78rem;color:var(--emerald)" id="splCount">24 Events Indexed</span>
+            <span style="font-size:.78rem;color:var(--emerald)" id="splCount">18 Events Indexed</span>
           </div>
           <div class="lab-body">
             <div class="spl-bar">
@@ -164,21 +199,18 @@
           </div>
         </div>
         <div class="lab-box">
-          <div class="lab-head">
-            <strong data-ac="r1TasksHead">مهام التحقيق (أدخل الإجابات للتحقق)</strong>
-            <span class="track-badge">400 XP</span>
-          </div>
+          <div class="lab-head"><strong data-ac="r1TasksHead">مهام التحقيق (Splunk SOC)</strong><span class="track-badge">400 XP</span></div>
           <div class="lab-body" id="room1Tasks"></div>
         </div>
       </div>
     </section>
 
-    <!-- ROOM 2: INTERACTIVE DFIR TERMINAL -->
+    <!-- ROOM 2: DFIR TERMINAL -->
     <section id="room2" class="room-panel">
       <div class="lab-split">
         <div class="lab-box">
           <div class="lab-head">
-            <strong data-ac="termHead">طرفية سياج للتحقيق الرقمي (analyst@siyaj-soc:~/evidence)</strong>
+            <strong data-ac="termHead">طرفية التحقيق الرقمي (analyst@siyaj:~/evidence)</strong>
             <button id="termClearBtn" class="btn btn-ghost" style="padding:5px 10px;font-size:.75rem" type="button">clear</button>
           </div>
           <div class="lab-body">
@@ -188,28 +220,24 @@
               <button class="cmd-chip term-preset" data-c="cat README.txt" type="button">cat README.txt</button>
               <button class="cmd-chip term-preset" data-c="file invoice_2026.pdf.exe" type="button">file invoice_2026.pdf.exe</button>
               <button class="cmd-chip term-preset" data-c="strings invoice_2026.pdf.exe" type="button">strings invoice_2026.pdf.exe</button>
-              <button class="cmd-chip term-preset" data-c="sha256sum invoice_2026.pdf.exe" type="button">sha256sum</button>
               <button class="cmd-chip term-preset" data-c="base64 -d encoded_c2.b64" type="button">base64 -d encoded_c2.b64</button>
             </div>
             <div id="termScreen" class="term-screen"></div>
             <div class="term-input-row">
               <span class="term-prompt">analyst@siyaj:~/evidence$</span>
-              <input id="termInput" class="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type command (e.g. ls, file invoice_2026.pdf.exe)..." />
+              <input id="termInput" class="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="ls, file invoice_2026.pdf.exe, strings..." />
               <button id="termRunBtn" class="btn btn-primary" style="padding:6px 12px;font-size:.78rem" type="button">Run</button>
             </div>
           </div>
         </div>
         <div class="lab-box">
-          <div class="lab-head">
-            <strong data-ac="r2TasksHead">مهام فحص الأدلة واستخراج الأعلام</strong>
-            <span class="track-badge">300 XP</span>
-          </div>
+          <div class="lab-head"><strong data-ac="r2TasksHead">مهام فحص الأدلة (DFIR)</strong><span class="track-badge">300 XP</span></div>
           <div class="lab-body" id="room2Tasks"></div>
         </div>
       </div>
     </section>
 
-    <!-- ROOM 3: EMAIL HEADERS & DMARC FORENSICS -->
+    <!-- ROOM 3: EMAIL HEADERS & DMARC -->
     <section id="room3" class="room-panel">
       <div class="lab-split">
         <div class="lab-box">
@@ -238,19 +266,176 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           </div>
         </div>
         <div class="lab-box">
-          <div class="lab-head">
-            <strong data-ac="r3TasksHead">مهام تحليل التصيد وحماية النطاق</strong>
-            <span class="track-badge">300 XP</span>
-          </div>
+          <div class="lab-head"><strong data-ac="r3TasksHead">مهام تحليل التصيد (Email Auth)</strong><span class="track-badge">300 XP</span></div>
           <div class="lab-body" id="room3Tasks"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ROOM 4: LIVE OWASP WEB PENTEST SANDBOX -->
+    <section id="room4" class="room-panel">
+      <div class="lab-split">
+        <div class="lab-box">
+          <div class="lab-head">
+            <strong data-ac="owaspHead">تطبيق ويب مصاب حي (Target: vuln-bank.siyaj.local)</strong>
+            <span class="track-badge badge-red">LIVE EXPLOIT LAB</span>
+          </div>
+          <div class="lab-body">
+            <div class="sub-tabs">
+              <button class="sub-btn active" data-pt="ptSqli" type="button">1) SQL Injection Login</button>
+              <button class="sub-btn" data-pt="ptIdor" type="button">2) IDOR API Repeater</button>
+              <button class="sub-btn" data-pt="ptJwt" type="button">3) JWT Role Forgery</button>
+            </div>
+
+            <!-- SQLi Pane -->
+            <div id="ptSqli" class="pentest-pane active">
+              <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px" data-ac="sqliDesc">الاستعلام الخلفي المصاب: <code style="color:#fca5a5">SELECT * FROM users WHERE username='$user' AND password='$pass'</code></p>
+              <div class="spl-bar">
+                <input id="sqliUser" class="spl-input" type="text" placeholder="Username (try SQLi payload...)" value="admin" />
+                <input id="sqliPass" class="spl-input" type="text" placeholder="Password" value="1234" />
+                <button id="sqliBtn" class="btn btn-primary" type="button">Login</button>
+              </div>
+              <div class="quick-cmds">
+                <button class="cmd-chip" id="sqliPreset1" type="button">Normal: admin / 1234</button>
+                <button class="cmd-chip" id="sqliPreset2" type="button">Payload: ' OR '1'='1' --</button>
+              </div>
+              <div id="sqliOut" class="http-box">HTTP/1.1 — Ready. Send a login request to inspect the live SQL query & server response.</div>
+            </div>
+
+            <!-- IDOR Pane -->
+            <div id="ptIdor" class="pentest-pane">
+              <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px" data-ac="idorDesc">أنت مسجّل كعميل عادي برقم فاتورة <code style="color:#7dd3fc">1042</code>. عدّل المعرّف في الطلب لاستكشاف ثغرة Broken Access Control (IDOR):</p>
+              <div class="spl-bar">
+                <input id="idorUrl" class="spl-input" type="text" value="GET /api/v1/invoice?id=1042" />
+                <button id="idorBtn" class="btn btn-primary" type="button">Send Request</button>
+              </div>
+              <div class="quick-cmds">
+                <button class="cmd-chip idor-p" data-u="GET /api/v1/invoice?id=1042" type="button">id=1042 (Yours)</button>
+                <button class="cmd-chip idor-p" data-u="GET /api/v1/invoice?id=1041" type="button">id=1041</button>
+                <button class="cmd-chip idor-p" data-u="GET /api/v1/invoice?id=1001" type="button">id=1001 (Admin?)</button>
+              </div>
+              <div id="idorOut" class="http-box">HTTP/1.1 — Click Send Request to test the API endpoint.</div>
+            </div>
+
+            <!-- JWT Pane -->
+            <div id="ptJwt" class="pentest-pane">
+              <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px" data-ac="jwtDesc">السيرفر المصاب يقبل التوكن بخوارزمية <code style="color:#fbbf24">alg: none</code> بدون تحقق من التوقيع. عدّل الـ JSON أدناه لتصبح <code style="color:#34d399">"role": "admin"</code> واضغط إرسال:</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr;margin-bottom:10px">
+                <div>
+                  <label style="font-size:.72rem;color:var(--cyan);display:block;margin-bottom:4px">JWT Header (JSON)</label>
+                  <textarea id="jwtHeader" class="spl-input" style="width:100%;height:84px;resize:vertical">{"alg":"HS256","typ":"JWT"}</textarea>
+                </div>
+                <div>
+                  <label style="font-size:.72rem;color:var(--emerald);display:block;margin-bottom:4px">JWT Payload (JSON)</label>
+                  <textarea id="jwtPayload" class="spl-input" style="width:100%;height:84px;resize:vertical">{"sub":"user_99","role":"guest"}</textarea>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;direction:ltr">
+                <button id="jwtForgeBtn" class="btn btn-primary" type="button">Send Forged Token to /api/admin</button>
+                <button id="jwtHintFill" class="btn btn-ghost" type="button">Auto-Set alg:none</button>
+              </div>
+              <div id="jwtOut" class="http-box">Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="lab-head"><strong data-ac="r4TasksHead">مهام اختراق الويب (OWASP)</strong><span class="track-badge badge-red">400 XP</span></div>
+          <div class="lab-body" id="room4Tasks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 5: LIVE PENTEST ATTACKBOX (KILL CHAIN) -->
+    <section id="room5" class="room-panel">
+      <div class="lab-split">
+        <div class="lab-box">
+          <div class="lab-head">
+            <strong data-ac="atkHead">صندوق الهجوم (root@siyaj-attackbox) — الهدف: 10.10.99.50</strong>
+            <div style="display:flex;gap:8px;align-items:center">
+              <a href="https://webvm.io/" target="_blank" rel="noopener" class="btn btn-gold" style="padding:5px 11px;font-size:.74rem" data-ac="webvmBtn">&#128187; تشغيل Debian Linux كامل</a>
+              <button id="atkClearBtn" class="btn btn-ghost" style="padding:5px 10px;font-size:.74rem" type="button">clear</button>
+            </div>
+          </div>
+          <div class="lab-body">
+            <div class="quick-cmds">
+              <button class="cmd-chip atk-preset" data-c="help" type="button">help</button>
+              <button class="cmd-chip atk-preset" data-c="nmap -sV 10.10.99.50" type="button">nmap -sV 10.10.99.50</button>
+              <button class="cmd-chip atk-preset" data-c="gobuster dir -u http://10.10.99.50" type="button">gobuster dir</button>
+              <button class="cmd-chip atk-preset" data-c="curl http://10.10.99.50/robots.txt" type="button">curl /robots.txt</button>
+              <button class="cmd-chip atk-preset" data-c="curl http://10.10.99.50/.env" type="button">curl /.env</button>
+              <button class="cmd-chip atk-preset" data-c="ssh deploy@10.10.99.50" type="button">ssh deploy@10.10.99.50</button>
+              <button class="cmd-chip atk-preset" data-c="sudo -l" type="button">sudo -l</button>
+              <button class="cmd-chip atk-preset" data-c="sudo cat /root/root.txt" type="button">sudo cat /root/root.txt</button>
+            </div>
+            <div id="atkScreen" class="term-screen red-box"></div>
+            <div class="term-input-row">
+              <span id="atkPrompt" class="term-prompt red">kali@siyaj-box:~$</span>
+              <input id="atkInput" class="term-input" type="text" autocomplete="off" spellcheck="false" placeholder="nmap -sV 10.10.99.50, gobuster, curl, ssh..." />
+              <button id="atkRunBtn" class="btn btn-primary" style="padding:6px 12px;font-size:.78rem" type="button">Exec</button>
+            </div>
+          </div>
+        </div>
+        <div class="lab-box">
+          <div class="lab-head"><strong data-ac="r5TasksHead">مهام اختراق السيرفر (Kill Chain)</strong><span class="track-badge badge-red">400 XP</span></div>
+          <div class="lab-body" id="room5Tasks"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 6: VIDEO COURSES & INTERACTIVE ANIMATION STUDIO -->
+    <section id="room6" class="room-panel">
+      <div class="fw-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <span class="track-badge badge-gold" data-ac="fwBadge">INTERACTIVE VISUAL LESSON • EP 01</span>
+            <h2 style="font-size:1.3rem;margin-top:6px" data-ac="fwTitle">أنواع الفايروول وكيف يتحكم في الترافيك؟ (محاكاة حية)</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="chip fw-mode active" data-mode="packet" type="button">Packet Filtering</button>
+            <button class="chip fw-mode" data-mode="stateful" type="button">Stateful Inspection</button>
+            <button class="chip fw-mode" data-mode="proxy" type="button">Application Proxy (WAF)</button>
+          </div>
+        </div>
+
+        <div class="fw-diagram">
+          <div class="fw-node">
+            <div style="font-size:1.5rem">&#128187;</div>
+            <strong>LAN / Attacker</strong>
+            <div style="font-size:.76rem;color:var(--muted)">192.168.1.10</div>
+            <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+              <button class="btn btn-primary fw-send" style="padding:6px 10px;font-size:.74rem" data-pkt="https" type="button">HTTPS :443</button>
+              <button class="btn btn-ghost fw-send" style="padding:6px 10px;font-size:.74rem" data-pkt="ssh_bad" type="button">SSH Scan :22</button>
+              <button class="btn btn-gold fw-send" style="padding:6px 10px;font-size:.74rem" data-pkt="sqli" type="button">HTTPS + SQLi</button>
+            </div>
+          </div>
+          <div class="fw-wall">
+            <div style="font-size:1.6rem">&#129521;</div>
+            <strong id="fwWallName" style="color:var(--gold);font-size:.9rem">Packet Filter</strong>
+            <div id="fwWallRule" style="font-size:.72rem;color:#fde68a;margin-top:4px">Layer 3/4 (IP &amp; Port)</div>
+          </div>
+          <div class="fw-node">
+            <div style="font-size:1.5rem">&#128421;</div>
+            <strong>Web Server</strong>
+            <div style="font-size:.76rem;color:var(--muted)">192.168.2.50:443</div>
+            <div id="fwVerdict" style="margin-top:10px;font-size:.8rem;font-weight:800;color:var(--cyan)">Waiting for packet...</div>
+          </div>
+        </div>
+        <div id="fwLog" class="fw-log">[SIYAJ-FW] Select a Firewall mode above and fire a packet to see live Allow/Drop behavior...</div>
+      </div>
+
+      <div class="sec-head" style="margin-bottom:16px">
+        <div>
+          <div class="sec-kicker" data-ac="crsKicker">SIYAJ AI VIDEO COURSES ROADMAP</div>
+          <h2 data-ac="crsTitle">مكتبة الكورسات المرئية الاحترافية (قريباً بالصوت والأنيميشن)</h2>
+        </div>
+      </div>
+      <div class="course-grid" id="coursesGrid"></div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Interactive Cybersecurity Academy</strong> — www.siyaj.cloud</div>
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Live Cyber Academy v3.0</strong> — www.siyaj.cloud</div>
       <div class="footer-links">
         <a href="/" data-ac="navHome">الرئيسية</a>
         <a href="portal.html" data-ac="navPortal">بوابة الويب</a>
@@ -263,7 +448,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
   <script>
   (function () {
     // =========================================================================
-    // 1. REALISTIC CORRELATED SECURITY LOG DATASET (ROOM 1 - SPLUNK SIMULATOR)
+    // 1. SPLUNK LOG DATASET (ROOM 1)
     // =========================================================================
     const LOGS = [
       { ts: "2026-12-09 02:10:04", index: "auth", event_id: "4624", action: "success", user: "sara.hr", src_ip: "10.10.2.15", severity: "low", msg: "Normal VPN login from Cairo office" },
@@ -287,28 +472,21 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     ];
 
     // =========================================================================
-    // 2. VIRTUAL INCIDENT FILESYSTEM (ROOM 2 - DFIR TERMINAL)
+    // 2. DFIR FILESYSTEM (ROOM 2)
     // =========================================================================
     const B64_FLAG = btoa("SIYAJ{base64_decoded_ctf}");
     const VFS = {
       "README.txt": {
         type: "ASCII text",
         sha256: "7a1d9c3f118b4209e2a4c7d6558812ab9900fe12a34c567890abcdef12345678",
-        content: "=== SIYAJ DFIR CASE #2026-09 ===\nAn employee downloaded 'invoice_2026.pdf.exe' and a suspicious file 'encoded_c2.b64'.\nTasks:\n1. Inspect real binary header of invoice_2026.pdf.exe using `file`\n2. Extract hidden strings and flag using `strings invoice_2026.pdf.exe`\n3. Decode the C2 payload using `base64 -d encoded_c2.b64`",
+        content: "=== SIYAJ DFIR CASE #2026-09 ===\nInspect 'invoice_2026.pdf.exe' using `file` and `strings`, and decode 'encoded_c2.b64' with `base64 -d encoded_c2.b64`.",
         strings: ["SIYAJ DFIR CASE #2026-09", "invoice_2026.pdf.exe", "encoded_c2.b64"]
       },
       "invoice_2026.pdf.exe": {
         type: "PE32 executable (GUI) Intel 80386 — Magic-Bytes: 4D 5A (MZ) [SPOOFED PDF!]",
         sha256: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
-        content: "MZ\u0090\u0000[BINARY PE32 EXECUTABLE — USE `file` OR `strings` INSTEAD OF `cat`]",
-        strings: [
-          "!This program cannot be run in DOS mode.",
-          "KERNEL32.dll",
-          "WinHttpSendRequest",
-          "http://drop.evil-pay.top/loader.bin",
-          "User-Agent: SiyajSimMalware/1.0",
-          "SIYAJ_ARTIFACT_FLAG=SIYAJ{magic_bytes_caught}"
-        ]
+        content: "MZ\u0090\u0000[BINARY PE32 EXECUTABLE — USE `file` OR `strings`]",
+        strings: ["!This program cannot be run in DOS mode.", "KERNEL32.dll", "WinHttpSendRequest", "http://drop.evil-pay.top/loader.bin", "SIYAJ_ARTIFACT_FLAG=SIYAJ{magic_bytes_caught}"]
       },
       "encoded_c2.b64": {
         type: "ASCII text (Base64 Encoded Payload)",
@@ -319,94 +497,123 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     };
 
     // =========================================================================
-    // 3. TASKS & FLAG DEFINITIONS (10 TASKS = 1000 XP)
+    // 3. ALL 18 TASKS (1800 XP)
     // =========================================================================
     const TASKS = [
-      // Room 1
+      // Room 1: Splunk
       { id: "r1_t1", room: "room1", xp: 100, answers: ["185.220.101.44"], placeholder: "x.x.x.x",
-        qAr: "1) شغّل استعلام كشف التخمين (index=auth action=failure | stats count by src_ip) — ما هو عنوان الـ IP المهاجم؟",
-        qEn: "1) Run the Brute-Force stats query (index=auth action=failure | stats count by src_ip) — What is the attacker's source IP?",
-        hAr: "اضغط زر Brute-Force Stats أعلى جدول السجلات وستجد الـ IP صاحب أكبر عدد محاولات فاشلة.",
-        hEn: "Click the 'Brute-Force Stats' chip above the table and check the IP with the highest failure count." },
+        qAr: "1) شغّل استعلام كشف التخمين — ما هو الـ IP المهاجم؟", qEn: "1) Run Brute-Force stats — What is the attacker's source IP?",
+        hAr: "اضغط زر Brute-Force Stats وانظر للـ IP صاحب أكبر عدد فشل.", hEn: "Click 'Brute-Force Stats' and check the IP with the highest failures." },
       { id: "r1_t2", room: "room1", xp: 100, answers: ["ahmed.soc"], placeholder: "username",
-        qAr: "2) ابحث في (index=auth action=success) — ما اسم الحساب الذي تمكن المهاجم من اختراقه بعد التخمين؟",
-        qEn: "2) Query (index=auth action=success) — Which user account was compromised after the brute-force burst?",
-        hAr: "ابحث عن سجل النجاح ذي الخطورة العالية (high) القادم من نفس الـ IP المهاجم.",
-        hEn: "Look for the high-severity success event originating from the attacker's IP." },
+        qAr: "2) في (index=auth action=success) — ما الحساب المخترق؟", qEn: "2) In (index=auth action=success) — Which account was compromised?",
+        hAr: "ابحث عن سجل النجاح باللون الأحمر من نفس الـ IP المهاجم.", hEn: "Check the red high-severity success event from the attacker IP." },
       { id: "r1_t3", room: "room1", xp: 100, answers: ["sync-update-cdn.xyz"], placeholder: "domain.tld",
-        qAr: "3) افحص (index=dns) أو (index=windows event_id=4688) — ما هو نطاق التحكم والقيادة (C2 Domain) المشبوه؟",
-        qEn: "3) Inspect (index=dns) or (index=windows event_id=4688) — What is the malicious C2 domain?",
-        hAr: "النطاق ينتهي بامتداد .xyz ويظهر في أمر PowerShell وسجلات DNS.",
-        hEn: "The domain ends in .xyz and appears in both the PowerShell command and DNS logs." },
+        qAr: "3) من (index=dns) — ما نطاق التحكم والقيادة (C2 Domain)؟", qEn: "3) From (index=dns) — What is the malicious C2 domain?",
+        hAr: "النطاق ينتهي بامتداد .xyz.", hEn: "The domain ends in .xyz." },
       { id: "r1_t4", room: "room1", xp: 100, answers: ["SIYAJ{splunk_t1_hunter}"], placeholder: "SIYAJ{...}",
-        qAr: "4) افحص (index=proxy) لاستخراج العلم (Flag) المرسل أثناء تسريب البيانات (Exfiltration):",
-        qEn: "4) Query (index=proxy) to extract the Flag sent during the HTTP POST exfiltration:",
-        hAr: "انظر إلى معامل ?tag= داخل رابط HTTP_POST المشبوه.",
-        hEn: "Check the ?tag= parameter inside the suspicious HTTP_POST URL." },
+        qAr: "4) افحص (index=proxy) واستخرج علم التسريب (Exfil Flag):", qEn: "4) Query (index=proxy) and extract the exfiltration flag:",
+        hAr: "راجع معامل ?tag= في طلب HTTP_POST.", hEn: "Check the ?tag= query parameter in the HTTP_POST log." },
 
-      // Room 2
+      // Room 2: DFIR Terminal
       { id: "r2_t1", room: "room2", xp: 100, answers: ["mz", "4d 5a", "4d5a", "pe32"], placeholder: "MZ or 4D 5A",
-        qAr: "1) نفّذ الأمر `file invoice_2026.pdf.exe` — ما هي ترويسة البايتات الحقيقية (Magic-Bytes) التي كشفت أنه ملف تنفيذي وليس PDF؟",
-        qEn: "1) Run `file invoice_2026.pdf.exe` — What Magic-Bytes header exposed it as a Windows executable instead of a PDF?",
-        hAr: "الإجابة حرفان (MZ) أو بصيغة Hex هي (4D 5A).",
-        hEn: "The two-letter ASCII signature is MZ (or hex 4D 5A)." },
+        qAr: "1) شغّل `file invoice_2026.pdf.exe` — ما هي ترويسة Magic-Bytes الحقيقية؟", qEn: "1) Run `file invoice_2026.pdf.exe` — What Magic-Bytes header exposed it?",
+        hAr: "حرفان (MZ) أو بصيغة Hex هي (4D 5A).", hEn: "Two letters (MZ) or hex (4D 5A)." },
       { id: "r2_t2", room: "room2", xp: 100, answers: ["SIYAJ{magic_bytes_caught}"], placeholder: "SIYAJ{...}",
-        qAr: "2) نفّذ الأمر `strings invoice_2026.pdf.exe` واستخرج العلم المخفي داخل الملف:",
-        qEn: "2) Run `strings invoice_2026.pdf.exe` and submit the hidden artifact flag:",
-        hAr: "ابحث في السطر الأخير من مخرجات strings عن SIYAJ{...}.",
-        hEn: "Check the last line of the strings output for SIYAJ{...}." },
+        qAr: "2) شغّل `strings invoice_2026.pdf.exe` واستخرج العلم المخفي:", qEn: "2) Run `strings invoice_2026.pdf.exe` and submit the hidden flag:",
+        hAr: "السطر الأخير من مخرجات strings.", hEn: "Last line of strings output." },
       { id: "r2_t3", room: "room2", xp: 100, answers: ["SIYAJ{base64_decoded_ctf}"], placeholder: "SIYAJ{...}",
-        qAr: "3) فك تشفير الملف باستخدام `base64 -d encoded_c2.b64` وأدخل العلم الناتج:",
-        qEn: "3) Decode the payload with `base64 -d encoded_c2.b64` and enter the resulting flag:",
-        hAr: "يمكنك الضغط على الزر السريع `base64 -d encoded_c2.b64` فوق الطرفية مباشرة.",
-        hEn: "Click the quick command chip `base64 -d encoded_c2.b64` above the terminal." },
+        qAr: "3) فك التشفير عبر `base64 -d encoded_c2.b64` وأدخل العلم:", qEn: "3) Decode using `base64 -d encoded_c2.b64` and submit the flag:",
+        hAr: "اضغط الزر السريع base64 -d encoded_c2.b64.", hEn: "Click the quick button `base64 -d encoded_c2.b64`." },
 
-      // Room 3
+      // Room 3: Email Forensics
       { id: "r3_t1", room: "room3", xp: 100, answers: ["nbe-verify-eg.top"], placeholder: "evil-domain.tld",
-        qAr: "1) من ترويسة `Return-Path` ورابط التصيّد — ما هو النطاق المزوّر الحقيقي الذي أرسل منه المهاجم؟",
-        qEn: "1) From the `Return-Path` header and phishing URL — What is the attacker's actual sending domain?",
-        hAr: "انظر للسطر Return-Path باللون الأحمر في الدليل.",
-        hEn: "Check the red Return-Path line in the raw email headers." },
+        qAr: "1) من ترويسة Return-Path — ما هو نطاق المهاجم الفعلي؟", qEn: "1) From Return-Path — What is the attacker's real sending domain?",
+        hAr: "مكتوب باللون الأحمر بعد bounce@.", hEn: "Highlighted in red after bounce@." },
       { id: "r3_t2", room: "room3", xp: 100, answers: ["verify-desk@proton-drop.xyz"], placeholder: "email@domain",
-        qAr: "2) إذا ضغط الضحية على «رد»، إلى أي بريد إلكتروني (`Reply-To`) ستصل بياناته المسروقة؟",
-        qEn: "2) If the victim hits Reply, which `Reply-To` address receives their stolen data?",
-        hAr: "انظر للسطر المميّز باللون الذهبي Reply-To.",
-        hEn: "Look at the gold-highlighted Reply-To header." },
+        qAr: "2) إلى أي بريد (Reply-To) تصل بيانات الضحية عند الرد؟", qEn: "2) Which Reply-To email receives the victim's reply?",
+        hAr: "مميّز باللون الذهبي في الترويسة.", hEn: "Highlighted in gold next to Reply-To." },
       { id: "r3_t3", room: "room3", xp: 100, answers: ["p=reject", "reject"], placeholder: "p=...",
-        qAr: "3) ما هي أقوى سياسة DMARC يجب تفعيلها في DNS لرفض رسائل الانتحال تلقائياً بدل `p=none`؟",
-        qEn: "3) Which strict DMARC policy should replace `p=none` in DNS to automatically reject spoofed emails?",
-        hAr: "السياسة التي ترفض الرسالة تماماً هي p=reject.",
-        hEn: "The strict enforcement directive is p=reject." }
+        qAr: "3) ما هي سياسة DMARC الصارمة التي ترفض الانتحال تلقائياً؟", qEn: "3) Which strict DMARC policy rejects spoofed emails automatically?",
+        hAr: "p=reject", hEn: "p=reject" },
+
+      // Room 4: Live OWASP Web Pentest
+      { id: "r4_t1", room: "room4", xp: 100, answers: ["SIYAJ{sqli_auth_bypass}"], placeholder: "SIYAJ{...}",
+        qAr: "1) في تبويب SQL Injection — تجاوز تسجيل الدخول بحقن SQL واستخرج العلم:", qEn: "1) In SQL Injection tab — bypass login with a SQLi payload and capture the flag:",
+        hAr: "جرّب إدخال ' OR '1'='1' -- في خانة اسم المستخدم واضغط Login.", hEn: "Enter ' OR '1'='1' -- in Username and click Login." },
+      { id: "r4_t2", room: "room4", xp: 100, answers: ["SIYAJ{idor_broken_access}"], placeholder: "SIYAJ{...}",
+        qAr: "2) في تبويب IDOR Repeater — عدّل رقم الفاتورة للوصول لفاتورة المدير واستخرج العلم:", qEn: "2) In IDOR Repeater — tamper with the invoice ID to read the Admin invoice flag:",
+        hAr: "جرّب إرسال GET /api/v1/invoice?id=1001.", hEn: "Send GET /api/v1/invoice?id=1001." },
+      { id: "r4_t3", room: "room4", xp: 100, answers: ["SIYAJ{jwt_role_forged}"], placeholder: "SIYAJ{...}",
+        qAr: "3) في تبويب JWT Forgery — عدّل alg إلى none وrole إلى admin واستخرج العلم:", qEn: "3) In JWT Forgery — change alg to none and role to admin to get the admin flag:",
+        hAr: "اضغط Auto-Set alg:none ثم غيّر guest إلى admin وأرسل التوكن.", hEn: "Click Auto-Set alg:none, change guest to admin, and send." },
+      { id: "r4_t4", room: "room4", xp: 100, answers: ["prepared statements", "parameterized queries", "parameterized", "bind"], placeholder: "defense technique",
+        qAr: "4) سؤال دفاعي: ما هي الطريقة البرمجية الأساسية لمنع ثغرة SQL Injection؟ (بالإنجليزي)", qEn: "4) Defense check: What is the primary coding fix to prevent SQL Injection?",
+        hAr: "Prepared Statements أو Parameterized Queries.", hEn: "Prepared Statements or Parameterized Queries." },
+
+      // Room 5: Live AttackBox (Kill Chain)
+      { id: "r5_t1", room: "room5", xp: 100, answers: ["8080", "22,80,8080", "22, 80, 8080"], placeholder: "port number",
+        qAr: "1) شغّل `nmap -sV 10.10.99.50` — ما هو المنفذ غير القياسي المفتوح للـ Internal API؟", qEn: "1) Run `nmap -sV 10.10.99.50` — What non-standard port hosts the Internal API?",
+        hAr: "المنفذ المفتوح بجانب 22 و 80 هو 8080.", hEn: "The third open port alongside 22 and 80 is 8080." },
+      { id: "r5_t2", room: "room5", xp: 100, answers: ["/.env", ".env"], placeholder: "/path",
+        qAr: "2) شغّل `gobuster dir -u http://10.10.99.50` — ما الملف الحساس المكشوف الذي يحتوي بيانات SSH؟", qEn: "2) Run `gobuster dir -u http://10.10.99.50` — Which exposed file leaks SSH credentials?",
+        hAr: "ملف المتغيرات البيئية /.env.", hEn: "The environment config file /.env." },
+      { id: "r5_t3", room: "room5", xp: 100, answers: ["SIYAJ{env_leak_cred_01}"], placeholder: "SIYAJ{...}",
+        qAr: "3) اسحب الملف بـ `curl http://10.10.99.50/.env` وأدخل علم المستخدم المسرّب:", qEn: "3) Fetch `curl http://10.10.99.50/.env` and submit the leaked flag:",
+        hAr: "ستجد APP_FLAG=SIYAJ{...} داخل مخرجات curl.", hEn: "Check APP_FLAG=SIYAJ{...} in the curl output." },
+      { id: "r5_t4", room: "room5", xp: 100, answers: ["SIYAJ{root_pwned_100}"], placeholder: "SIYAJ{...}",
+        qAr: "4) ادخل عبر `ssh deploy@10.10.99.50` ثم افحص `sudo -l` واقرأ `/root/root.txt` لاستخراج علم Root:", qEn: "4) Connect via `ssh deploy@10.10.99.50`, check `sudo -l`, and read `/root/root.txt` for the root flag:",
+        hAr: "بعد الدخول بـ ssh نفّذ الأمر sudo cat /root/root.txt.", hEn: "After ssh login, run sudo cat /root/root.txt." }
+    ];
+
+    const COURSES = [
+      { ep: "COURSE 01 • 6 EPISODES", badge: "NETWORK DEFENSE", ar: ["أساسيات الجدار الناري (Firewalls) والـ Packet Filtering", "شرح مرئي بالأنيميشن لأنواع الفايروول، قواعد السماح والمنع، وصد هجمات الشبكة."], en: ["Firewall Architecture & Packet Filtering", "Animated visual breakdown of Packet, Stateful, and Application Proxy firewalls."] },
+      { ep: "COURSE 02 • 8 EPISODES", badge: "LINUX & SSH", ar: ["تأمين سيرفرات Linux وصد اختراقات SSH", "لماذا تغيير كلمة المرور والمنفذ لا يكفي وحده؟ المفاتيح، Fail2Ban، وAuditd عملياً."], en: ["Linux Server & SSH Hardening", "Why changing password & port isn't enough — SSH keys, Fail2Ban, and process hunting."] },
+      { ep: "COURSE 03 • 10 EPISODES", badge: "SOC & SPLUNK", ar: ["احترف عمليات SOC Tier 1 وكتابة استعلامات Splunk SPL", "من قراءة أول سجل حدث حتى بناء لوحة مراقبة واكتشاف هجمات C2 وتصعيد الحوادث."], en: ["SOC Tier 1 & Splunk SPL Mastery", "From raw Windows/DNS logs to detecting brute-force, PowerShell beacons, and reporting."] },
+      { ep: "COURSE 04 • 8 EPISODES", badge: "OWASP PENTEST", ar: ["اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT / XSS)", "تطبيق عملي على اكتشاف الثغرات وكتابة تقارير Bug Bounty احترافية وإغلاقها برمجياً."], en: ["Web Application Pentesting (OWASP Top 10)", "Hands-on exploitation, clean bug bounty reporting, and secure code remediation."] }
     ];
 
     const I18N = {
       ar: {
-        brand: "أكاديمية سياج التفاعلية", navHome: "الرئيسية", navArena: "مختبرات العمليات (Labs)", navPortal: "بوابة الويب", navContact: "تواصل معنا", navDownload: "تحميل سياج", privacy: "سياسة الخصوصية",
-        kicker: "HANDS-ON SOC • SPLUNK SIEM • DFIR TERMINAL • CTF",
-        title: "ساحة التدريب السيبراني العملي (Siyaj Labs)",
-        sub: "طبّق بنفسك كما في TryHackMe: اكتب استعلامات Splunk SPL حقيقية، شغّل أوامر الـ Terminal على ملفات حادث فعلي، واستخرج الأعلام (Flags).",
+        brand: "أكاديمية سياج التفاعلية", navHome: "الرئيسية", navArena: "المعامل الحية (Live Labs)", navPortal: "بوابة الويب", navContact: "تواصل معنا", navDownload: "تحميل سياج", privacy: "سياسة الخصوصية",
+        kicker: "LIVE SOC • SPLUNK SIEM • OWASP PENTEST • ATTACKBOX • COURSES",
+        title: "ساحة سياج الحية للعمليات الأمنية واختبار الاختراق",
+        sub: "6 غرف عملية حقيقية: تحليل Splunk، طرفية DFIR، استغلال ثغرات SQLi/IDOR/JWT، صندوق هجوم AttackBox، وقسم الكورسات المرئية المتحركة.",
         resetBtn: "إعادة ضبط التقدم",
-        r1Title: "تحقيق هجوم حي عبر Splunk SPL", r1Sub: "ابحث داخل سجلات Auth وWindows وDNS واكشف المهاجم وC2",
-        r2Title: "طرفية التحقيق الرقمي وفحص الملفات", r2Sub: "شغّل file وsha256sum وstrings وbase64 -d لاستخراج الأعلام",
-        r3Title: "تحليل ترويسات التصيد وSPF/DMARC", r3Sub: "افحص ترويسة بريد احتيالي بنكي وحدد نقاط الفشل والانتحال",
+        r1Title: "تحقيق هجوم حي عبر Splunk SPL", r1Sub: "سجلات Auth وWindows وDNS وProxy لكشف المهاجم وC2",
+        r2Title: "طرفية التحقيق الرقمي وفحص الملفات", r2Sub: "أوامر file وsha256sum وstrings وbase64 على أدلة فعلية",
+        r3Title: "تحليل ترويسات التصيد وSPF/DMARC", r3Sub: "كشف الانتحال البنكي وتحديد سياسة DNS الصحيحة",
+        r4Title: "معمل اختراق الويب (SQLi / IDOR / JWT)", r4Sub: "استغلال ثغرات ويب حقيقية + أداة Repeater لتعديل الطلبات",
+        r5Title: "صندوق الهجوم (Nmap / Gobuster / SSH)", r5Sub: "اختراق سيرفر هدف 10.10.99.50 حتى صلاحيات Root + لينكس حي",
+        r6Title: "الكورسات المرئية والمحاكي المتحرك", r6Sub: "محاكي الفايروول المتحرك + مسارات فيديوهات الكورس الاحترافية",
         splHead: "محرك بحث السجلات (Siyaj SPL Simulator)", runQuery: "تشغيل الاستعلام",
-        r1TasksHead: "مهام التحقيق (أدخل الإجابات للتحقق)", termHead: "طرفية سياج للتحقيق الرقمي (analyst@siyaj:~/evidence)",
-        r2TasksHead: "مهام فحص الأدلة واستخراج الأعلام", emlHead: "دليل بريد تصيّد خام (phishing_alert.eml)", r3TasksHead: "مهام تحليل التصيد وحماية النطاق",
+        r1TasksHead: "مهام التحقيق (Splunk SOC)", termHead: "طرفية التحقيق الرقمي (analyst@siyaj:~/evidence)",
+        r2TasksHead: "مهام فحص الأدلة (DFIR)", emlHead: "دليل بريد تصيّد خام (phishing_alert.eml)", r3TasksHead: "مهام تحليل التصيد (Email Auth)",
+        owaspHead: "تطبيق ويب مصاب حي (Target: vuln-bank.siyaj.local)", r4TasksHead: "مهام اختراق الويب (OWASP)",
+        atkHead: "صندوق الهجوم (kali@siyaj-box) — الهدف: 10.10.99.50", webvmBtn: "💻 تشغيل Debian Linux كامل", r5TasksHead: "مهام اختراق السيرفر (Kill Chain)",
+        fwBadge: "درس مرئي تفاعلي • الحلقة 01", fwTitle: "أنواع الفايروول وكيف يتحكم في الترافيك؟ (محاكاة حية)",
+        crsKicker: "SIYAJ AI VIDEO COURSES ROADMAP", crsTitle: "مكتبة الكورسات المرئية الاحترافية",
         submit: "تحقق", hint: "عرض تلميح", solvedTxt: "✓ تم الحل بنجاح!", wrongTxt: "✗ إجابة غير مطابقة — راجع الدليل أو التلميح."
       },
       en: {
-        brand: "Siyaj Interactive Academy", navHome: "Home", navArena: "Interactive Labs", navPortal: "Web Portal", navContact: "Contact", navDownload: "Download Siyaj", privacy: "Privacy Policy",
-        kicker: "HANDS-ON SOC • SPLUNK SIEM • DFIR TERMINAL • CTF",
-        title: "Siyaj Hands-On Cyber Operations Arena",
-        sub: "Learn by doing like TryHackMe: run real Splunk SPL queries, investigate live artifacts in an interactive DFIR Terminal, and capture real CTF flags.",
+        brand: "Siyaj Live Cyber Academy", navHome: "Home", navArena: "Live Labs", navPortal: "Web Portal", navContact: "Contact", navDownload: "Download Siyaj", privacy: "Privacy Policy",
+        kicker: "LIVE SOC • SPLUNK SIEM • OWASP PENTEST • ATTACKBOX • COURSES",
+        title: "Siyaj Live SOC & Penetration Testing Arena",
+        sub: "6 hands-on live rooms: Splunk SIEM, DFIR Terminal, OWASP Web Exploitation (SQLi/IDOR/JWT), Full Kill-Chain AttackBox, and Animated Courses.",
         resetBtn: "Reset Progress",
-        r1Title: "Live Splunk SIEM Investigation", r1Sub: "Hunt across Auth, Windows 4688, DNS & Proxy logs for the attacker",
-        r2Title: "DFIR Terminal & File Forensics", r2Sub: "Run file, sha256sum, strings & base64 -d to capture flags",
-        r3Title: "Phishing Headers & DMARC Defense", r3Sub: "Inspect raw .eml headers to uncover spoofing and DNS gaps",
+        r1Title: "Live Splunk SIEM Investigation", r1Sub: "Hunt across Auth, Windows 4688, DNS & Proxy logs",
+        r2Title: "DFIR Terminal & File Forensics", r2Sub: "Run file, sha256sum, strings & base64 on real evidence",
+        r3Title: "Phishing Headers & DMARC Defense", r3Sub: "Inspect raw .eml headers and DNS authentication gaps",
+        r4Title: "OWASP Web Pentest (SQLi / IDOR / JWT)", r4Sub: "Exploit live vulnerable endpoints & HTTP Repeater",
+        r5Title: "Live AttackBox (Nmap / Gobuster / SSH)", r5Sub: "Compromise 10.10.99.50 from recon to Root + Live Debian",
+        r6Title: "Video Courses & Visual Simulator", r6Sub: "Interactive animated Firewall lab + course series",
         splHead: "SIEM Query Engine (Siyaj SPL Simulator)", runQuery: "Run SPL",
-        r1TasksHead: "Investigation Tasks (Verify Flags)", termHead: "Siyaj DFIR Terminal (analyst@siyaj:~/evidence)",
-        r2TasksHead: "Artifact Analysis & CTF Flags", emlHead: "Raw Phishing Evidence (phishing_alert.eml)", r3TasksHead: "Phishing & Email Auth Tasks",
-        submit: "Verify", hint: "Show Hint", solvedTxt: "✓ Flag Verified!", wrongTxt: "✗ Incorrect — check the evidence or hint."
+        r1TasksHead: "Splunk Investigation Tasks", termHead: "DFIR Forensic Terminal (analyst@siyaj:~/evidence)",
+        r2TasksHead: "DFIR Artifact Tasks", emlHead: "Raw Phishing Evidence (phishing_alert.eml)", r3TasksHead: "Phishing & Email Auth Tasks",
+        owaspHead: "Live Vulnerable Web App (vuln-bank.siyaj.local)", r4TasksHead: "OWASP Exploitation Tasks",
+        atkHead: "Siyaj AttackBox (kali@siyaj-box) — Target: 10.10.99.50", webvmBtn: "💻 Launch Full Debian Linux VM", r5TasksHead: "Target Kill-Chain Tasks",
+        fwBadge: "INTERACTIVE VISUAL LESSON • EP 01", fwTitle: "Firewall Types & Live Traffic Inspection Simulator",
+        crsKicker: "SIYAJ AI VIDEO COURSES ROADMAP", crsTitle: "Professional Animated Video Courses",
+        submit: "Verify", hint: "Show Hint", solvedTxt: "✓ Flag Verified!", wrongTxt: "✗ Incorrect — check the output or hint."
       }
     };
 
@@ -427,30 +634,31 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       }, 0);
       document.getElementById("xpVal").textContent = xp;
       document.getElementById("solvedVal").textContent = ids.length;
-      document.getElementById("xpFill").style.width = Math.min(100, (xp / 1000) * 100) + "%";
+      document.getElementById("xpFill").style.width = Math.min(100, (xp / 1800) * 100) + "%";
 
       let rank = "SOC Trainee";
-      if (xp >= 1000) rank = "Siyaj Lead Responder";
-      else if (xp >= 700) rank = "Threat Hunter";
-      else if (xp >= 300) rank = "SOC Analyst Tier 1";
+      if (xp >= 1800) rank = "Siyaj Cyber Architect";
+      else if (xp >= 1300) rank = "Red & Blue Lead";
+      else if (xp >= 800) rank = "Penetration Tester";
+      else if (xp >= 400) rank = "SOC Analyst Tier 1";
       document.getElementById("rankBadge").innerHTML = "&#128737; " + rank;
 
-      ["room1", "room2", "room3"].forEach((rm, idx) => {
+      ["room1", "room2", "room3", "room4", "room5"].forEach((rm, idx) => {
         const total = TASKS.filter((t) => t.room === rm).length;
         const done = TASKS.filter((t) => t.room === rm && solved[t.id]).length;
-        document.getElementById("r" + (idx + 1) + "Stat").textContent = done + "/" + total;
+        const el = document.getElementById("r" + (idx + 1) + "Stat");
+        if (el) el.textContent = done + "/" + total;
       });
     }
 
     // =========================================================================
-    // 4. SPLUNK SPL ENGINE
+    // 4. SPLUNK SPL ENGINE (ROOM 1)
     // =========================================================================
     function runSplQuery(raw) {
       const q = (raw || "index=*").trim();
       const parts = q.split("|").map((s) => s.trim()).filter(Boolean);
       const searchPart = parts[0] || "index=*";
       const tokens = searchPart.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
-
       let rows = LOGS.slice();
       for (const tok of tokens) {
         const clean = tok.replace(/^"|"$/g, "");
@@ -459,130 +667,247 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           const k = clean.slice(0, idx).toLowerCase();
           const v = clean.slice(idx + 1).toLowerCase();
           if (v === "*") continue;
-          rows = rows.filter((r) => {
-            const val = String(r[k] ?? "").toLowerCase();
-            if (v.includes("*")) {
-              const rx = new RegExp("^" + v.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*") + "$", "i");
-              return rx.test(val) || rx.test(r.msg.toLowerCase());
-            }
-            return val === v || (k === "query" && r.msg.toLowerCase().includes(v));
-          });
+          rows = rows.filter((r) => String(r[k] ?? "").toLowerCase() === v || (k === "query" && r.msg.toLowerCase().includes(v)));
         } else {
-          const needle = clean.toLowerCase();
-          rows = rows.filter((r) => JSON.stringify(r).toLowerCase().includes(needle));
+          rows = rows.filter((r) => JSON.stringify(r).toLowerCase().includes(clean.toLowerCase()));
         }
       }
-
-      // Support "| stats count by <field>"
       const statsPipe = parts.find((p) => /^stats\s+count\s+by\s+/i.test(p));
       const wrap = document.getElementById("splResults");
       if (statsPipe) {
         const field = statsPipe.replace(/^stats\s+count\s+by\s+/i, "").trim().split(/[\s,]+/)[0];
         const map = {};
-        rows.forEach((r) => {
-          const key = r[field] || "unknown";
-          map[key] = (map[key] || 0) + 1;
-        });
+        rows.forEach((r) => { const key = r[field] || "unknown"; map[key] = (map[key] || 0) + 1; });
         const agg = Object.entries(map).sort((a, b) => b[1] - a[1]);
-        document.getElementById("splCount").textContent = agg.length + " Grouped Results (from " + rows.length + " events)";
+        document.getElementById("splCount").textContent = agg.length + " Grouped Results";
         wrap.innerHTML = '<table class="log-table"><thead><tr><th>' + field + '</th><th>count</th></tr></thead><tbody>' +
-          agg.map(([k, c]) => '<tr><td><strong>' + k + '</strong></td><td class="' + (c >= 5 ? "sev-high" : "sev-low") + '">' + c + '</td></tr>').join("") +
-          '</tbody></table>';
+          agg.map(([k, c]) => '<tr><td><strong>' + k + '</strong></td><td class="' + (c >= 5 ? "sev-high" : "sev-low") + '">' + c + '</td></tr>').join("") + '</tbody></table>';
         return;
       }
-
       document.getElementById("splCount").textContent = rows.length + " Events Matched";
-      if (!rows.length) {
-        wrap.innerHTML = '<div style="padding:18px;color:var(--muted);font-family:JetBrains Mono,monospace">0 events matched query: ' + q.replace(/</g, "&lt;") + '</div>';
-        return;
-      }
-      wrap.innerHTML = '<table class="log-table"><thead><tr><th>Time</th><th>Index</th><th>ID</th><th>User</th><th>Src IP</th><th>Message</th></tr></thead><tbody>' +
-        rows.map((r) => '<tr><td style="white-space:nowrap">' + r.ts.slice(11) + '</td><td>' + r.index + '</td><td>' + r.event_id + '</td><td>' + r.user + '</td><td class="sev-' + r.severity + '">' + r.src_ip + '</td><td>' + r.msg.replace(/</g, "&lt;") + '</td></tr>').join("") +
-        '</tbody></table>';
+      wrap.innerHTML = rows.length
+        ? '<table class="log-table"><thead><tr><th>Time</th><th>Index</th><th>ID</th><th>User</th><th>Src IP</th><th>Message</th></tr></thead><tbody>' +
+          rows.map((r) => '<tr><td style="white-space:nowrap">' + r.ts.slice(11) + '</td><td>' + r.index + '</td><td>' + r.event_id + '</td><td>' + r.user + '</td><td class="sev-' + r.severity + '">' + r.src_ip + '</td><td>' + r.msg.replace(/</g, "&lt;") + '</td></tr>').join("") + '</tbody></table>'
+        : '<div style="padding:16px;color:var(--muted);font-family:JetBrains Mono,monospace">0 events matched.</div>';
     }
 
     // =========================================================================
-    // 5. INTERACTIVE DFIR TERMINAL ENGINE
+    // 5. DFIR TERMINAL (ROOM 2)
     // =========================================================================
     const termScreen = document.getElementById("termScreen");
-    function termPrint(text, cls) {
+    function termPrint(el, text, cls) {
       const div = document.createElement("div");
       if (cls) div.className = cls;
       div.textContent = text;
-      termScreen.appendChild(div);
-      termScreen.scrollTop = termScreen.scrollHeight;
+      el.appendChild(div);
+      el.scrollTop = el.scrollHeight;
     }
-
-    function initTerminal() {
+    function initDfir() {
       termScreen.innerHTML = "";
-      termPrint("Siyaj DFIR Forensic Sandbox v2.0 (Read-Only Evidence Mount)", "term-line-cmd");
-      termPrint("Type `help` or `ls` to begin inspecting /home/analyst/evidence\n");
+      termPrint(termScreen, "Siyaj DFIR Forensic Sandbox v3.0 — Type `help` or `ls`", "term-line-cmd");
     }
-
-    function execTerm(raw) {
+    function execDfir(raw) {
       const cmd = (raw || "").trim();
       if (!cmd) return;
-      termPrint("analyst@siyaj:~/evidence$ " + cmd, "term-line-cmd");
-      const parts = cmd.split(/\s+/);
-      const bin = parts[0].toLowerCase();
-      const arg1 = parts[1] || "";
-      const arg2 = parts[2] || "";
-
-      if (bin === "clear") { initTerminal(); return; }
-      if (bin === "help") {
-        termPrint("Available DFIR Commands:\n  ls                  - List evidence files\n  cat <file>          - Read text file\n  file <file>         - Inspect true Magic-Bytes header\n  sha256sum <file>    - Compute SHA-256 hash\n  strings <file>      - Extract readable ASCII strings\n  grep <word> <file>  - Search inside file\n  base64 -d <file>    - Decode Base64 payload\n  clear               - Clear terminal");
-        return;
+      termPrint(termScreen, "analyst@siyaj:~/evidence$ " + cmd, "term-line-cmd");
+      const [bin, arg1 = "", arg2 = ""] = cmd.split(/\s+/);
+      const b = bin.toLowerCase();
+      if (b === "clear") return initDfir();
+      if (b === "help") return termPrint(termScreen, "Commands: ls, cat <file>, file <file>, sha256sum <file>, strings <file>, base64 -d <file>, clear");
+      if (b === "ls") return termPrint(termScreen, Object.keys(VFS).join("    "));
+      if (b === "cat") return VFS[arg1] ? termPrint(termScreen, VFS[arg1].content) : termPrint(termScreen, "cat: No such file: " + arg1, "term-line-err");
+      if (b === "file") return VFS[arg1] ? termPrint(termScreen, arg1 + ": " + VFS[arg1].type, "term-line-flag") : termPrint(termScreen, "file: Cannot open " + arg1, "term-line-err");
+      if (b === "sha256sum") return VFS[arg1] ? termPrint(termScreen, VFS[arg1].sha256 + "  " + arg1) : termPrint(termScreen, "sha256sum: No such file", "term-line-err");
+      if (b === "strings") return VFS[arg1] ? VFS[arg1].strings.forEach((s) => termPrint(termScreen, s, s.includes("SIYAJ{") ? "term-line-flag" : "")) : termPrint(termScreen, "strings: No such file", "term-line-err");
+      if (b === "base64" && arg1 === "-d") {
+        if (!VFS[arg2]) return termPrint(termScreen, "base64: No such file", "term-line-err");
+        return termPrint(termScreen, atob(VFS[arg2].content.trim()), "term-line-flag");
       }
-      if (bin === "pwd") { termPrint("/home/analyst/evidence"); return; }
-      if (bin === "ls") { termPrint(Object.keys(VFS).join("    ")); return; }
-      if (bin === "cat") {
-        if (!VFS[arg1]) return termPrint("cat: " + arg1 + ": No such file", "term-line-err");
-        termPrint(VFS[arg1].content);
-        return;
-      }
-      if (bin === "file") {
-        if (!VFS[arg1]) return termPrint("file: " + arg1 + ": Cannot open", "term-line-err");
-        termPrint(arg1 + ": " + VFS[arg1].type, "term-line-flag");
-        return;
-      }
-      if (bin === "sha256sum") {
-        if (!VFS[arg1]) return termPrint("sha256sum: " + arg1 + ": No such file", "term-line-err");
-        termPrint(VFS[arg1].sha256 + "  " + arg1);
-        return;
-      }
-      if (bin === "strings") {
-        if (!VFS[arg1]) return termPrint("strings: " + arg1 + ": No such file", "term-line-err");
-        VFS[arg1].strings.forEach((s) => termPrint(s, s.includes("SIYAJ{") ? "term-line-flag" : ""));
-        return;
-      }
-      if (bin === "base64" && arg1 === "-d") {
-        if (!VFS[arg2]) return termPrint("base64: " + arg2 + ": No such file", "term-line-err");
-        try { termPrint(atob(VFS[arg2].content.trim()), "term-line-flag"); }
-        catch (_) { termPrint("base64: invalid base64 input", "term-line-err"); }
-        return;
-      }
-      if (bin === "grep") {
-        if (!VFS[arg2]) return termPrint("grep: usage: grep <pattern> <file>", "term-line-err");
-        const hits = (VFS[arg2].strings || []).concat(VFS[arg2].content.split("\n")).filter((l) => l.toLowerCase().includes(arg1.toLowerCase()));
-        termPrint(hits.length ? [...new Set(hits)].join("\n") : "(no match)");
-        return;
-      }
-      termPrint("bash: " + bin + ": command not found (type `help`)", "term-line-err");
+      termPrint(termScreen, "bash: " + bin + ": command not found", "term-line-err");
     }
 
     // =========================================================================
-    // 6. RENDER TASKS & I18N
+    // 6. OWASP WEB PENTEST SANDBOX (ROOM 4)
+    // =========================================================================
+    document.querySelectorAll(".sub-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".sub-btn").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".pentest-pane").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        document.getElementById(b.getAttribute("data-pt")).classList.add("active");
+      });
+    });
+
+    function runSqli() {
+      const u = document.getElementById("sqliUser").value;
+      const p = document.getElementById("sqliPass").value;
+      const query = "SELECT id, role FROM users WHERE username='" + u + "' AND password='" + p + "'";
+      const isInjected = /'\s*or\s*('1'='1'|1=1|true)/i.test(u) || /admin'\s*(--|#)/i.test(u);
+      const out = document.getElementById("sqliOut");
+      if (isInjected) {
+        out.innerHTML = '<span class="term-line-ok">HTTP/1.1 200 OK — AUTHENTICATION BYPASSED!</span>\nExecuted SQL: ' + query.replace(/</g, "&lt;") + '\n\n{\n  "status": "authenticated",\n  "user": "admin",\n  "flag": "<span class="term-line-flag">SIYAJ{sqli_auth_bypass}</span>"\n}';
+      } else {
+        out.textContent = "HTTP/1.1 401 Unauthorized\nExecuted SQL: " + query + '\n\n{"error": "Invalid credentials"}';
+      }
+    }
+    document.getElementById("sqliBtn").addEventListener("click", runSqli);
+    document.getElementById("sqliPreset1").addEventListener("click", () => { document.getElementById("sqliUser").value = "admin"; document.getElementById("sqliPass").value = "1234"; runSqli(); });
+    document.getElementById("sqliPreset2").addEventListener("click", () => { document.getElementById("sqliUser").value = "' OR '1'='1' --"; document.getElementById("sqliPass").value = "x"; runSqli(); });
+
+    const INVOICES = {
+      "1042": { owner: "user_guest", amount: "450 EGP", note: "Standard Monthly Plan" },
+      "1041": { owner: "tarek.m", amount: "1,200 EGP", note: "Customer Invoice (IDOR Leaked!)" },
+      "1001": { owner: "SYSTEM_ADMIN", amount: "99,000 EGP", secret_flag: "SIYAJ{idor_broken_access}" }
+    };
+    function runIdor() {
+      const req = document.getElementById("idorUrl").value.trim();
+      const m = req.match(/id=(\d+)/i);
+      const id = m ? m[1] : "";
+      const rec = INVOICES[id];
+      const out = document.getElementById("idorOut");
+      if (!rec) {
+        out.textContent = "HTTP/1.1 404 Not Found\n" + req + '\n\n{"error": "Invoice ID not found (try 1001..1042)"}';
+      } else if (id === "1001") {
+        out.innerHTML = '<span class="term-line-ok">HTTP/1.1 200 OK — IDOR CRITICAL EXPOSURE!</span>\n' + req + '\n\n' + JSON.stringify(rec, null, 2).replace("SIYAJ{idor_broken_access}", '<span class="term-line-flag">SIYAJ{idor_broken_access}</span>');
+      } else {
+        out.textContent = "HTTP/1.1 200 OK\n" + req + "\n\n" + JSON.stringify(rec, null, 2);
+      }
+    }
+    document.getElementById("idorBtn").addEventListener("click", runIdor);
+    document.querySelectorAll(".idor-p").forEach((b) => b.addEventListener("click", () => { document.getElementById("idorUrl").value = b.getAttribute("data-u"); runIdor(); }));
+
+    function b64u(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+    document.getElementById("jwtHintFill").addEventListener("click", () => {
+      document.getElementById("jwtHeader").value = '{"alg":"none","typ":"JWT"}';
+    });
+    document.getElementById("jwtForgeBtn").addEventListener("click", () => {
+      const out = document.getElementById("jwtOut");
+      try {
+        const h = JSON.parse(document.getElementById("jwtHeader").value);
+        const p = JSON.parse(document.getElementById("jwtPayload").value);
+        const token = b64u(JSON.stringify(h)) + "." + b64u(JSON.stringify(p)) + "." + (String(h.alg).toLowerCase() === "none" ? "" : "invalid_sig");
+        if (String(h.alg).toLowerCase() === "none" && String(p.role).toLowerCase() === "admin") {
+          out.innerHTML = '<span class="term-line-ok">HTTP/1.1 200 OK — ADMIN ACCESS GRANTED!</span>\nToken: ' + token + '\n\n{\n  "welcome": "admin",\n  "flag": "<span class="term-line-flag">SIYAJ{jwt_role_forged}</span>"\n}';
+        } else if (String(h.alg).toLowerCase() !== "none") {
+          out.textContent = "HTTP/1.1 401 Invalid Signature\nToken: " + token + '\n\n{"error": "HS256 signature mismatch — server only skips verify when alg=none"}';
+        } else {
+          out.textContent = "HTTP/1.1 403 Forbidden\nToken: " + token + '\n\n{"error": "Valid token, but role must be admin (current: ' + p.role + ')"}';
+        }
+      } catch (e) {
+        out.textContent = "JSON Parse Error: " + e.message;
+      }
+    });
+
+    // =========================================================================
+    // 7. LIVE ATTACKBOX TERMINAL (ROOM 5 — KILL CHAIN)
+    // =========================================================================
+    const atkScreen = document.getElementById("atkScreen");
+    const atkPrompt = document.getElementById("atkPrompt");
+    let sshConnected = false;
+
+    function initAtk() {
+      sshConnected = false;
+      atkPrompt.textContent = "kali@siyaj-box:~$";
+      atkScreen.innerHTML = "";
+      termPrint(atkScreen, "Siyaj RedTeam AttackBox v3.0 — Assigned Target: 10.10.99.50 (corp-app01)", "term-line-cmd");
+      termPrint(atkScreen, "Start with `nmap -sV 10.10.99.50` or type `help`.\n");
+    }
+
+    function execAtk(raw) {
+      const cmd = (raw || "").trim();
+      if (!cmd) return;
+      termPrint(atkScreen, atkPrompt.textContent + " " + cmd, "term-line-cmd");
+      const low = cmd.toLowerCase();
+
+      if (low === "clear") return initAtk();
+      if (low === "exit" && sshConnected) {
+        sshConnected = false;
+        atkPrompt.textContent = "kali@siyaj-box:~$";
+        return termPrint(atkScreen, "Connection to 10.10.99.50 closed.");
+      }
+      if (low === "help") {
+        return termPrint(atkScreen, "Kill-Chain Commands:\n  nmap -sV 10.10.99.50               - Scan open ports & services\n  gobuster dir -u http://10.10.99.50 - Brute-force hidden web files\n  curl http://10.10.99.50/robots.txt - Inspect robots.txt\n  curl http://10.10.99.50/.env       - Fetch leaked environment file\n  ssh deploy@10.10.99.50             - Connect to target via SSH\n  sudo -l                            - Check privilege escalation rights\n  sudo cat /root/root.txt            - Read Root flag (after SSH)");
+      }
+      if (low.startsWith("nmap")) {
+        return termPrint(atkScreen, "Starting Nmap 7.95 ( https://nmap.org )\nNmap scan report for 10.10.99.50\nPORT     STATE SERVICE VERSION\n22/tcp   open  ssh     OpenSSH 8.9p1 Ubuntu\n80/tcp   open  http    nginx 1.24.0\n8080/tcp open  http    Siyaj-Internal-API 1.4\nNmap done: 1 IP address (1 host up) scanned in 1.42s", "term-line-ok");
+      }
+      if (low.startsWith("gobuster")) {
+        return termPrint(atkScreen, "Gobuster v3.6 — Target: http://10.10.99.50\n/index.html           (Status: 200)\n/robots.txt           (Status: 200)\n/login                (Status: 200)\n/.env                 (Status: 200) [CRITICAL LEAK!]", "term-line-flag");
+      }
+      if (low.includes("curl") && low.includes("robots.txt")) {
+        return termPrint(atkScreen, "User-agent: *\nDisallow: /.env\nDisallow: /internal-backup");
+      }
+      if (low.includes("curl") && low.includes(".env")) {
+        return termPrint(atkScreen, "APP_ENV=production\nSSH_USER=deploy\nSSH_PASS=SiyajDeploy!2026\nAPP_FLAG=SIYAJ{env_leak_cred_01}", "term-line-flag");
+      }
+      if (low.startsWith("ssh") && low.includes("deploy@10.10.99.50")) {
+        sshConnected = true;
+        atkPrompt.textContent = "deploy@corp-app01:~$";
+        return termPrint(atkScreen, "Authenticated using leaked credentials from /.env!\nWelcome to Ubuntu 22.04 LTS (corp-app01)\nTip: Run `sudo -l` to check privilege escalation vectors.", "term-line-ok");
+      }
+      if (low === "whoami") return termPrint(atkScreen, sshConnected ? "deploy" : "kali");
+      if (low === "id") return termPrint(atkScreen, sshConnected ? "uid=1001(deploy) gid=1001(deploy) groups=1001(deploy),27(sudo)" : "uid=1000(kali)");
+      if (low === "sudo -l") {
+        if (!sshConnected) return termPrint(atkScreen, "Connect to target first via `ssh deploy@10.10.99.50`.", "term-line-err");
+        return termPrint(atkScreen, "User deploy may run the following commands on corp-app01:\n    (root) NOPASSWD: /usr/bin/cat /root/root.txt", "term-line-flag");
+      }
+      if (low.includes("sudo") && low.includes("/root/root.txt")) {
+        if (!sshConnected) return termPrint(atkScreen, "You are on local kali box! Connect via `ssh deploy@10.10.99.50` first.", "term-line-err");
+        return termPrint(atkScreen, "ROOT FLAG CAPTURED: SIYAJ{root_pwned_100}", "term-line-flag");
+      }
+      termPrint(atkScreen, "bash: unrecognized command in lab sandbox (type `help`)", "term-line-err");
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE FIREWALL VISUALIZER (ROOM 6 — COURSES)
+    // =========================================================================
+    let fwMode = "packet";
+    const FW_INFO = {
+      packet: { name: "Packet Filter", rule: "Layer 3/4 (IP & Port Only)" },
+      stateful: { name: "Stateful Firewall", rule: "Tracks TCP Sessions & State" },
+      proxy: { name: "Application Proxy / WAF", rule: "Layer 7 Deep Payload Inspection" }
+    };
+    document.querySelectorAll(".fw-mode").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".fw-mode").forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+        fwMode = btn.getAttribute("data-mode");
+        document.getElementById("fwWallName").textContent = FW_INFO[fwMode].name;
+        document.getElementById("fwWallRule").textContent = FW_INFO[fwMode].rule;
+      });
+    });
+    document.querySelectorAll(".fw-send").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pkt = btn.getAttribute("data-pkt");
+        const v = document.getElementById("fwVerdict");
+        const log = document.getElementById("fwLog");
+        let allowed = true, reason = "";
+        if (pkt === "https") { allowed = true; reason = "Port 443 valid HTTPS traffic."; }
+        else if (pkt === "ssh_bad") { allowed = false; reason = "Port 22 blocked by inbound ACL rule."; }
+        else if (pkt === "sqli") {
+          if (fwMode === "proxy") { allowed = false; reason = "WAF Layer-7 detected SQLi payload inside HTTPS body -> BLOCKED!"; }
+          else { allowed = true; reason = "Port 443 allowed! (" + FW_INFO[fwMode].name + " cannot inspect Layer-7 SQLi payload!)"; }
+        }
+        v.style.color = allowed ? (pkt === "sqli" ? "#fbbf24" : "#10b981") : "#ef4444";
+        v.textContent = allowed ? (pkt === "sqli" ? "⚠ BYPASSED TO SERVER!" : "✓ ALLOWED") : "✖ DROPPED BY FIREWALL";
+        log.innerHTML = "<div>[" + fwMode.toUpperCase() + "] PKT=" + pkt.toUpperCase() + " -> " + (allowed ? "ALLOW" : "DROP") + " | " + reason + "</div>" + log.innerHTML;
+      });
+    });
+
+    // =========================================================================
+    // 9. RENDER TASKS, COURSES & I18N
     // =========================================================================
     function renderTasks() {
       const d = I18N[lang] || I18N.ar;
-      ["room1", "room2", "room3"].forEach((rm) => {
+      ["room1", "room2", "room3", "room4", "room5"].forEach((rm) => {
         const container = document.getElementById(rm + "Tasks");
+        if (!container) return;
         const list = TASKS.filter((t) => t.room === rm);
         container.innerHTML = list.map((t) => {
           const isDone = Boolean(solved[t.id]);
           return (
             '<div class="task-card ' + (isDone ? "solved" : "") + '" data-tid="' + t.id + '">' +
-              '<div class="task-head"><strong style="font-size:.82rem;color:var(--muted)">TASK #' + t.id.toUpperCase() + '</strong><span class="task-xp">' + (isDone ? "✓ +" : "+") + t.xp + ' XP</span></div>' +
+              '<div class="task-head"><strong style="font-size:.8rem;color:var(--muted)">TASK #' + t.id.toUpperCase() + '</strong><span class="task-xp">' + (isDone ? "✓ +" : "+") + t.xp + ' XP</span></div>' +
               '<div class="task-q">' + (lang === "ar" ? t.qAr : t.qEn) + '</div>' +
               '<div class="flag-row">' +
                 '<input class="flag-input" type="text" value="' + (isDone ? t.answers[0] : "") + '" placeholder="' + t.placeholder + '" ' + (isDone ? "disabled" : "") + ' />' +
@@ -601,13 +926,10 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           const input = card.querySelector(".flag-input");
           const btn = card.querySelector(".verify-btn");
           const msg = card.querySelector(".task-msg");
-          const hBtn = card.querySelector(".hint-btn");
-          const hBox = card.querySelector(".hint-box");
-
-          hBtn.addEventListener("click", () => {
-            hBox.style.display = hBox.style.display === "block" ? "none" : "block";
+          card.querySelector(".hint-btn").addEventListener("click", () => {
+            const hb = card.querySelector(".hint-box");
+            hb.style.display = hb.style.display === "block" ? "none" : "block";
           });
-
           const check = () => {
             const val = input.value.trim().toLowerCase();
             if (task.answers.some((a) => a.toLowerCase() === val)) {
@@ -623,6 +945,11 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           input.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
         });
       });
+
+      document.getElementById("coursesGrid").innerHTML = COURSES.map((c) => {
+        const txt = lang === "ar" ? c.ar : c.en;
+        return '<article class="course-card"><div class="course-thumb"><span class="track-badge">' + c.badge + '</span><span style="font-size:.74rem;color:var(--gold);font-weight:800">' + c.ep + '</span></div><div class="course-body"><h3>' + txt[0] + '</h3><p style="font-size:.84rem;color:var(--muted)">' + txt[1] + '</p></div></article>';
+      }).join("");
     }
 
     function applyLang() {
@@ -634,11 +961,13 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         const k = el.getAttribute("data-ac");
         if (d[k]) el.textContent = d[k];
       });
+      const backBtn = document.getElementById("siyajBackBtn");
+      if (backBtn) backBtn.innerHTML = lang === "ar" ? "&#8594; رجوع" : "&#8592; Back";
       renderTasks();
       updateProgressUI();
     }
 
-    // Events
+    // Tabs & Controls
     document.querySelectorAll(".room-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".room-tab").forEach((x) => x.classList.remove("active"));
@@ -650,21 +979,19 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     document.getElementById("splRunBtn").addEventListener("click", () => runSplQuery(document.getElementById("splInput").value));
     document.getElementById("splInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runSplQuery(e.target.value); });
-    document.querySelectorAll(".spl-preset").forEach((b) => {
-      b.addEventListener("click", () => {
-        const q = b.getAttribute("data-q");
-        document.getElementById("splInput").value = q;
-        runSplQuery(q);
-      });
-    });
+    document.querySelectorAll(".spl-preset").forEach((b) => b.addEventListener("click", () => { const q = b.getAttribute("data-q"); document.getElementById("splInput").value = q; runSplQuery(q); }));
 
     const termInput = document.getElementById("termInput");
-    document.getElementById("termRunBtn").addEventListener("click", () => { execTerm(termInput.value); termInput.value = ""; });
-    termInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { execTerm(termInput.value); termInput.value = ""; } });
-    document.getElementById("termClearBtn").addEventListener("click", initTerminal);
-    document.querySelectorAll(".term-preset").forEach((b) => {
-      b.addEventListener("click", () => execTerm(b.getAttribute("data-c")));
-    });
+    document.getElementById("termRunBtn").addEventListener("click", () => { execDfir(termInput.value); termInput.value = ""; });
+    termInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { execDfir(termInput.value); termInput.value = ""; } });
+    document.getElementById("termClearBtn").addEventListener("click", initDfir);
+    document.querySelectorAll(".term-preset").forEach((b) => b.addEventListener("click", () => execDfir(b.getAttribute("data-c"))));
+
+    const atkInput = document.getElementById("atkInput");
+    document.getElementById("atkRunBtn").addEventListener("click", () => { execAtk(atkInput.value); atkInput.value = ""; });
+    atkInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { execAtk(atkInput.value); atkInput.value = ""; } });
+    document.getElementById("atkClearBtn").addEventListener("click", initAtk);
+    document.querySelectorAll(".atk-preset").forEach((b) => b.addEventListener("click", () => execAtk(b.getAttribute("data-c"))));
 
     document.getElementById("acLangBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
@@ -678,45 +1005,44 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       renderTasks();
     });
 
-    initTerminal();
+    initDfir();
+    initAtk();
     runSplQuery("index=*");
     applyLang();
   })();
   </script>
-<script id="siyaj-nav-helper">
-(function(){
-  var nav = document.querySelector(".nav-inner");
-  if (nav && !document.getElementById("siyajBackBtn")) {
-    var btn = document.createElement("button");
-    btn.id = "siyajBackBtn";
-    btn.type = "button";
-    btn.className = "siyaj-back-btn";
-    var isAr = document.documentElement.dir === "rtl" || document.documentElement.lang === "ar";
-    btn.innerHTML = isAr ? "&#8594; رجوع" : "&#8592; Back";
-    btn.title = isAr ? "الرجوع للصفحة السابقة" : "Go back";
-    btn.addEventListener("click", function(){
-      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
-        window.history.back();
-      } else {
-        window.location.href = "/";
-      }
-    });
-    nav.insertBefore(btn, nav.firstChild);
-  }
-  if (!document.getElementById("siyajTopBtn")) {
-    var topBtn = document.createElement("button");
-    topBtn.id = "siyajTopBtn";
-    topBtn.type = "button";
-    topBtn.className = "siyaj-top-btn";
-    topBtn.innerHTML = "&#8593;";
-    topBtn.title = "Top";
-    topBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
-    document.body.appendChild(topBtn);
-    window.addEventListener("scroll", function(){
-      topBtn.classList.toggle("show", window.scrollY > 320);
-    }, { passive: true });
-  }
-})();
-</script>
+  <script id="siyaj-nav-helper">
+  (function(){
+    var nav = document.querySelector(".nav-inner");
+    if (nav && !document.getElementById("siyajBackBtn")) {
+      var btn = document.createElement("button");
+      btn.id = "siyajBackBtn";
+      btn.type = "button";
+      btn.className = "siyaj-back-btn";
+      var isAr = document.documentElement.dir === "rtl" || document.documentElement.lang === "ar";
+      btn.innerHTML = isAr ? "&#8594; رجوع" : "&#8592; Back";
+      btn.addEventListener("click", function(){
+        if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+          window.history.back();
+        } else {
+          window.location.href = "/";
+        }
+      });
+      nav.insertBefore(btn, nav.firstChild);
+    }
+    if (!document.getElementById("siyajTopBtn")) {
+      var topBtn = document.createElement("button");
+      topBtn.id = "siyajTopBtn";
+      topBtn.type = "button";
+      topBtn.className = "siyaj-top-btn";
+      topBtn.innerHTML = "&#8593;";
+      topBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+      document.body.appendChild(topBtn);
+      window.addEventListener("scroll", function(){
+        topBtn.classList.toggle("show", window.scrollY > 320);
+      }, { passive: true });
+    }
+  })();
+  </script>
 </body>
 </html>

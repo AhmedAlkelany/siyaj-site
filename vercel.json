@@ -3,10 +3,28 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path(.*)",
+      "source": "/((?!v/|t/).*)",
       "has": [{ "type": "host", "value": "siyaj.cloud" }],
-      "destination": "https://www.siyaj.cloud/:path",
+      "destination": "https://www.siyaj.cloud/$1",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/v/:trapId",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+    },
+    {
+      "source": "/t/:trapId",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+    },
+    {
+      "source": "/t/:trapId/log",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log"
+    },
+    {
+      "source": "/t/:trapId/pixel",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel"
     }
   ],
   "headers": [

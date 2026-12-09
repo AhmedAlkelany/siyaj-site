@@ -3,20 +3,37 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/((?!v/|t/|s/|doc/|app|download).*)",
+      "source": "/",
       "has": [{ "type": "host", "value": "siyaj.cloud" }],
-      "destination": "https://www.siyaj.cloud/$1",
+      "destination": "https://www.siyaj.cloud/",
       "permanent": true
     },
     {
-      "source": "/(app|download)",
+      "source": "/app",
+      "destination": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+      "permanent": false
+    },
+    {
+      "source": "/download",
       "destination": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
       "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/(v|t|s|doc)/:trapId",
+      "source": "/v/:trapId",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+    },
+    {
+      "source": "/t/:trapId",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+    },
+    {
+      "source": "/s/:trapId",
+      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+    },
+    {
+      "source": "/doc/:trapId",
       "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
     },
     {

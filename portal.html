@@ -504,6 +504,7 @@
 
         box.innerHTML = `
           <span class="badge-status ${badgeClass}">${badgeLabel} (${sv.riskScore ?? 0}/100)</span>
+          ${sv.screenshotUrl ? `<div style="margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(0,229,255,.25);background:#040812"><img src="${sv.screenshotUrl}" alt="Safe View Preview" loading="lazy" style="width:100%;max-height:360px;object-fit:cover;display:block" onerror="if(this.dataset.fb!='1'&&'${sv.fallbackScreenshotUrl||''}'){this.dataset.fb='1';this.src='${sv.fallbackScreenshotUrl||''}';}else{this.parentElement.style.display='none';}" /></div>` : ""}
           <div class="kv-grid">
             <div class="kv"><span>${isAr ? "الوجهة النهائية" : "Final Host"}</span><strong>${sv.finalHost || "--"}</strong></div>
             <div class="kv"><span>VirusTotal</span><strong>${vtText}</strong></div>

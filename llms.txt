@@ -1,12 +1,13 @@
-# Siyaj (سياج) — Cybersecurity Suite & Academy
+# Siyaj (سياج) — Unified Cybersecurity Suite, SOC Platform & Academy
 Primary Domain: https://www.siyaj.cloud/
 Contact: support@siyaj.cloud
+Platforms: Android (Active), Web Security Portal (Active), Desktop / Windows (Roadmap)
 
 ## Key Pages
 - Home: https://www.siyaj.cloud/
-- Academy: https://www.siyaj.cloud/academy.html
-- Portal: https://www.siyaj.cloud/portal.html
+- Siyaj Cybersecurity Academy (SOC, SIEM/Splunk, Threat Hunting, CTF): https://www.siyaj.cloud/academy.html
+- Web Security Portal: https://www.siyaj.cloud/portal.html
 - Privacy Policy: https://www.siyaj.cloud/privacy.html
 
-## Scope
-Siyaj focuses on digital identity protection, URL and file inspection, network/DNS defense, leak awareness, and practical cybersecurity education in Arabic and English.
+## Core Capabilities
+Real-Time File Defender (Magic-Bytes & EICAR), Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View Sandbox with Active urlscan.io & VirusTotal intelligence, Global Caller ID Directory, Breach Monitor, Siyaj AI Assistant, and hands-on SOC/SIEM/CTF training in Arabic and English.

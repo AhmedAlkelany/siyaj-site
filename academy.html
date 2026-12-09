@@ -1,561 +1,194 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>
-(function () {
-  if (/\.Siyaj\.app$/i.test(window.location.hostname)) {
-    var target = "https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash;
-    window.location.replace(target);
-  }
-})();
-</script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>أكاديمية سياج | Siyaj Cybersecurity Academy</title>
-  <meta name="description" content="أكاديمية سياج للأمن السيبراني: منهج متكامل لحماية الهوية الرقمية، فحص الروابط والملفات، تأمين الشبكات والـ DNS، وكشف التهديدات والاستجابة للحوادث." />
-  <link rel="canonical" href="https://www.siyaj.cloud/academy" />
-  <meta property="og:title" content="أكاديمية سياج | Siyaj Cybersecurity Academy" />
-  <meta property="og:description" content="مسارات ودروس تطبيقية معمّقة في الأمن السيبراني والدفاع الرقمي من منصة سياج." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.siyaj.cloud/academy" />
-  <meta property="og:image" content="https://www.siyaj.cloud/assets/logo.png" />
-  <link rel="icon" type="image/png" href="/assets/logo.png" />
-  <link rel="stylesheet" href="/assets/styles.css" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="أكاديمية سياج | Siyaj Cybersecurity Academy" />
-  <meta name="twitter:description" content="مسارات ودروس تطبيقية في الأمن السيبراني وحماية الهوية الرقمية وفحص الروابط والملفات والشبكات." />
-  <meta name="twitter:image" content="https://www.siyaj.cloud/assets/logo.png" />
-</head>
-<body>
-  <header class="site-header">
-<script>
-(function () {
-  if (/\.Siyaj\.app$/i.test(window.location.hostname)) {
-    var target = "https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash;
-    window.location.replace(target);
-  }
-})();
-</script>
-    <div class="container header-inner">
-      <a href="/" class="brand">
-        <img src="/assets/logo.png" alt="شعار سياج Siyaj" class="brand-logo" />
-        <span class="brand-name">سياج | Siyaj</span>
-      </a>
-      <nav class="nav-links">
-        <a href="/">الرئيسية</a>
-        <a href="/academy.html" class="active">الأكاديمية</a>
-        <a href="/portal.html">بوابة المستخدم</a>
-        <a href="/privacy.html">الخصوصية</a>
-        <a href="/#contact">تواصل معنا</a>
-      
-        <button id="langSwitchBtn" type="button" class="btn btn-secondary" style="padding:6px 12px;font-size:0.85rem;">EN</button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container main-content">
-    <section class="hero-box">
-      <span class="badge">Siyaj Academy · منهج الدفاع السيبراني التطبيقي</span>
-      <h1>أكاديمية سياج للأمن السيبراني</h1>
-      <p>
-        منصة تعليمية وتطبيقية تهدف إلى بناء وعي أمني احترافي وفهم عملي لآليات الحماية على الأجهزة والشبكات.
-        تجمع الأكاديمية بين الأساسيات النظرية السليمة والسيناريوهات الواقعية في كشف الاحتيال، تأمين الهوية،
-        فحص الملفات والروابط، وحماية الاتصال.
-      </p>
-      <div class="hero-actions">
-        <a href="#curriculum" class="btn btn-primary">استعراض المسارات والدروس</a>
-        <a href="/portal.html" class="btn btn-secondary">الدخول إلى البوابة</a>
-      </div>
-    </section>
-
-    <section id="curriculum" class="tracks-section">
-      <h2>المسارات التعليمية المتكاملة</h2>
-      <div class="cards-grid">
-        <article class="card">
-          <h3>01. تأمين الهوية والحسابات والوصول</h3>
-          <p>
-            بناء منظومة حماية متماسكة للحسابات الرقمية عبر كلمات مرور فريدة عالية العشوائية، تفعيل المصادقة متعددة
-            العوامل (MFA / Passkeys)، مراجعة الجلسات والأجهزة المتصلة، وتقليل مساحات الهجوم في البريد والحسابات المالية.
-          </p>
-          <ul>
-            <li>كشف هجمات حشو بيانات الاعتماد (Credential Stuffing) وإعادة استخدام كلمات المرور.</li>
-            <li>تأمين البريد الأساسي كخط دفاع أول لاستعادة الحسابات.</li>
-            <li>مراجعة الصلاحيات الممنوحة للتطبيقات والخدمات الخارجية.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h3>02. تشريح الروابط والتوجيهات وكشف التصيّد</h3>
-          <p>
-            فهم كيفية عمل روابط التصيّد الحديثة، سلاسل إعادة التوجيه (سلاسل إعادة التوجيه (Redirect Chains))، أسماء النطاقات المتشابهة
-            (النطاقات المتشابهة والمضلّلة (Lookalike / Homograph Domains))، ومعاملات التتبع وكيف يتم تحليل الرابط قبل فتحه.
-          </p>
-          <ul>
-            <li>قراءة النطاق الحقيقي والتمييز بين النطاق الفرعي والنطاق الأساسي.</li>
-            <li>رصد الروابط المختصرة والصفحات الوهمية المقلّدة للخدمات الرسمية.</li>
-            <li>تنظيف معاملات التتبع وفحص سلامة الوجهة النهائية.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h3>03. فحص الملفات وسلامة التشفير والتجزئة (Hashes)</h3>
-          <p>
-            التعامل الآمن مع الملفات المحمّلة والملفات التنفيذية والمضغوطة، فهم البصمات الرقمية مثل SHA-256،
-            وكيفية تقييم السلوك المشبوه للملفات قبل تشغيلها أو فتحها.
-          </p>
-          <ul>
-            <li>التحقق من سلامة الملفات وتطابق التجزئة (Hash Verification).</li>
-            <li>الفرق بين الملفات الآمنة والملفات المعبأة أو المموّهة بامتدادات مضللة.</li>
-            <li>إجراءات العزل والحذف الفوري عند رصد ملف عالي الخطورة.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h3>04. حماية الشبكات والـ DNS والاتصال الآمن</h3>
-          <p>
-            تحليل مخاطر الشبكات العامة والمنزلية، فهم دور نظام أسماء النطاقات (DNS) والتشفير عبر DNS-over-HTTPS /
-            Private DNS، وكشف محاولات الاعتراض أو الـ Proxy غير المتوقع أو نقاط الوصول المشبوهة.
-          </p>
-          <ul>
-            <li>حجب النطاقات الخبيثة ومعروفة الخطورة على مستوى الشبكة.</li>
-            <li>فحص حالة الاتصال والـ VPN والـ Proxy والـ Private DNS.</li>
-            <li>تجنب تسريب البيانات الحساسة على شبكات Wi-Fi غير الموثوقة.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h3>05. رصد التسريبات واستخبارات التهديدات</h3>
-          <p>
-            فهم كيف تتسرب البيانات من قواعد البيانات المخترقة وكيف تُستغل في هجمات لاحقة، مع خطوات عملية منظمة
-            لتقييم خطورة التسريب وتأمين الحسابات المتضررة فوراً.
-          </p>
-          <ul>
-            <li>تحديد نوع البيانات المسرّبة (بريد، كلمة مرور، رقم هاتف، بيانات جلسة).</li>
-            <li>تغيير بيانات الدخول المتأثرة وإلغاء الجلسات النشطة فوراً.</li>
-            <li>مراقبة الحسابات بعد التسريب لرصد أي محاولات اختراق متابعة.</li>
-          </ul>
-        </article>
-
-        <article class="card">
-          <h3>06. الاستجابة السريعة للحوادث الرقمية</h3>
-          <p>
-            إطار عملي واضح للتصرف عند التعرض لرابط خبيث أو رسالة احتيال أو اشتباه في اختراق حساب أو جهاز،
-            لتقليل الأثر ومنع تفاقم الضرر.
-          </p>
-          <ul>
-            <li>فصل الاتصال أو إيقاف الجلسات المشبوهة عند الاشتباه الفعلي.</li>
-            <li>توثيق الأدلة والمؤشرات (روابط، رسائل، توقيتات) قبل المعالجة.</li>
-            <li>تطبيق خطة تعافٍ متدرجة تبدأ بالحسابات الحساسة ثم الأجهزة.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="lessons-section">
-      <h2>دروس تطبيقية مختارة</h2>
-      <div class="cards-grid">
-        <article class="card">
-          <h3>درس عملي: كيف تكتشف رسالة التصيّد الاحتيالية خلال 60 ثانية؟</h3>
-          <p>
-            ابدأ بفحص هوية المرسل والنطاق الفعلي للرابط لا النص الظاهر، ثم راقب عنصر الاستعجال أو التهديد
-            المصطنع، وتحقق من القناة الرسمية مباشرة دون الاعتماد على روابط الرسالة.
-          </p>
-        </article>
-        <article class="card">
-          <h3>درس عملي: قائمة الفحص السريع قبل فتح أي رابط أو ملف</h3>
-          <p>
-            تحقق من مصدر الرابط وسياقه، افحص النطاق والتوجيهات، تجنب تشغيل ملفات غير موثوقة من مصادر مجهولة،
-            واعتمد على الفحص والتحقق المسبق قبل منح أي صلاحيات.
-          </p>
-        </article>
-      </div>
-    </section>
-
-        <section id="playbook" class="lessons-section">
-      <h2>دليل التطبيق العملي خطوة بخطوة</h2>
-      <div class="cards-grid">
-        <article class="card">
-          <h3>المرحلة الأولى: تحصين الحسابات</h3>
-          <p>فعّل المصادقة متعددة العوامل على البريد والحسابات الأساسية، استخدم كلمات مرور فريدة طويلة، واحذف الجلسات أو التطبيقات غير المعروفة.</p>
-        </article>
-        <article class="card">
-          <h3>المرحلة الثانية: فحص الروابط والملفات</h3>
-          <p>تأكد من النطاق الحقيقي للرابط قبل الضغط، تجنّب الملفات القادمة من مصادر غير موثوقة، وتحقق من سلامة الملفات قبل فتحها.</p>
-        </article>
-        <article class="card">
-          <h3>المرحلة الثالثة: تأمين الاتصال والشبكة</h3>
-          <p>استخدم شبكات موثوقة، فعّل حماية DNS والاتصال الآمن، وتجنّب إدخال بيانات حساسة على اتصالات عامة غير مشفّرة.</p>
-        </article>
-        <article class="card">
-          <h3>المرحلة الرابعة: التعامل مع التسريبات</h3>
-          <p>عند ظهور تسريب مرتبط ببريدك أو حسابك، غيّر كلمة المرور فوراً، فعّل تنبيهات الدخول، وراقب أي نشاط غير معتاد.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contact" class="support-box">
-      <h2>تواصل معنا والدعم الفني</h2>
-      <p>للاستفسارات التقنية حول منصة سياج، مقترحات الدروس والمناهج في الأكاديمية، أو البلاغات والملاحظات الأمنية المباشرة، تواصل معنا عبر البريد الرسمي:</p>
-      <p><a href="mailto:support@siyaj.cloud">support@siyaj.cloud</a></p>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>سياج — منصة الدفاع السيبراني والأكاديمية</span>
-      <div class="footer-links">
-        <a href="/">الرئيسية</a>
-        <a href="/academy.html">الأكاديمية</a>
-        <a href="/portal.html">البوابة</a>
-        <a href="/privacy.html">سياسة الخصوصية</a>
-      </div>
-    </div>
-  </footer>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>أكاديمية سياج للأمن السيبراني | Siyaj SOC, SIEM & CTF Academy</title>
+  <meta name="description" content="أكاديمية سياج العملية لتعلم عمليات الأمن السيبراني (SOC Tier 1)، تحليل السجلات عبر SIEM وSplunk، صيد التهديدات، وتحديات CTF باللغتين العربية والإنجليزية." />
+  <link rel="canonical" href="https://www.siyaj.cloud/academy.html" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "أكاديمية سياج | Siyaj Cybersecurity Academy",
-        "url": "https://www.siyaj.cloud/academy",
-        "description": "مسارات ودروس تطبيقية في الأمن السيبراني وحماية الهوية الرقمية وفحص الروابط والملفات والشبكات.",
-        "inLanguage": "ar"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "الرئيسية",
-            "item": "https://www.siyaj.cloud/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "الأكاديمية",
-            "item": "https://www.siyaj.cloud/academy"
-          }
-        ]
-      }
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Siyaj", "item": "https://www.siyaj.cloud/" },
+      { "@type": "ListItem", "position": 2, "name": "Siyaj Academy", "item": "https://www.siyaj.cloud/academy.html" }
     ]
   }
   </script>
-<script id="SIYAJ_ACADEMY_I18N">
-(function () {
-  var dict = {
-    en: {
-      dir: "ltr",
-      lang: "en",
-      btn: "AR",
-      title: "Siyaj Cybersecurity Academy | أكاديمية سياج",
-      badge: "Siyaj Academy · Applied Cyber Defense Curriculum",
-      h1: "Siyaj Cybersecurity Academy",
-      heroP: "An educational and practical platform focused on building security awareness and hands-on understanding of device and network defense—combining strong fundamentals with real-world scenarios in fraud detection, identity protection, link and file inspection, and secure connectivity.",
-      cta1: "Explore Tracks & Lessons",
-      cta2: "Open Portal",
-      tracksTitle: "Integrated Learning Tracks",
-      lessonsTitle: "Featured Practical Lessons",
-      playbookTitle: "Step-by-Step Practical Playbook",
-      contactTitle: "Contact & Technical Support",
-      contactP: "For technical inquiries about Siyaj, curriculum and lesson suggestions in the Academy, or direct security reports, reach us at our official email:",
-      navHome: "Home",
-      navAcademy: "Academy",
-      navPortal: "User Portal",
-      navPrivacy: "Privacy",
-      navContact: "Contact Us",
-      tracks: [
-        {
-          h3: "01. Identity, Accounts & Access Security",
-          p: "Build resilient protection for digital accounts using unique high-entropy passwords, multi-factor authentication (MFA / Passkeys), active session and device reviews, and reduced attack surface across email and financial accounts.",
-          li: [
-            "Detect credential stuffing and password reuse risks.",
-            "Secure primary email as the first defense line for account recovery.",
-            "Audit permissions granted to third-party apps and services."
-          ]
-        },
-        {
-          h3: "02. URL Anatomy, Redirects & Phishing Detection",
-          p: "Understand modern phishing links, redirect chains, lookalike/homograph domains, and tracking parameters—and how to inspect a link safely before opening it.",
-          li: [
-            "Read the true domain and distinguish subdomains from the apex domain.",
-            "Spot shortened links and deceptive pages mimicking official services.",
-            "Clean tracking parameters and verify final destination safety."
-          ]
-        },
-        {
-          h3: "03. File Inspection, Cryptography & Hashes",
-          p: "Handle downloaded, executable, and archive files safely; understand cryptographic digests like SHA-256; and evaluate suspicious file behavior before execution.",
-          li: [
-            "Verify file integrity and hash matching (Hash Verification).",
-            "Distinguish safe files from packed or disguised extensions.",
-            "Isolate and remove high-risk files immediately when detected."
-          ]
-        },
-        {
-          h3: "04. Network, DNS & Secure Connection Defense",
-          p: "Analyze public and home network risks, understand DNS and encryption via DNS-over-HTTPS / Private DNS, and detect unexpected interception, proxies, or rogue hotspots.",
-          li: [
-            "Block known malicious domains at the network/DNS layer.",
-            "Inspect connection posture, VPN, proxy, and Private DNS status.",
-            "Avoid exposing sensitive data over untrusted Wi-Fi networks."
-          ]
-        },
-        {
-          h3: "05. Breach Monitoring & Threat Intelligence",
-          p: "Understand how data leaks from compromised databases are abused in follow-up attacks, with structured steps to assess impact and secure affected accounts immediately.",
-          li: [
-            "Identify leaked data types (email, password, phone, session tokens).",
-            "Rotate compromised credentials and revoke active sessions promptly.",
-            "Monitor accounts post-breach for follow-up intrusion attempts."
-          ]
-        },
-        {
-          h3: "06. Rapid Digital Incident Response",
-          p: "Follow a clear action framework when encountering a malicious link, scam message, or suspected account/device compromise to contain impact and prevent escalation.",
-          li: [
-            "Disconnect or terminate suspicious sessions upon active suspicion.",
-            "Preserve evidence and indicators (URLs, messages, timestamps) before remediation.",
-            "Execute staged recovery starting with critical accounts then devices."
-          ]
-        }
-      ],
-      lessons: [
-        {
-          h3: "Practical Lesson: Spot a Phishing Message in 60 Seconds",
-          p: "Start by checking sender identity and the actual link domain rather than display text, watch for artificial urgency or threats, and verify through official channels directly."
-        },
-        {
-          h3: "Practical Lesson: Quick Checklist Before Opening Any Link or File",
-          p: "Verify link origin and context, inspect domain and redirects, avoid running unverified files from unknown sources, and check before granting permissions."
-        }
-      ],
-      playbook: [
-        {
-          h3: "Phase 1: Harden Accounts",
-          p: "Enable MFA on email and core accounts, use long unique passwords, and remove unfamiliar sessions or connected apps."
-        },
-        {
-          h3: "Phase 2: Inspect Links & Files",
-          p: "Verify the true domain before clicking, avoid files from untrusted sources, and check file safety before opening."
-        },
-        {
-          h3: "Phase 3: Secure Network & Connection",
-          p: "Use trusted networks, enable DNS protection and encrypted transport, and avoid sensitive entry on open networks."
-        },
-        {
-          h3: "Phase 4: Respond to Breaches",
-          p: "If a leak affects your email or account, change passwords immediately, enable sign-in alerts, and watch for unusual activity."
-        }
-      ]
-    },
-    ar: {
-      dir: "rtl",
-      lang: "ar",
-      btn: "EN",
-      title: "أكاديمية سياج | Siyaj Cybersecurity Academy",
-      badge: "Siyaj Academy · منهج الدفاع السيبراني التطبيقي",
-      h1: "أكاديمية سياج للأمن السيبراني",
-      heroP: "منصة تعليمية وتطبيقية تهدف إلى بناء وعي أمني احترافي وفهم عملي لآليات الحماية على الأجهزة والشبكات. تجمع الأكاديمية بين الأساسيات النظرية السليمة والسيناريوهات الواقعية في كشف الاحتيال، تأمين الهوية، فحص الملفات والروابط، وحماية الاتصال.",
-      cta1: "استعراض المسارات والدروس",
-      cta2: "الدخول إلى البوابة",
-      tracksTitle: "المسارات التعليمية المتكاملة",
-      lessonsTitle: "دروس تطبيقية مختارة",
-      playbookTitle: "دليل التطبيق العملي خطوة بخطوة",
-      contactTitle: "تواصل معنا والدعم الفني",
-      contactP: "للاستفسارات التقنية حول منصة سياج، مقترحات الدروس والمناهج في الأكاديمية، أو البلاغات والملاحظات الأمنية المباشرة، تواصل معنا عبر البريد الرسمي:",
-      navHome: "الرئيسية",
-      navAcademy: "الأكاديمية",
-      navPortal: "بوابة المستخدم",
-      navPrivacy: "الخصوصية",
-      navContact: "تواصل معنا",
-      tracks: [
-        {
-          h3: "01. تأمين الهوية والحسابات والوصول",
-          p: "بناء منظومة حماية متماسكة للحسابات الرقمية عبر كلمات مرور فريدة عالية العشوائية، تفعيل المصادقة متعددة العوامل (MFA / Passkeys)، مراجعة الجلسات والأجهزة المتصلة، وتقليل مساحات الهجوم في البريد والحسابات المالية.",
-          li: [
-            "كشف هجمات حشو بيانات الاعتماد (Credential Stuffing) وإعادة استخدام كلمات المرور.",
-            "تأمين البريد الأساسي كخط دفاع أول لاستعادة الحسابات.",
-            "مراجعة الصلاحيات الممنوحة للتطبيقات والخدمات الخارجية."
-          ]
-        },
-        {
-          h3: "02. تشريح الروابط والتوجيهات وكشف التصيّد",
-          p: "فهم كيفية عمل روابط التصيّد الحديثة، سلاسل إعادة التوجيه (Redirect Chains)، النطاقات المتشابهة والمضلّلة (Lookalike / Homograph Domains)، ومعاملات التتبع وكيف يتم تحليل الرابط قبل فتحه.",
-          li: [
-            "قراءة النطاق الحقيقي والتمييز بين النطاق الفرعي والنطاق الأساسي.",
-            "رصد الروابط المختصرة والصفحات الوهمية المقلّدة للخدمات الرسمية.",
-            "تنظيف معاملات التتبع وفحص سلامة الوجهة النهائية."
-          ]
-        },
-        {
-          h3: "03. فحص الملفات وسلامة التشفير والتجزئة (Hashes)",
-          p: "التعامل الآمن مع الملفات المحمّلة والملفات التنفيذية والمضغوطة، فهم البصمات الرقمية مثل SHA-256، وكيفية تقييم السلوك المشبوه للملفات قبل تشغيلها أو فتحها.",
-          li: [
-            "التحقق من سلامة الملفات وتطابق التجزئة (Hash Verification).",
-            "الفرق بين الملفات الآمنة والملفات المعبأة أو المموّهة بامتدادات مضللة.",
-            "إجراءات العزل والحذف الفوري عند رصد ملف عالي الخطورة."
-          ]
-        },
-        {
-          h3: "04. حماية الشبكات والـ DNS والاتصال الآمن",
-          p: "تحليل مخاطر الشبكات العامة والمنزلية، فهم دور نظام أسماء النطاقات (DNS) والتشفير عبر DNS-over-HTTPS / Private DNS، وكشف محاولات الاعتراض أو الـ Proxy غير المتوقع أو نقاط الوصول المشبوهة.",
-          li: [
-            "حجب النطاقات الخبيثة ومعروفة الخطورة على مستوى الشبكة.",
-            "فحص حالة الاتصال والـ VPN والـ Proxy والـ Private DNS.",
-            "تجنب تسريب البيانات الحساسة على شبكات Wi-Fi غير الموثوقة."
-          ]
-        },
-        {
-          h3: "05. رصد التسريبات واستخبارات التهديدات",
-          p: "فهم كيف تتسرب البيانات من قواعد البيانات المخترقة وكيف تُستغل في هجمات لاحقة، مع خطوات عملية منظمة لتقييم خطورة التسريب وتأمين الحسابات المتضررة فوراً.",
-          li: [
-            "تحديد نوع البيانات المسرّبة (بريد، كلمة مرور، رقم هاتف، بيانات جلسة).",
-            "تغيير بيانات الدخول المتأثرة وإلغاء الجلسات النشطة فوراً.",
-            "مراقبة الحسابات بعد التسريب لرصد أي محاولات اختراق متابعة."
-          ]
-        },
-        {
-          h3: "06. الاستجابة السريعة للحوادث الرقمية",
-          p: "إطار عملي واضح للتصرف عند التعرض لرابط خبيث أو رسالة احتيال أو اشتباه في اختراق حساب أو جهاز، لتقليل الأثر ومنع تفاقم الضرر.",
-          li: [
-            "فصل الاتصال أو إيقاف الجلسات المشبوهة عند الاشتباه الفعلي.",
-            "توثيق الأدلة والمؤشرات (روابط، رسائل، توقيتات) قبل المعالجة.",
-            "تطبيق خطة تعافٍ متدرجة تبدأ بالحسابات الحساسة ثم الأجهزة."
-          ]
-        }
-      ],
-      lessons: [
-        {
-          h3: "درس عملي: كيف تكتشف رسالة التصيّد الاحتيالية خلال 60 ثانية؟",
-          p: "ابدأ بفحص هوية المرسل والنطاق الفعلي للرابط لا النص الظاهر، ثم راقب عنصر الاستعجال أو التهديد المصطنع، وتحقق من القناة الرسمية مباشرة دون الاعتماد على روابط الرسالة."
-        },
-        {
-          h3: "درس عملي: قائمة الفحص السريع قبل فتح أي رابط أو ملف",
-          p: "تحقق من مصدر الرابط وسياقه، افحص النطاق والتوجيهات، تجنّب تشغيل ملفات غير موثوقة من مصادر مجهولة، واعتمد على الفحص والتحقق المسبق قبل منح أي صلاحيات."
-        }
-      ],
-      playbook: [
-        {
-          h3: "المرحلة الأولى: تحصين الحسابات",
-          p: "فعّل المصادقة متعددة العوامل على البريد والحسابات الأساسية، استخدم كلمات مرور فريدة طويلة، واحذف الجلسات أو التطبيقات غير المعروفة."
-        },
-        {
-          h3: "المرحلة الثانية: فحص الروابط والملفات",
-          p: "تأكد من النطاق الحقيقي للرابط قبل الضغط، تجنّب الملفات القادمة من مصادر غير موثوقة، وتحقق من سلامة الملفات قبل فتحها."
-        },
-        {
-          h3: "المرحلة الثالثة: تأمين الاتصال والشبكة",
-          p: "استخدم شبكات موثوقة، فعّل حماية DNS والاتصال الآمن، وتجنّب إدخال بيانات حساسة على اتصالات عامة غير مشفّرة."
-        },
-        {
-          h3: "المرحلة الرابعة: التعامل مع التسريبات",
-          p: "عند ظهور تسريب مرتبط ببريدك أو حسابك، غيّر كلمة المرور فوراً، فعّل تنبيهات الدخول، وراقب أي نشاط غير معتاد."
-        }
-      ]
-    }
-  };
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="/" class="brand">
+        <img src="assets/logo.png" alt="Siyaj Logo" />
+        <span data-ac="brand">أكاديمية سياج</span>
+      </a>
+      <nav class="nav-links">
+        <a href="/" data-ac="navHome">الرئيسية</a>
+        <a href="#tracks" data-ac="navTracks">المسارات العملية</a>
+        <a href="#labs" data-ac="navLabs">مختبرات Splunk و SOC</a>
+        <a href="#ctf" data-ac="navCtf">مسار CTF</a>
+        <a href="portal.html" data-ac="navPortal">بوابة الويب</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="acLangBtn" class="btn btn-ghost" type="button">EN</button>
+        <a href="/#download" class="btn btn-primary" data-ac="navDownload">تحميل سياج</a>
+      </div>
+    </div>
+  </header>
 
-  function detectLang() {
-    var params = new URLSearchParams(window.location.search);
-    var qLang = (params.get("lang") || "").toLowerCase();
-    if (qLang === "en" || qLang === "ar") return qLang;
-    var keys = ["siyaj_lang", "lang", "language", "site_lang", "locale"];
-    for (var i = 0; i < keys.length; i++) {
-      var v = (localStorage.getItem(keys[i]) || "").toLowerCase();
-      if (v.indexOf("en") === 0) return "en";
-      if (v.indexOf("ar") === 0) return "ar";
-    }
-    return "ar";
-  }
+  <main>
+    <section class="academy-hero">
+      <div class="container">
+        <div class="hero-box">
+          <div class="badge-live"><span class="dot"></span><span data-ac="badge">SOC • SIEM / Splunk • Threat Hunting • CTF</span></div>
+          <h1 data-ac="heroH1">أكاديمية سياج للعمليات الأمنية والدفاع السيبراني العملي</h1>
+          <p data-ac="heroP">منهج تطبيقي يجمع بين التأسيس الدفاعي القوي والسيناريوهات الواقعية في تحليل تنبيهات SOC، كتابة استعلامات Splunk SPL وقواعد Sigma، فحص الملفات والروابط الخبيثة، وحل تحديات CTF.</p>
+          <div class="hero-cta" style="margin-top:20px;margin-bottom:0">
+            <a href="#tracks" class="btn btn-primary" data-ac="ctaTracks">استكشف المسارات الأربعة</a>
+            <a href="#labs" class="btn btn-ghost" data-ac="ctaLabs">جرّب استعلامات Splunk</a>
+            <a href="portal.html" class="btn btn-gold" data-ac="ctaPortal">افتح بوابة الفحص العملي</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  function applyCards(cards, items) {
-    if (!cards || !items) return;
-    for (var i = 0; i < cards.length && i < items.length; i++) {
-      var h3 = cards[i].querySelector("h3");
-      var p = cards[i].querySelector("p");
-      if (h3 && items[i].h3) h3.textContent = items[i].h3;
-      if (p && items[i].p) p.textContent = items[i].p;
-      if (items[i].li) {
-        var lis = cards[i].querySelectorAll("ul li");
-        for (var j = 0; j < lis.length && j < items[i].li.length; j++) {
-          lis[j].textContent = items[i].li[j];
-        }
+    <section id="tracks" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" data-ac="tracksKicker">CORE TRAINING TRACKS</div>
+            <h2 data-ac="tracksTitle">المسارات الاحترافية في أكاديمية سياج</h2>
+          </div>
+          <p data-ac="tracksSub">مصممة لرفع جاهزيتك العملية كمحلل أمن سيبراني (SOC Analyst) وباحث دفاعي عبر خطوات واضحة قابلة للتطبيق.</p>
+        </div>
+        <div class="cards-grid" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <section id="labs" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" data-ac="labsKicker">HANDS-ON SIEM & DETECTION LABS</div>
+            <h2 data-ac="labsTitle">مختبرات SIEM و Splunk وقواعد الرصد</h2>
+          </div>
+          <p data-ac="labsSub">نماذج استعلامات عملية حقيقية لتحليل محاولات التخمين، رصد الروابط المشبوهة، وفحص البصمات الرقمية.</p>
+        </div>
+        <div class="cards-grid" id="labsGrid"></div>
+      </div>
+    </section>
+
+    <section id="ctf" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="sec-kicker" data-ac="ctfKicker">CAPTURE THE FLAG & PRACTICAL ARENA</div>
+            <h2 data-ac="ctfTitle">تحديات CTF والتحقيق الرقمي (DFIR)</h2>
+            <p class="contact-sub" data-ac="ctfDesc">تدرّب على تحليل ملفات PCAP، استخراج مؤشرات الاختراق (IOCs)، فحص Magic-Bytes وSHA-256، وتتبع سلاسل التصيد — وشارك مقترحاتك أو تحدياتك مباشرة مع فريق الأكاديمية.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:support@siyaj.cloud?subject=Siyaj%20Academy%20CTF" class="btn btn-primary" data-ac="ctfBtn">تواصل مع الأكاديمية</a>
+            <a href="/" class="btn btn-ghost" data-ac="backHome">العودة لمنصة سياج</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Academy</strong> — www.siyaj.cloud</div>
+      <div class="footer-links">
+        <a href="/" data-ac="navHome">الرئيسية</a>
+        <a href="portal.html" data-ac="navPortal">بوابة الويب</a>
+        <a href="privacy.html" data-ac="privacy">سياسة الخصوصية</a>
+        <a href="mailto:support@siyaj.cloud">support@siyaj.cloud</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const DICT = {
+      ar: {
+        brand: "أكاديمية سياج", navHome: "الرئيسية", navTracks: "المسارات العملية", navLabs: "مختبرات Splunk و SOC", navCtf: "مسار CTF", navPortal: "بوابة الويب", navDownload: "تحميل سياج",
+        badge: "SOC • SIEM / Splunk • Threat Hunting • CTF",
+        heroH1: "أكاديمية سياج للعمليات الأمنية والدفاع السيبراني العملي",
+        heroP: "منهج تطبيقي يجمع بين التأسيس الدفاعي القوي والسيناريوهات الواقعية في تحليل تنبيهات SOC، كتابة استعلامات Splunk SPL وقواعد Sigma، فحص الملفات والروابط الخبيثة، وحل تحديات CTF.",
+        ctaTracks: "استكشف المسارات الأربعة", ctaLabs: "جرّب استعلامات Splunk", ctaPortal: "افتح بوابة الفحص العملي",
+        tracksKicker: "CORE TRAINING TRACKS", tracksTitle: "المسارات الاحترافية في أكاديمية سياج", tracksSub: "مصممة لرفع جاهزيتك العملية كمحلل أمن سيبراني وباحث دفاعي عبر خطوات واضحة قابلة للتطبيق.",
+        labsKicker: "HANDS-ON SIEM & DETECTION LABS", labsTitle: "مختبرات SIEM و Splunk وقواعد الرصد", labsSub: "نماذج استعلامات عملية حقيقية لتحليل محاولات التخمين، رصد الروابط المشبوهة، وفحص البصمات الرقمية.",
+        ctfKicker: "CAPTURE THE FLAG & PRACTICAL ARENA", ctfTitle: "تحديات CTF والتحقيق الرقمي (DFIR)",
+        ctfDesc: "تدرّب على تحليل ملفات PCAP، استخراج مؤشرات الاختراق (IOCs)، فحص Magic-Bytes وSHA-256، وتتبع سلاسل التصيد — وشارك مقترحاتك مباشرة مع فريق الأكاديمية.",
+        ctfBtn: "تواصل مع الأكاديمية", backHome: "العودة لمنصة سياج", privacy: "سياسة الخصوصية",
+        tracks: [
+          { tag: "TRACK 01 • SOC TIER 1", title: "عمليات مركز الأمن السيبراني (SOC)", desc: "فرز التنبيهات (Triage)، التمييز بين True/False Positive، وكتابة تقارير الحوادث والتصعيد الاحترافي.", items: ["دورة حياة الحادث الأمني (PICERL)", "تحليل رسائل التصيد وترويسات SPF/DKIM/DMARC", "توثيق مؤشرات الاختراق (IOCs) والتقارير التنفيذية"] },
+          { tag: "TRACK 02 • SIEM & SPLUNK", title: "تحليل السجلات عبر SIEM و Splunk", desc: "بناء لوحات مراقبة حية وكتابة استعلامات SPL لكشف الأنشطة الشاذة والوصول غير المصرح به.", items: ["استعلامات SPL للبحث والإحصاء (stats, eval, rex)", "رصد هجمات Brute-Force وPassword Spraying", "ربط سجلات الجدار الناري والـ DNS وWindows Events"] },
+          { tag: "TRACK 03 • THREAT HUNTING", title: "صيد التهديدات وتحليل الملفات والروابط", desc: "التعامل الآمن مع الملفات التنفيذية والمضغوطة والروابط المشبوهة باستخدام البصمات والعزل السحابي.", items: ["فحص الترويسات الثنائية (Magic-Bytes) وSHA-256", "تحليل سلاسل التحويل عبر urlscan.io وVirusTotal", "رسم السلوك على مصفوفة MITRE ATT&CK"] },
+          { tag: "TRACK 04 • CTF & FORENSICS", title: "تحديات CTF والتحقيق الرقمي", desc: "تطبيق عملي لحل الألغاز الأمنية واستخراج الأدلة من الشبكات والأنظمة والويب.", items: ["تحليل حزم الشبكة (Wireshark / PCAP)", "فحص أمان تطبيقات الويب (OWASP Top 10)", "حماية الهوية الرقمية والمصادقة متعددة العوامل (MFA)"] }
+        ],
+        labs: [
+          { tag: "SPLUNK SPL • AUTH", title: "كشف محاولات التخمين (Brute-Force)", desc: "استعلام عملي لرصد عناوين IP التي تتجاوز 10 محاولات دخول فاشلة خلال 5 دقائق:", code: "index=security sourcetype=auth_logs action=failure\n| bin _time span=5m\n| stats count as failed_attempts by _time, src_ip, user\n| where failed_attempts >= 10\n| sort - failed_attempts" },
+          { tag: "SPLUNK SPL • DNS", title: "رصد نطاقات التصيد والـ DNS الشاذ", desc: "استعلام لكشف الاستعلامات المتكررة لنطاقات حديثة أو عالية الخطورة عبر سجلات الجدار الناري:", code: "index=network sourcetype=dns_logs\n| eval tld=mvindex(split(query,\".\"),-1)\n| where match(tld, \"^(xyz|top|click|zip|tk)$\")\n| stats count dc(src_ip) as hosts by query, tld\n| sort - count" },
+          { tag: "FILE TRIAGE • CLI", title: "التحقق من بصمة SHA-256 قبل التشغيل", desc: "أمر سريع للتحقق من سلامة أي ملف محمّل ومطابقته مع البصمة الرسمية قبل التنفيذ:", code: "# PowerShell (Windows)\nGet-FileHash .\\siyaj-release.apk -Algorithm SHA256\n\n# Linux / macOS\nsha256sum siyaj-release.apk" }
+        ]
+      },
+      en: {
+        brand: "Siyaj Academy", navHome: "Home", navTracks: "Tracks", navLabs: "Splunk & SOC Labs", navCtf: "CTF Arena", navPortal: "Web Portal", navDownload: "Download Siyaj",
+        badge: "SOC • SIEM / Splunk • Threat Hunting • CTF",
+        heroH1: "Siyaj Academy for Practical SOC Operations & Cyber Defense",
+        heroP: "An applied training hub combining strong defensive fundamentals with hands-on labs in SOC alert triage, Splunk SPL & SIEM detection engineering, malware/URL analysis, and CTF challenges.",
+        ctaTracks: "Explore the 4 Tracks", ctaLabs: "Try Splunk SPL Labs", ctaPortal: "Open Web Security Portal",
+        tracksKicker: "CORE TRAINING TRACKS", tracksTitle: "Professional Tracks at Siyaj Academy", tracksSub: "Built to sharpen your real-world readiness as a Tier 1 SOC Analyst and defensive security engineer.",
+        labsKicker: "HANDS-ON SIEM & DETECTION LABS", labsTitle: "SIEM, Splunk SPL & Detection Labs", labsSub: "Practical query templates for detecting brute-force attacks, risky DNS queries, and validating file integrity.",
+        ctfKicker: "CAPTURE THE FLAG & PRACTICAL ARENA", ctfTitle: "CTF Challenges & Digital Forensics (DFIR)",
+        ctfDesc: "Practice PCAP packet analysis, IOC extraction, Magic-Bytes & SHA-256 verification, and phishing chain triage — reach out to contribute or suggest new lab scenarios.",
+        ctfBtn: "Contact Academy Team", backHome: "Back to Siyaj Platform", privacy: "Privacy Policy",
+        tracks: [
+          { tag: "TRACK 01 • SOC TIER 1", title: "Security Operations Center (SOC)", desc: "Alert triage, distinguishing True vs. False Positives, and writing crisp escalation reports.", items: ["Incident Response lifecycle (PICERL)", "Phishing email & SPF/DKIM/DMARC header analysis", "Documenting IOCs and executive incident summaries"] },
+          { tag: "TRACK 02 • SIEM & SPLUNK", title: "SIEM & Splunk Log Analytics", desc: "Build live dashboards and write high-signal SPL queries to detect unauthorized access.", items: ["Core SPL commands (stats, bin, eval, rex)", "Detecting Brute-Force & Password Spraying", "Correlating Firewall, DNS, and Windows Event logs"] },
+          { tag: "TRACK 03 • THREAT HUNTING", title: "Threat Hunting, File & URL Triage", desc: "Inspect executables, archives, and suspicious links safely using hashes and cloud sandboxes.", items: ["Binary header inspection (Magic-Bytes) & SHA-256", "Tracing redirect chains with urlscan.io & VirusTotal", "Mapping adversary behaviors to MITRE ATT&CK"] },
+          { tag: "TRACK 04 • CTF & FORENSICS", title: "CTF Challenges & Digital Forensics", desc: "Hands-on exercises extracting forensic artifacts across networks, endpoints, and web apps.", items: ["Network packet analysis (Wireshark / PCAP)", "Web security fundamentals (OWASP Top 10)", "Identity hardening with MFA & Passkeys"] }
+        ],
+        labs: [
+          { tag: "SPLUNK SPL • AUTH", title: "Detecting Brute-Force Attempts", desc: "Production SPL query identifying source IPs with 10+ failed logins inside a 5-minute window:", code: "index=security sourcetype=auth_logs action=failure\n| bin _time span=5m\n| stats count as failed_attempts by _time, src_ip, user\n| where failed_attempts >= 10\n| sort - failed_attempts" },
+          { tag: "SPLUNK SPL • DNS", title: "Hunting High-Risk Phishing TLDs", desc: "Query DNS logs to spot repeated lookups to high-risk TLDs commonly abused in phishing campaigns:", code: "index=network sourcetype=dns_logs\n| eval tld=mvindex(split(query,\".\"),-1)\n| where match(tld, \"^(xyz|top|click|zip|tk)$\")\n| stats count dc(src_ip) as hosts by query, tld\n| sort - count" },
+          { tag: "FILE TRIAGE • CLI", title: "Verifying SHA-256 Integrity", desc: "Quick commands to verify any downloaded binary against its official cryptographic digest:", code: "# PowerShell (Windows)\nGet-FileHash .\\siyaj-release.apk -Algorithm SHA256\n\n# Linux / macOS\nsha256sum siyaj-release.apk" }
+        ]
       }
+    };
+
+    let lang = localStorage.getItem("siyaj_lang") || "ar";
+    function render() {
+      const d = DICT[lang] || DICT.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("acLangBtn").textContent = lang === "ar" ? "EN" : "AR";
+      document.querySelectorAll("[data-ac]").forEach(function (el) {
+        const k = el.getAttribute("data-ac");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById("tracksGrid").innerHTML = d.tracks.map(function (t) {
+        return '<article class="card"><span class="track-badge">' + t.tag + '</span><h3>' + t.title + '</h3><p>' + t.desc + '</p><ul>' + t.items.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul></article>';
+      }).join("");
+      document.getElementById("labsGrid").innerHTML = d.labs.map(function (l) {
+        return '<article class="card"><span class="track-badge">' + l.tag + '</span><h3>' + l.title + '</h3><p>' + l.desc + '</p><pre class="code-snippet">' + l.code.replace(/</g, "&lt;") + '</pre></article>';
+      }).join("");
     }
-  }
-
-  function applyLang(code) {
-    var d = dict[code] || dict.ar;
-    document.documentElement.lang = d.lang;
-    document.documentElement.dir = d.dir;
-    document.title = d.title;
-
-    var badge = document.querySelector(".hero-box .badge");
-    var h1 = document.querySelector(".hero-box h1");
-    var heroP = document.querySelector(".hero-box > p");
-    var actions = document.querySelectorAll(".hero-actions a");
-    var sections = document.querySelectorAll("main > section");
-    var contactH2 = document.querySelector("#contact > h2");
-    var contactP = document.querySelector("#contact > p");
-    var navLinks = document.querySelectorAll(".nav-links a");
-    var btn = document.getElementById("langSwitchBtn");
-
-    if (badge) badge.textContent = d.badge;
-    if (h1) h1.textContent = d.h1;
-    if (heroP) heroP.textContent = d.heroP;
-    if (actions[0]) actions[0].textContent = d.cta1;
-    if (actions[1]) actions[1].textContent = d.cta2;
-
-    if (sections.length >= 4) {
-      var hTracks = sections[1].querySelector("h2");
-      var hLessons = sections[2].querySelector("h2");
-      var hPlaybook = sections[3].querySelector("h2");
-      if (hTracks) hTracks.textContent = d.tracksTitle;
-      if (hLessons) hLessons.textContent = d.lessonsTitle;
-      if (hPlaybook) hPlaybook.textContent = d.playbookTitle;
-
-      applyCards(sections[1].querySelectorAll(".cards-grid .card"), d.tracks);
-      applyCards(sections[2].querySelectorAll(".cards-grid .card"), d.lessons);
-      applyCards(sections[3].querySelectorAll(".cards-grid .card"), d.playbook);
-    }
-
-    if (contactH2) contactH2.textContent = d.contactTitle;
-    if (contactP) contactP.textContent = d.contactP;
-
-    if (navLinks.length >= 5) {
-      navLinks[0].textContent = d.navHome;
-      navLinks[1].textContent = d.navAcademy;
-      navLinks[2].textContent = d.navPortal;
-      navLinks[3].textContent = d.navPrivacy;
-      navLinks[4].textContent = d.navContact;
-    }
-
-    if (btn) btn.textContent = d.btn;
-
-    try {
-      localStorage.setItem("siyaj_lang", code);
-      localStorage.setItem("lang", code);
-    } catch (e) {}
-  }
-
-  applyLang(detectLang());
-
-  var switcher = document.getElementById("langSwitchBtn");
-  if (switcher) {
-    switcher.addEventListener("click", function () {
-      var next = (document.documentElement.lang === "en") ? "ar" : "en";
-      applyLang(next);
+    document.getElementById("acLangBtn").addEventListener("click", function () {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem("siyaj_lang", lang);
+      render();
     });
-  }
-
-  window.addEventListener("storage", function (ev) {
-    if (ev.key === "siyaj_lang" || ev.key === "lang" || ev.key === "language") {
-      applyLang(detectLang());
-    }
-  });
-})();
-</script>
+    render();
+  })();
+  </script>
 </body>
 </html>

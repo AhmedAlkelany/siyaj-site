@@ -3,17 +3,16 @@
 <head>
 <script>
 (function () {
-  if (/\.Siyaj\.app$/i.test(window.location.hostname)) {
-    var target = "https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash;
-    window.location.replace(target);
+  if (/^siyaj\.cloud$/i.test(window.location.hostname)) {
+    window.location.replace("https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash);
   }
 })();
 </script>
   <meta name="google-site-verification" content="4Fv30hnUvpHaEz2bCEx95BlQYpmoxUsyvXEKWYfNqyo" />
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siyaj — Personal SOC & Mobile Cybersecurity Suite</title>
-  <meta name="description" content="Siyaj is an all-in-one cybersecurity suite featuring Real-Time File Defender, Universal Browser Guard, DNS Security VPN, Canary Traps, Caller ID, and Siyaj AI." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Siyaj — Unified SOC & Cross-Platform Cybersecurity Suite</title>
+  <meta name="description" content="Siyaj is a unified cybersecurity & personal SOC platform featuring Real-Time File Defender, Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View with urlscan.io, Caller ID, Siyaj AI, and Cybersecurity Academy." />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,8 +23,8 @@
   <link rel="apple-touch-icon" href="https://www.siyaj.cloud/assets/logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="سياج | Siyaj" />
-  <meta property="og:title" content="سياج (Siyaj) — Personal SOC & Mobile Cybersecurity Suite" />
-  <meta property="og:description" content="Siyaj is an all-in-one cybersecurity suite featuring Real-Time File Defender, Universal Browser Guard, DNS Security VPN, Canary Traps, Caller ID, and Siyaj AI." />
+  <meta property="og:title" content="سياج (Siyaj) — Unified SOC & Cross-Platform Cybersecurity Suite" />
+  <meta property="og:description" content="Unified cybersecurity suite across Android and Web (Windows roadmap) with Real-Time File Defender, Cloud Safe View Sandbox, Hybrid WireGuard VPN, Siyaj AI, and SOC/SIEM Academy." />
   <meta property="og:url" content="https://www.siyaj.cloud/" />
   <meta property="og:image" content="https://www.siyaj.cloud/assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -44,36 +43,30 @@
     "@type": "Organization",
     "name": "سياج | Siyaj",
     "url": "https://www.siyaj.cloud/",
+    "email": "support@siyaj.cloud",
     "logo": "https://www.siyaj.cloud/assets/logo.png"
   }
   </script>
 </head>
 <body>
   <header class="navbar">
-<script>
-(function () {
-  if (/\.Siyaj\.app$/i.test(window.location.hostname)) {
-    var target = "https://www.siyaj.cloud" + window.location.pathname + window.location.search + window.location.hash;
-    window.location.replace(target);
-  }
-})();
-</script>
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <img src="assets/logo.png" alt="Siyaj Logo" />
         <span data-i18n="brandName">Siyaj Security</span>
       </a>
-      <nav class="nav-links">
-        <a href="#pipeline" data-i18n="navPipeline">How It Works & CSI</a>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#pipeline" data-i18n="navPipeline">How It Works & SOC</a>
         <a href="#features" data-i18n="navFeatures">Features</a>
         <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="#videos" data-i18n="navVideos">Videos</a>
         <a href="#download" data-i18n="navDownload">Download</a>
-        <a href="/academy.html" data-i18n="navAcademy">الأكاديمية</a>
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button id="langBtn" class="btn btn-ghost" type="button">EN</button>
-        <button id="loginBtn" class="btn btn-primary" type="button" data-i18n="navLogin">Sign In</button>
+        <button id="langBtn" class="btn btn-ghost nav-lang" type="button">AR</button>
+        <button id="loginBtn" class="btn btn-primary nav-login" type="button" data-i18n="navLogin">Sign In</button>
         <button id="accountPill" class="account-pill" type="button" style="display:none">
           <div class="avatar" id="navAvatar">S</div>
           <div class="account-meta">
@@ -81,7 +74,7 @@
             <span class="account-role" id="navUserRole">Verified</span>
           </div>
         </button>
-        <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">&#9881;</button>
+        <button id="settingsBtn" class="icon-btn" type="button" title="Menu & Settings" aria-label="Menu & Settings">&#9776;</button>
       </div>
     </div>
   </header>
@@ -89,19 +82,26 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-grid">
-        <div>
+        <div class="hero-copy">
           <div class="badge-live"><span class="dot"></span><span id="liveVerBadge">v2.3.0 — Active Protection</span></div>
-          <h1><span data-i18n="heroTitle1">Personal SOC & Mobile</span> <span class="grad-text" data-i18n="heroTitle2">Cybersecurity Suite</span></h1>
-          <p data-i18n="heroDesc">Real-Time File Defender, Universal Browser Guard, Local DNS Security VPN, Canary Traps with ISP intel, Caller ID, and Siyaj AI in one unified platform.</p>
+          <h1><span data-i18n="heroTitle1">Unified SOC & Cross-Platform</span> <span class="grad-text" data-i18n="heroTitle2">Cybersecurity Suite</span></h1>
+          <p data-i18n="heroDesc">Real-Time File Defender, Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View Sandbox with urlscan.io, Global Caller ID, and Siyaj AI across Android, Web, and upcoming Desktop platforms.</p>
+          <div class="platform-pills">
+            <span class="plat-pill active">Android v2.3</span>
+            <span class="plat-pill active">Web Portal</span>
+            <span class="plat-pill">Windows (Roadmap)</span>
+            <span class="plat-pill">SOC Academy</span>
+          </div>
           <div class="hero-cta">
             <a id="heroDownloadBtn" href="#download" class="btn btn-primary" data-i18n="ctaDownload">Download Android APK</a>
             <a href="portal.html" class="btn btn-ghost" data-i18n="ctaPortal">Open Web Portal</a>
+            <a href="academy.html" class="btn btn-ghost" data-i18n="navAcademy">Academy</a>
             <button id="heroAiBtn" type="button" class="btn btn-gold" data-i18n="ctaAi">Chat with Siyaj AI</button>
           </div>
           <div class="hero-stats">
             <div class="stat-box"><div class="stat-val">6+</div><div class="stat-lbl" data-i18n="stat1">Active Security Shields</div></div>
             <div class="stat-box"><div class="stat-val" id="heroSizeVal">83.53 MB</div><div class="stat-lbl" data-i18n="stat2">Signed Release Build</div></div>
-            <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl" data-i18n="stat3">Real-Time Background Guard</div></div>
+            <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl" data-i18n="stat3">Real-Time Defense</div></div>
           </div>
         </div>
         <div class="hero-card">
@@ -111,10 +111,10 @@
           </div>
           <div class="shield-list">
             <div class="shield-row"><div><strong data-i18n="sh1">Real-Time File Defender + EICAR</strong><span data-i18n="sh1s">Magic-Bytes, ZIP scan & instant removal</span></div><span class="pill-ok">ON</span></div>
-            <div class="shield-row"><div><strong data-i18n="sh2">Universal Browser Guard</strong><span data-i18n="sh2s">Blocks phishing & WormGPT across all browsers</span></div><span class="pill-ok">ON</span></div>
-            <div class="shield-row"><div><strong data-i18n="sh3">Siyaj Security VPN</strong><span data-i18n="sh3s">Local DNS Firewall via Cloudflare Security & Quad9</span></div><span class="pill-ok">ON</span></div>
-            <div class="shield-row"><div><strong data-i18n="sh4">Canary Traps & CSI Intel</strong><span data-i18n="sh4s">Captures visitor IP, ISP, ASN & device metadata</span></div><span class="pill-ok">LIVE</span></div>
-            <div class="shield-row"><div><strong data-i18n="sh5">Siyaj Smart AI Engine</strong><span data-i18n="sh5s">Threat triage, coding & instant guidance</span></div><span class="pill-ok">READY</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh2">Universal Browser Guard</strong><span data-i18n="sh2s">Blocks phishing & malicious domains across browsers</span></div><span class="pill-ok">ON</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh3">Hybrid WireGuard VPN & DNS Shield</strong><span data-i18n="sh3s">Encrypted WireGuard tunnel + Cloudflare/Quad9 DNS</span></div><span class="pill-ok">ON</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh4">Cloud Safe View & urlscan.io Sandbox</strong><span data-i18n="sh4s">Zero-click link detonation, redirects & TLS intel</span></div><span class="pill-ok">LIVE</span></div>
+            <div class="shield-row"><div><strong data-i18n="sh5">Siyaj Smart AI Engine</strong><span data-i18n="sh5s">Multi-provider threat triage, coding & guidance</span></div><span class="pill-ok">READY</span></div>
           </div>
         </div>
       </div>
@@ -124,22 +124,22 @@
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker" data-i18n="pipeKicker">INPUT -> ENGINE -> OUTPUT & CSI</div>
+            <div class="sec-kicker" data-i18n="pipeKicker">INPUT -> ENGINE -> OUTPUT & SOC</div>
             <h2 data-i18n="pipeTitle">كيف يحوّل سياج أي تهديد إلى قرار آمن؟</h2>
           </div>
           <p data-i18n="pipeSub">دورة تحليل متكاملة تبدأ من لحظة وصول الملف أو الرابط أو المكالمة وحتى التوثيق والاحتواء الفوري.</p>
         </div>
         <div class="pipeline">
-          <div class="pipe-card"><div class="pipe-num">01</div><h3 data-i18n="p1t">المدخلات الحقيقية (Input)</h3><p data-i18n="p1d">ملف نزل في Download، رابط فُتح في أي متصفح، رسالة إشعار مشبوهة، رقم هاتف أو خط ساخن، أو زيارة لرابط طُعم.</p></div>
-          <div class="pipe-card"><div class="pipe-num">02</div><h3 data-i18n="p2t">محرك التحليل والدرع (Engine)</h3><p data-i18n="p2d">فحص البصمة الحقيقية للملفات (Magic-Bytes & EICAR)، تصفية DNS VPN، فحص النطاقات عبر VirusTotal و Siyaj-ML، واسترجاع بيانات الشبكة ISP/ASN.</p></div>
-          <div class="pipe-card"><div class="pipe-num">03</div><h3 data-i18n="p3t">المخرجات والاحتواء (Output)</h3><p data-i18n="p3d">حذف فوري للتهديد، شاشة حظر حمراء مع الرجوع الآمن، كشف هوية المتصل، أو خطوات استجابة وتقرير CSI مفصل.</p></div>
+          <div class="pipe-card"><div class="pipe-num">01</div><h3 data-i18n="p1t">المدخلات الحقيقية (Input)</h3><p data-i18n="p1d">ملف نزل في Download، رابط فُتح في أي متصفح، رسالة إشعار مشبوهة، رقم هاتف أو خط ساخن، أو بريد إلكتروني مشبوه.</p></div>
+          <div class="pipe-card"><div class="pipe-num">02</div><h3 data-i18n="p2t">محرك التحليل والدرع (Engine)</h3><p data-i18n="p2d">فحص البصمة الحقيقية للملفات (Magic-Bytes & EICAR)، تصفية DNS وWireGuard، وفحص النطاقات عبر VirusTotal وurlscan.io وSiyaj-ML.</p></div>
+          <div class="pipe-card"><div class="pipe-num">03</div><h3 data-i18n="p3t">المخرجات والاحتواء (Output)</h3><p data-i18n="p3d">حذف فوري للتهديد، شاشة حظر حمراء مع الرجوع الآمن، كشف هوية المتصل، أو خطوات استجابة وتقرير SOC موثّق.</p></div>
         </div>
         <div class="csi-banner">
           <div>
             <h3 style="color:var(--gold);margin-bottom:6px" data-i18n="csiTitle">مسار التحقيق الرقمي والاستجابة للحوادث (CSI / Personal SOC)</h3>
-            <p style="color:var(--muted);font-size:.9rem;max-width:780px" data-i18n="csiDesc">يجمع سياج الأدلة الرقمية تلقائياً من سجل حوادث الـ SOC، روابط الطُعم (عنوان IP، الدولة، مزوّد الشبكة ISP، نوع المتصفح والجهاز)، وسجل الملفات المرصودة، لتمريرها مباشرة لغرفة العزل أو المساعد الذكي وتصدير تقرير موثّق.</p>
+            <p style="color:var(--muted);font-size:.9rem;max-width:780px" data-i18n="csiDesc">يجمع سياج الأدلة الرقمية تلقائياً من سجل حوادث الـ SOC وتقارير غرفة العزل السحابية (التحويلات المخفية، شهادات TLS، بصمات الملفات) لتمريرها مباشرة للمساعد الذكي وتصدير تقرير أمني واضح.</p>
           </div>
-          <button id="csiAskBtn" type="button" class="btn btn-gold" data-i18n="csiBtn">اسأل البوت عن تحقيق CSI</button>
+          <button id="csiAskBtn" type="button" class="btn btn-gold" data-i18n="csiBtn">اسأل البوت عن تحقيق SOC</button>
         </div>
       </div>
     </section>
@@ -149,7 +149,7 @@
         <div class="sec-head">
           <div>
             <div class="sec-kicker" data-i18n="featKicker">COMPLETE SECURITY ARCHITECTURE</div>
-            <h2 data-i18n="featTitle">كل مميزات التطبيق وكيف تعمل بالتفصيل</h2>
+            <h2 data-i18n="featTitle">كل مميزات المنظومة وكيف تعمل بالتفصيل</h2>
           </div>
           <p data-i18n="featSub">كل أداة داخل سياج مصممة بآلية عمل شفافة تجمع بين الفحص المحلي السريع والاستخبارات السحابية المؤمّنة.</p>
         </div>
@@ -161,10 +161,10 @@
       <div class="container">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker" data-i18n="galKicker">APP INTERFACE GALLERY</div>
-            <h2 data-i18n="galTitle">معرض صور تطبيق سياج</h2>
+            <div class="sec-kicker" data-i18n="galKicker">PLATFORM INTERFACE GALLERY</div>
+            <h2 data-i18n="galTitle">معرض شاشات منظومة سياج</h2>
           </div>
-          <p data-i18n="galSub">تصفح شاشات التطبيق الفعلية حسب كل قسم واضغط على أي لقطة للمعاينة بالحجم الكامل.</p>
+          <p data-i18n="galSub">تصفح الشاشات الفعلية حسب كل قسم واضغط على أي لقطة للمعاينة بالحجم الكامل.</p>
         </div>
         <div class="filter-row" id="galleryFilters"></div>
         <div class="gallery-grid" id="galleryGrid"></div>
@@ -187,17 +187,17 @@
     <section id="download" class="section">
       <div class="container">
         <div class="verify-card">
-          <div>
+          <div class="verify-main">
             <div class="sec-kicker" data-i18n="dlKicker">VERIFIED ANDROID RELEASE</div>
             <h2 id="dlTitle">Siyaj v2.3.0 (Android)</h2>
             <p style="color:var(--muted);margin:8px 0 14px" id="dlMeta">Android 8.0+ | 83.53 MB</p>
             <ul id="dlChangelog" style="padding-inline-start:18px;color:#cbd5e1;font-size:.9rem;margin-bottom:18px"></ul>
-            <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <div class="verify-actions">
               <a id="dlApkBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk" class="btn btn-primary" data-i18n="dlBtn">تحميل ملف APK الرسمي</a>
-              <a id="dlRelBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="dlGithub">صفحة الإصدار على GitHub</a>
+              <a id="dlRelBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="dlGithub">صفحة الإصدار على GitHub</a>
             </div>
           </div>
-          <div>
+          <div class="verify-hash">
             <strong style="font-size:.9rem" data-i18n="shaTitle">بصمة التحقق الرقمية (SHA-256)</strong>
             <div class="hash-box" id="shaBox">4d21abd605591d86dac4d09d9cd7f84aaa3a34f85af0c1b52dc0a034d9f86e04</div>
             <button id="copyShaBtn" type="button" class="btn btn-ghost" style="width:100%" data-i18n="copySha">نسخ بصمة SHA-256</button>
@@ -206,19 +206,33 @@
         </div>
       </div>
     </section>
-  <section id="contact" class="support-box">
-  <h2>تواصل معنا</h2>
-  <p>للتواصل المباشر أو الدعم الفني أو مقترحات الأكاديمية:</p>
-  <p><a href="mailto:support@siyaj.cloud">support@siyaj.cloud</a></p>
-</section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="sec-kicker" data-i18n="contactKicker">OFFICIAL SUPPORT & SECURITY DESK</div>
+            <h2 data-i18n="contactTitle">تواصل مع فريق سياج</h2>
+            <p class="contact-sub" data-i18n="contactSub">للدعم الفني، الإبلاغ الأمني المسؤول، مقترحات الأكاديمية، أو الشراكات المؤسسية.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:support@siyaj.cloud" class="btn btn-primary contact-mail">&#9993; support@siyaj.cloud</a>
+            <a href="academy.html" class="btn btn-ghost" data-i18n="navAcademy">الأكاديمية</a>
+            <a href="portal.html" class="btn btn-ghost" data-i18n="footPortal">بوابة الويب</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Suite</strong> — All rights reserved</div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> — All rights reserved</div>
+      <div class="footer-links">
+        <a href="academy.html" data-i18n="navAcademy">الأكاديمية</a>
         <a href="portal.html" data-i18n="footPortal">بوابة الويب</a>
         <a href="privacy.html" data-i18n="footPrivacy">سياسة الخصوصية</a>
+        <a href="mailto:support@siyaj.cloud">support@siyaj.cloud</a>
         <a href="version.json" target="_blank">version.json</a>
         <a href="https://github.com/AhmedAlkelany/siyaj-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
       </div>
@@ -227,10 +241,21 @@
 
   <div class="overlay" id="overlay"></div>
 
-  <aside class="side-drawer" id="sideDrawer" aria-label="Settings and Account">
+  <aside class="side-drawer" id="sideDrawer" aria-label="Navigation, Settings and Account">
     <div class="drawer-head">
-      <strong data-i18n="drawerTitle">الحساب والإعدادات</strong>
-      <button id="closeDrawerBtn" class="icon-btn" type="button">&times;</button>
+      <strong data-i18n="drawerTitle">القائمة والإعدادات</strong>
+      <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-sec mobile-nav-sec">
+      <h4 data-i18n="drNav">التنقل السريع</h4>
+      <div class="drawer-card">
+        <a href="#pipeline" class="drawer-row drawer-nav-link"><span data-i18n="navPipeline">آلية العمل و SOC</span><span>&#8599;</span></a>
+        <a href="#features" class="drawer-row drawer-nav-link"><span data-i18n="navFeatures">المميزات</span><span>&#8599;</span></a>
+        <a href="#gallery" class="drawer-row drawer-nav-link"><span data-i18n="navGallery">معرض الصور</span><span>&#8599;</span></a>
+        <a href="#download" class="drawer-row drawer-nav-link"><span data-i18n="navDownload">التحميل والتحقق</span><span>&#8599;</span></a>
+        <a href="academy.html" class="drawer-row drawer-nav-link"><span data-i18n="navAcademy">الأكاديمية</span><span>&#8599;</span></a>
+        <a href="#contact" class="drawer-row drawer-nav-link"><span data-i18n="navContact">تواصل معنا</span><span>&#8599;</span></a>
+      </div>
     </div>
     <div class="drawer-sec">
       <h4 data-i18n="drAccount">الملف الشخصي والحساب</h4>
@@ -309,24 +334,14 @@
   </section>
 
   <script type="module" src="assets/app.js"></script>
-<script>
-(function () {
-  const academyLabels = { ar: "الأكاديمية", en: "Academy" };
-  function syncAcademyNav() {
-    const el = document.querySelector('[data-i18n="navAcademy"]');
-    if (!el) return;
-    const isEn = document.documentElement.lang === "en" ||
-                 (document.getElementById("langBtn")?.textContent || "").trim().toUpperCase() === "AR";
-    el.textContent = isEn ? academyLabels.en : academyLabels.ar;
-  }
-  window.addEventListener("DOMContentLoaded", () => {
-    syncAcademyNav();
-    ["langBtn", "drawerLangBtn"].forEach((id) => {
-      const btn = document.getElementById(id);
-      if (btn) btn.addEventListener("click", () => setTimeout(syncAcademyNav, 0));
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".drawer-nav-link").forEach(function (a) {
+      a.addEventListener("click", function () {
+        document.getElementById("closeDrawerBtn")?.click();
+      });
     });
   });
-})();
-</script>
+  </script>
 </body>
 </html>

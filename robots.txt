@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siyaj.cloud/sitemap.xml
-# AI / LLM discovery guide: https://siyaj.cloud/llms.txt
+Sitemap: https://www.siyaj.cloud/sitemap.xml
+# AI / LLM discovery guide: https://www.siyaj.cloud/llms.txt

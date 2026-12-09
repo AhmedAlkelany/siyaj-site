@@ -31,24 +31,24 @@ let versionData = null;
 
 const I18N = {
   ar: {
-    brandName: "سياج | Siyaj", navPipeline: "آلية العمل و CSI", navFeatures: "المميزات", navGallery: "معرض الصور", navVideos: "فيديوهات الشرح", navDownload: "التحميل والتحقق",
-    navLogin: "تسجيل الدخول", heroTitle1: "منصة الحماية والتحقيق السيبراني", heroTitle2: "الشاملة على هاتفك",
-    heroDesc: "درع ملفات لحظي، حارس شامل لجميع المتصفحات، حماية شبكة DNS VPN محلية، روابط طُعم لتتبع الاختراقات، كاشف هوية الأرقام، ومساعد ذكاء اصطناعي متكامل في تطبيق واحد.",
+    brandName: "سياج | Siyaj", navPipeline: "آلية العمل و SOC", navAcademy: "الأكاديمية", navContact: "تواصل معنا", drNav: "التنقل السريع", contactKicker: "الدعم الرسمي ومكتب الأمن", contactTitle: "تواصل مع فريق سياج", contactSub: "للدعم الفني، الإبلاغ الأمني المسؤول، مقترحات الأكاديمية، أو الشراكات المؤسسية.", navFeatures: "المميزات", navGallery: "معرض الصور", navVideos: "فيديوهات الشرح", navDownload: "التحميل والتحقق",
+    navLogin: "تسجيل الدخول", heroTitle1: "منظومة سياج للأمن السيبراني", heroTitle2: "والعمليات الأمنية الشاملة (SOC)",
+    heroDesc: "درع ملفات لحظي، حارس شامل للمتصفحات، نفق WireGuard VPN ودرع DNS، غرفة عزل سحابية مدعومة بـ urlscan.io، كاشف هوية الأرقام، ومساعد ذكاء اصطناعي عبر أندرويد والويب ومع خطة توسّع لويندوز.",
     ctaDownload: "تحميل نسخة أندرويد (APK)", ctaPortal: "بوابة الويب (Web Portal)", ctaAi: "تحدث مع سياج AI",
     stat1: "دروع حماية نشطة", stat2: "إصدار خفيف وموقّع", stat3: "رصد فوري بالخلفية",
     radarTitle: "حالة دروع سياج الحية", radarStatus: "محمي 100%",
     sh1: "درع الملفات اللحظي + EICAR", sh1s: "فحص Magic-Bytes و ZIP وحذف فوري",
     sh2: "حارس المتصفحات الشامل", sh2s: "حظر روابط التصيد و WormGPT في كل المتصفحات",
-    sh3: "درع Siyaj Security VPN", sh3s: "حماية DNS عبر Cloudflare Security و Quad9",
-    sh4: "روابط الطُعم وتحقيق CSI", sh4s: "جمع IP ومزوّد الشبكة ISP و ASN تلقائياً",
+    sh3: "نفق WireGuard VPN ودرع DNS", sh3s: "اتصال مشفّر + تصفية DNS عبر Cloudflare و Quad9",
+    sh4: "غرفة العزل السحابية و urlscan.io", sh4s: "فحص الروابط دون فتحها وكشف التحويلات وشهادات TLS",
     sh5: "محرك سياج الذكي (AI)", sh5s: "تحليل تهديدات، برمجة، وأسئلة سريعة",
     pipeKicker: "INPUT -> ENGINE -> OUTPUT & CSI", pipeTitle: "كيف يحوّل سياج أي تهديد إلى قرار آمن؟",
     pipeSub: "دورة تحليل متكاملة تبدأ من لحظة وصول الملف أو الرابط أو المكالمة وحتى التوثيق والاحتواء الفوري.",
-    p1t: "المدخلات الحقيقية (Input)", p1d: "ملف نزل في Download، رابط فُتح في أي متصفح، رسالة إشعار مشبوهة، رقم هاتف أو خط ساخن، أو زيارة لرابط طُعم.",
+    p1t: "المدخلات الحقيقية (Input)", p1d: "ملف نزل في Download، رابط فُتح في أي متصفح، رسالة إشعار مشبوهة، رقم هاتف أو خط ساخن، أو بريد إلكتروني مشبوه.",
     p2t: "محرك التحليل والدرع (Engine)", p2d: "فحص البصمة الحقيقية للملفات (Magic-Bytes & EICAR)، تصفية DNS VPN، فحص النطاقات عبر VirusTotal و Siyaj-ML، واسترجاع بيانات الشبكة ISP/ASN.",
     p3t: "المخرجات والاحتواء (Output)", p3d: "حذف فوري للتهديد، شاشة حظر حمراء مع الرجوع الآمن، كشف هوية المتصل، أو خطوات استجابة وتقرير CSI مفصل.",
     csiTitle: "مسار التحقيق الرقمي والاستجابة للحوادث (CSI / Personal SOC)",
-    csiDesc: "يجمع سياج الأدلة الرقمية تلقائياً من سجل حوادث الـ SOC، روابط الطُعم (IP، الدولة، مزوّد الشبكة ISP، الجهاز)، وسجل الملفات المرصودة لتمريرها للتحليل وتصدير تقرير موثّق.",
+    csiDesc: "يجمع سياج الأدلة الرقمية تلقائياً من سجل حوادث الـ SOC وتقارير غرفة العزل السحابية (التحويلات المخفية، شهادات TLS، وبصمات الملفات) لتمريرها للتحليل وتصدير تقرير أمني واضح.",
     csiBtn: "اسأل البوت عن تحقيق CSI", featKicker: "COMPLETE SECURITY ARCHITECTURE", featTitle: "كل مميزات التطبيق وكيف تعمل بالتفصيل",
     featSub: "كل أداة داخل سياج مصممة بآلية عمل شفافة تجمع بين الفحص المحلي السريع والاستخبارات السحابية المؤمّنة.",
     galKicker: "APP INTERFACE GALLERY", galTitle: "معرض صور تطبيق سياج", galSub: "تصفح شاشات التطبيق الفعلية حسب كل قسم واضغط على أي لقطة للمعاينة بالحجم الكامل.",
@@ -66,24 +66,24 @@ const I18N = {
     aiFabLabel: "سياج AI", aiHeadTitle: "مساعد سياج الذكي (AI)", sendBtn: "إرسال", aiPlaceholder: "اكتب سؤالك أو الصق رابطاً هنا..."
   },
   en: {
-    brandName: "Siyaj Security", navPipeline: "How It Works & CSI", navFeatures: "Features", navGallery: "Gallery", navVideos: "Videos", navDownload: "Download",
-    navLogin: "Sign In", heroTitle1: "Personal SOC & Mobile", heroTitle2: "Cybersecurity Suite",
-    heroDesc: "Real-Time File Defender, Universal Browser Guard, Local DNS Security VPN, Canary Traps with ISP intel, Caller ID, and Siyaj AI in one unified platform.",
+    brandName: "Siyaj Security", navPipeline: "How It Works & SOC", navAcademy: "Academy", navContact: "Contact", drNav: "Quick Navigation", contactKicker: "OFFICIAL SUPPORT & SECURITY DESK", contactTitle: "Contact the Siyaj Team", contactSub: "For technical support, responsible security disclosures, Academy feedback, or enterprise partnerships.", navFeatures: "Features", navGallery: "Gallery", navVideos: "Videos", navDownload: "Download",
+    navLogin: "Sign In", heroTitle1: "Unified SOC & Cross-Platform", heroTitle2: "Cybersecurity Suite",
+    heroDesc: "Real-Time File Defender, Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View Sandbox with urlscan.io, Global Caller ID, and Siyaj AI across Android, Web, and upcoming Desktop platforms.",
     ctaDownload: "Download Android APK", ctaPortal: "Open Web Portal", ctaAi: "Chat with Siyaj AI",
     stat1: "Active Security Shields", stat2: "Signed Release Build", stat3: "Real-Time Background Guard",
     radarTitle: "Live Siyaj Shields Status", radarStatus: "100% Protected",
     sh1: "Real-Time File Defender + EICAR", sh1s: "Magic-Bytes, ZIP scan & instant removal",
     sh2: "Universal Browser Guard", sh2s: "Blocks phishing & WormGPT across all browsers",
     sh3: "Siyaj Security VPN", sh3s: "Local DNS Firewall via Cloudflare Security & Quad9",
-    sh4: "Canary Traps & CSI Intel", sh4s: "Captures visitor IP, ISP, ASN & device metadata",
+    sh4: "Cloud Safe View & urlscan.io", sh4s: "Zero-click URL detonation, redirect & TLS analysis",
     sh5: "Siyaj Smart AI Engine", sh5s: "Threat triage, coding & instant guidance",
     pipeKicker: "INPUT -> ENGINE -> OUTPUT & CSI", pipeTitle: "How Siyaj Turns Any Threat Into Safe Action",
     pipeSub: "An end-to-end pipeline from raw file, link, or call input to instant containment and forensic evidence.",
-    p1t: "Real-World Inputs", p1d: "Downloaded files, links opened in any browser, suspicious notification URLs, phone numbers/hotlines, or canary visits.",
+    p1t: "Real-World Inputs", p1d: "Downloaded files, links opened in any browser, suspicious notification URLs, phone numbers/hotlines, or exposed emails.",
     p2t: "Multi-Layer Engine", p2d: "Magic-Bytes & EICAR inspection, DNS VPN filtering, VirusTotal & Siyaj-ML scoring, plus ISP/ASN enrichment.",
     p3t: "Actionable Outputs", p3d: "Instant threat deletion, red block screen with Safe Back, Caller ID identification, or structured CSI triage reports.",
     csiTitle: "Cyber Scene Investigation (CSI / Personal SOC)",
-    csiDesc: "Siyaj correlates digital artifacts from SOC alerts, Canary Traps (IP, geolocation, ISP, browser/device), and File Defender logs so you can investigate incidents and export clean reports.",
+    csiDesc: "Siyaj correlates digital artifacts from SOC alerts, Cloud Safe View sandboxing (redirects, TLS issuers, screenshots), and File Defender logs to investigate incidents and export clean reports.",
     csiBtn: "Ask Bot About CSI", featKicker: "COMPLETE SECURITY ARCHITECTURE", featTitle: "Every Feature & How It Works",
     featSub: "Transparent security engineering combining fast on-device shields with Firebase-authenticated cloud intelligence.",
     galKicker: "APP INTERFACE GALLERY", galTitle: "Siyaj App Screenshots", galSub: "Explore real application screens by category and click any preview to zoom in.",
@@ -106,7 +106,7 @@ const FEATURES = [
   { icon: "&#128737;", ar: ["درع الملفات اللحظي و EICAR", "يراقب مجلدات الجهاز والـ Downloads لحظياً ويكشف التوقيعات الاختبارية والامتدادات المزدوجة وأرشيفات ZIP.", "يفحص البايتات الحقيقية للملف (Magic-Bytes) وتوقيع EICAR فور اكتمال الحفظ ويسمح بالحذف الفوري أو التلقائي."], en: ["Real-Time File Defender", "Monitors storage and Downloads continuously to catch EICAR signatures, spoofed extensions, and risky ZIP archives.", "Inspects real file headers (Magic-Bytes) on write completion and supports instant or auto quarantine/delete."] },
   { icon: "&#127760;", ar: ["حارس المتصفحات الشامل", "يعمل عبر جميع المتصفحات (Chrome، Firefox، Edge، Samsung، Brave وغيرها) لحظر المواقع الخبيثة والتصيد.", "يقرأ شريط العنوان محلياً عبر خدمة إمكانية الوصول ويرفع شاشة حظر حمراء فورية مع زر الرجوع بأمان."], en: ["Universal Browser Guard", "Protects across all browsers (Chrome, Firefox, Edge, Samsung, Brave & more) against phishing and high-risk domains.", "Inspects the active URL bar locally and raises a full block overlay with one-tap Safe Back navigation."] },
   { icon: "&#128274;", ar: ["درع Siyaj Security VPN", "طبقة حماية شبكة محلية مجانية تحجب النطاقات الخبيثة على مستوى النظام بالكامل بدون إبطاء سرعة الإنترنت.", "ينشئ نفق DNS محلي يفلتر النطاقات الخطرة بـ NXDOMAIN ويوجه الاستعلامات عبر Cloudflare Security (1.1.1.2) و Quad9."], en: ["Siyaj Security VPN", "Free local DNS firewall blocking malicious domains system-wide without slowing down normal traffic.", "Routes DNS queries through a local VPN interface with instant NXDOMAIN blocking plus Cloudflare 1.1.1.2 & Quad9."] },
-  { icon: "&#128373;", ar: ["روابط الطُعم وبيانات CSI", "أنشئ روابط طُعم محايدة لتتبع محاولات التجسس أو التصيد وجمع الأدلة الرقمية في لوحة واحدة.", "يسجل وقت الزيارة، عنوان IP الحقيقي، الدولة، مزوّد الإنترنت (ISP)، رقم ASN، ونوع الجهاز والمتصفح."], en: ["Canary Traps & CSI Intel", "Create neutral decoy links to trace unauthorized access attempts and collect forensic artifacts.", "Logs timestamp, real visitor IP, geolocation, ISP, ASN, device type, and bot status in real time."] },
+  { icon: "&#128269;", ar: ["غرفة العزل السحابية و urlscan.io", "افحص أي رابط مشبوه داخل بيئة معزولة بالكامل دون كشف عنوان IP الخاص بك أو فتح الصفحة على جهازك.", "يتتبع سلاسل التحويل المخفية، يكشف صفحات التصيد والتحميلات القسرية، ويستخرج لقطة شاشة وبيانات TLS عبر urlscan.io وVirusTotal."], en: ["Cloud Safe View & urlscan.io", "Inspect suspicious URLs inside an isolated cloud sandbox without exposing your IP or loading the target on your device.", "Traces hidden redirect chains, detects phishing/password forms, and fetches live urlscan.io & VirusTotal intelligence."] },
   { icon: "&#128222;", ar: ["كاشف المتصل والخطوط الساخنة", "ابحث بالأرقام العادية، الخطوط الساخنة (مثل 19623)، أو بالاسم مباشرة مع دعم الأرقام العربية.", "يتصل بقاعدة بيانات SQL على Cloudflare D1 مع إمكانية الإبلاغ المجتمعي عن أرقام النصب."], en: ["Caller ID & Directory", "Look up mobile numbers, short hotlines, or search directly by entity name with Arabic/English digit support.", "Powered by Cloudflare D1 SQL directory with community spam reporting and verification tags."] },
   { icon: "&#9993;", ar: ["البريد المؤقت وفحص التسريبات", "تحقق من تسريب بريدك الإلكتروني وأنشئ بريداً مؤقتاً فورياً للتسجيل الآمن في المواقع.", "يفحص قواعد تسريبات البيانات ويدير صناديق بريد مؤقتة مع تبديل تلقائي وحفظ مستمر لمزوّد الخدمة."], en: ["Temp Mail & Breach Check", "Check if your email appeared in known data breaches and generate disposable inboxes in one tap.", "Queries breach intelligence APIs and persists disposable provider tokens with automatic failover."] },
   { icon: "&#10024;", ar: ["\u0645\u0633\u0627\u0639\u062F \u0633\u064A\u0627\u062C \u0627\u0644\u0630\u0643\u064A (Siyaj AI)", "\u0645\u0633\u0627\u0639\u062F \u062A\u0642\u0646\u064A \u0648\u0628\u0631\u0645\u062C\u064A \u0648\u0623\u0645\u0646\u064A \u0645\u062A\u0643\u0627\u0645\u0644 \u064A\u062C\u0627\u0648\u0628 \u0639\u0644\u0649 \u0623\u0633\u0626\u0644\u062A\u0643 \u0648\u064A\u062D\u0644\u0644 \u0627\u0644\u0631\u0648\u0627\u0628\u0637 \u0648\u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0627\u0644\u0645\u0634\u0628\u0648\u0647\u0629.", "\u064A\u0639\u0645\u0644 \u0639\u0628\u0631 \u0627\u0644\u062A\u062D\u0642\u0642 \u0627\u0644\u0633\u062D\u0627\u0628\u064A \u0628\u062A\u0648\u0643\u0646 Firebase \u0645\u0639 \u0623\u0648\u0636\u0627\u0639 \u062A\u062D\u0644\u064A\u0644 \u0645\u062A\u062E\u0635\u0635\u0629 \u0648\u0623\u0633\u0626\u0644\u0629 \u0633\u0631\u064A\u0639\u0629."], en: ["Siyaj AI Assistant", "Versatile cybersecurity, programming, and technical AI assistant for link/message analysis and instant guidance.", "Authenticates via Firebase ID tokens on Cloudflare Worker with specialized modes and quick prompts."] }
@@ -117,7 +117,7 @@ const GALLERY = [
   { id: 2, cat: "shields", file: "assets/screenshots/shot-2.png", ar: ["درع الملفات وفحص EICAR", "رصد الملفات الخطرة وحذفها فورياً من التخزين"], en: ["File Defender & EICAR", "Real-time threat detection and instant file removal"] },
   { id: 3, cat: "shields", file: "assets/screenshots/shot-3.png", ar: ["حارس المتصفحات و Security VPN", "تفعيل درع المتصفحات وفلترة DNS VPN"], en: ["Browser Guard & VPN", "Universal browser protection and DNS VPN firewall"] },
   { id: 4, cat: "links", file: "assets/screenshots/shot-4.png", ar: ["شاشة حظر الروابط الخبيثة", "اعتراض المواقع الخطرة مع خيار الرجوع بأمان"], en: ["Malicious Link Block", "Instant red shield alert with Safe Back option"] },
-  { id: 5, cat: "links", file: "assets/screenshots/shot-5.png", ar: ["روابط الطُعم وبيانات ISP", "تتبع الزيارات واستخراج IP و ISP و ASN للتحقيق"], en: ["Canary Traps & ISP Intel", "Forensic visitor logs with IP, ISP, and ASN"] },
+  { id: 5, cat: "links", file: "assets/screenshots/shot-5.png", ar: ["تحقيق الحوادث ومركز العمليات (SOC)", "تحليل الأدلة الرقمية وتقارير الشبكة في لوحة موحدة"], en: ["SOC Incident Investigation", "Unified telemetry and forensic artifact review"] },
   { id: 6, cat: "ai", file: "assets/screenshots/shot-6.png", ar: ["كاشف المتصل والخطوط الساخنة", "البحث بالرقم أو الخط الساخن أو الاسم مباشرة"], en: ["Caller ID & Hotlines", "Search by phone number, hotline, or name"] },
   { id: 7, cat: "ai", file: "assets/screenshots/shot-7.png", ar: ["مساعد سياج الذكي (AI)", "تحليل التهديدات والأسئلة التقنية والبرمجية"], en: ["Siyaj AI Assistant", "Cybersecurity analysis, coding, and quick chat"] },
   { id: 8, cat: "account", file: "assets/screenshots/shot-8.png", ar: ["\u0627\u0644\u062D\u0633\u0627\u0628\u060C \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629 \u0648\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062F\u0631\u0648\u0639", "\u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062F\u0631\u0648\u0639 \u0627\u0644\u062D\u064A\u0629\u060C \u0627\u0644\u0644\u063A\u0629\u060C \u0648\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629 \u0648\u0627\u0644\u0623\u0645\u0627\u0646"], en: ["Account, Privacy & Shields", "Manage active shields, language, and privacy controls"] }
@@ -127,7 +127,7 @@ const VIDEOS = [
   { id: 1, tag: "0:40 | Reel", file: "assets/videos/reel-input-output.mp4", ar: ["ريلز Input -> Output في سياج", "كيف يتحول الملف أو الرابط الخطير إلى إجراء حماية فوري في ثوانٍ."], en: ["Siyaj Input -> Output Reel", "How risky files and links become instant safe actions in seconds."] },
   { id: 2, tag: "1:15 | Demo", file: "assets/videos/demo-file-eicar.mp4", ar: ["تجربة حية: درع الملفات ورصد EICAR", "اختبار فعلي لتنزيل ملف EICAR وحذفه تلقائياً بالدرع اللحظي."], en: ["Live Demo: File Defender & EICAR", "Real-time detection and removal of EICAR test signatures."] },
   { id: 3, tag: "1:05 | Guide", file: "assets/videos/guide-browser-vpn.mp4", ar: ["شرح حارس المتصفحات و Security VPN", "خطوات تفعيل حماية جميع المتصفحات وفلترة DNS VPN بنقرة واحدة."], en: ["Browser Guard & DNS VPN Guide", "Enable universal browser protection and local DNS firewall."] },
-  { id: 4, tag: "1:20 | CSI", file: "assets/videos/guide-csi-canary.mp4", ar: ["تحقيق CSI عبر روابط الطُعم وكاشف المتصل", "استخراج بيانات الشبكة ISP/ASN وتوثيق الحوادث الأمنية."], en: ["CSI Investigation & Canary Traps", "Collecting ISP/ASN artifacts and documenting security incidents."] }
+  { id: 4, tag: "1:20 | SOC", file: "assets/videos/guide-csi-canary.mp4", ar: ["تحقيق الحوادث الرقمية وكاشف المتصل", "فحص الروابط المعزول وتوثيق الحوادث الأمنية في سياج."], en: ["SOC Investigation & Caller ID", "Isolated URL inspection and documenting security incidents in Siyaj."] }
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -162,7 +162,7 @@ function renderFeatures() {
 
 function renderGalleryFilters() {
   const cats = lang === "ar"
-    ? [["all","الكل"],["shields","الدروع الحية"],["links","الروابط والطُعم"],["ai","الأرقام والـ AI"],["account","الحساب والإعدادات"]]
+    ? [["all","الكل"],["shields","الدروع الحية"],["links","الروابط والعزل"],["ai","الأرقام والـ AI"],["account","الحساب والإعدادات"]]
     : [["all","All"],["shields","Live Shields"],["links","Links & Traps"],["ai","Caller ID & AI"],["account","Account"]];
   $("galleryFilters").innerHTML = cats.map(([k, lbl]) => `<button type="button" class="chip ${activeGalleryCat === k ? "active" : ""}" data-cat="${k}">${lbl}</button>`).join("");
   $("galleryFilters").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { activeGalleryCat = b.dataset.cat; renderGalleryFilters(); renderGallery(); }));
@@ -283,7 +283,7 @@ function renderAiControls() {
   $("aiAddons").querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { activeAiMode = b.dataset.m; ownerLabMode = (activeAiMode === "lab"); $("ownerLabToggle").checked = ownerLabMode; renderAiControls(); }));
   const quicks = lang === "ar"
     ? ["\u0625\u0632\u0627\u064A \u0634\u063A\u0627\u0644 \u062F\u0631\u0639 \u0627\u0644\u0645\u0644\u0641\u0627\u062A \u0648 EICAR\u061F", "\u0634\u0631\u062D \u062A\u062D\u0642\u064A\u0642 CSI \u0648\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0637\u064F\u0639\u0645", "\u0625\u0632\u0627\u064A \u0623\u0641\u0639\u0644 \u062D\u0627\u0631\u0633 \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u0627\u062A \u0648 VPN\u061F"]
-    : ["How does EICAR File Defender work?", "Explain CSI & Canary Traps", "How to enable Browser Guard & VPN?"];
+    : ["How does EICAR File Defender work?", "Explain SOC & Cloud Safe View", "How to enable Browser Guard & VPN?"];
   $("aiQuick").style.display = chatStarted ? "none" : "flex";
   $("aiQuick").innerHTML = quicks.map((q) => `<button type="button" class="q-chip">${q}</button>`).join("");
   $("aiQuick").querySelectorAll(".q-chip").forEach((b) => b.addEventListener("click", () => sendAiMessage(b.textContent)));
@@ -302,7 +302,7 @@ function appendMsg(role, text) {
 function localGuideAnswer(q) {
   const s = q.toLowerCase();
   if (s.includes("eicar") || s.includes("ملف")) return lang === "ar" ? "درع الملفات اللحظي في سياج يراقب التخزين ويفحص Magic-Bytes وتوقيع EICAR وأرشيفات ZIP فور وصول الملف مع خيار الحذف الفوري. سجّل دخولك الآن لتجربة التحليل الذكي الكامل!" : "Siyaj File Defender monitors storage in real time, inspects Magic-Bytes, EICAR signatures, and ZIP files, and supports instant deletion. Sign in for live cloud AI!";
-  if (s.includes("csi") || s.includes("طعم") || s.includes("canary")) return lang === "ar" ? "مسار CSI في سياج يربط بين روابط الطُعم (التي تجمع IP و ISP و ASN ونوع الجهاز) وسجلات SOC والملفات المرصودة لتوثيق الحادث الأمني وتصدير تقرير واضح." : "Siyaj CSI links Canary Trap telemetry (IP, ISP, ASN, device) with SOC logs and File Defender alerts into actionable incident reports.";
+  if (s.includes("csi") || s.includes("soc") || s.includes("sandbox")) return lang === "ar" ? "مسار SOC في سياج يربط بين فحص غرفة العزل السحابية (urlscan.io وVirusTotal) وسجلات درع الملفات والشبكة لتوثيق الحادث الأمني وتصدير تقرير واضح." : "Siyaj SOC correlates Cloud Safe View sandboxing (urlscan.io & VirusTotal), File Defender logs, and network alerts into actionable incident reports.";
   if (s.includes("vpn") || s.includes("متصفح")) return lang === "ar" ? "من القائمة الجانبية في التطبيق فعّل حارس المتصفحات الشامل (إمكانية الوصول) وشغّل زر Siyaj Security VPN لفلترة DNS عبر 1.1.1.2 و 9.9.9.9 مجاناً." : "From the app side menu, enable Universal Browser Guard (Accessibility) and toggle Siyaj Security VPN for free DNS filtering via 1.1.1.2 and 9.9.9.9.";
   return lang === "ar" ? "للحصول على إجابة كاملة أو كتابة سكربتات وفحص روابط حي عبر محرك سياج AI، اضغط على زر تسجيل الدخول في الأعلى (مجاني بحساب Google أو الإيميل)." : "Sign in from the top bar (free via Google or Email) to unlock full live Siyaj Cloud AI responses, scripting, and link analysis.";
 }
@@ -361,7 +361,7 @@ $("expandAiBtn").addEventListener("click", () => $("aiPanel").classList.toggle("
 $("aiInput").addEventListener("input", () => { if ($("aiInput").value.trim().length > 0) $("aiQuick").style.display = "none"; else if (!chatStarted) $("aiQuick").style.display = "flex"; });
 $("heroAiBtn").addEventListener("click", () => $("aiPanel").classList.add("open"));
 $("drawerOpenAiBtn").addEventListener("click", () => { closeAllPanels(); $("aiPanel").classList.add("open"); });
-$("csiAskBtn").addEventListener("click", () => { activeAiMode = "csi"; renderAiControls(); $("aiPanel").classList.add("open"); sendAiMessage(lang === "ar" ? "اشرح لي خطوات تحقيق CSI وروابط الطُعم في سياج" : "Explain CSI investigation and Canary Traps in Siyaj"); });
+$("csiAskBtn").addEventListener("click", () => { activeAiMode = "csi"; renderAiControls(); $("aiPanel").classList.add("open"); sendAiMessage(lang === "ar" ? "اشرح لي خطوات التحقيق الرقمي ومركز عمليات SOC في سياج" : "Explain SOC incident investigation and Cloud Safe View in Siyaj"); });
 $("aiSendBtn").addEventListener("click", () => sendAiMessage());
 $("aiInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendAiMessage(); });
 $("copyShaBtn").addEventListener("click", async () => {

@@ -20,9 +20,13 @@
     }
   ],
   "rewrites": [
+    { "source": "/v/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
     { "source": "/v/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
+    { "source": "/t/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
     { "source": "/t/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
+    { "source": "/s/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
     { "source": "/s/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
+    { "source": "/doc/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
     { "source": "/doc/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
     { "source": "/t/:trapId/log", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log" },
     { "source": "/t/:trapId/pixel", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel" }
@@ -43,7 +47,15 @@
       "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
     },
     {
+      "source": "/v/:trapId/:slug",
+      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
+    },
+    {
       "source": "/t/:trapId",
+      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
+    },
+    {
+      "source": "/t/:trapId/:slug",
       "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
     },
     {
@@ -51,7 +63,15 @@
       "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
     },
     {
+      "source": "/s/:trapId/:slug",
+      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
+    },
+    {
       "source": "/doc/:trapId",
+      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
+    },
+    {
+      "source": "/doc/:trapId/:slug",
       "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
     },
     {

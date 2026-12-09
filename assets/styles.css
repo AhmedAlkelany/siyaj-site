@@ -229,3 +229,9 @@ html[dir="rtl"] .side-drawer{transform:translateX(-105%);}
   .hero-stats{grid-template-columns:1fr;}
   .gallery-grid{grid-template-columns:1fr;}
 }
+/* === Siyaj Smart Back & Scroll-Top Buttons === */
+.siyaj-back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid rgba(0,229,255,.32);color:var(--cyan);font-size:.82rem;font-weight:800;cursor:pointer;transition:.18s;font-family:inherit;flex-shrink:0;}
+.siyaj-back-btn:hover{background:rgba(0,229,255,.14);transform:translateY(-1px);}
+.siyaj-top-btn{position:fixed;bottom:82px;inset-inline-start:18px;z-index:75;width:42px;height:42px;border-radius:12px;background:rgba(12,22,43,.92);border:1px solid rgba(0,229,255,.38);color:var(--cyan);font-size:1.1rem;font-weight:900;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:.2s;}
+.siyaj-top-btn.show{display:inline-flex;}
+.siyaj-top-btn:hover{background:var(--cyan);color:#04101a;}

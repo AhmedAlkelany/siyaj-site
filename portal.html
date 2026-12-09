@@ -563,5 +563,40 @@
 
     applyLang();
   </script>
+<script id="siyaj-nav-helper">
+(function(){
+  var nav = document.querySelector(".nav-inner");
+  if (nav && !document.getElementById("siyajBackBtn")) {
+    var btn = document.createElement("button");
+    btn.id = "siyajBackBtn";
+    btn.type = "button";
+    btn.className = "siyaj-back-btn";
+    var isAr = document.documentElement.dir === "rtl" || document.documentElement.lang === "ar";
+    btn.innerHTML = isAr ? "&#8594; رجوع" : "&#8592; Back";
+    btn.title = isAr ? "الرجوع للصفحة السابقة" : "Go back";
+    btn.addEventListener("click", function(){
+      if (window.history.length > 1 && document.referrer && document.referrer.indexOf(window.location.host) !== -1) {
+        window.history.back();
+      } else {
+        window.location.href = "/";
+      }
+    });
+    nav.insertBefore(btn, nav.firstChild);
+  }
+  if (!document.getElementById("siyajTopBtn")) {
+    var topBtn = document.createElement("button");
+    topBtn.id = "siyajTopBtn";
+    topBtn.type = "button";
+    topBtn.className = "siyaj-top-btn";
+    topBtn.innerHTML = "&#8593;";
+    topBtn.title = "Top";
+    topBtn.addEventListener("click", function(){ window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.body.appendChild(topBtn);
+    window.addEventListener("scroll", function(){
+      topBtn.classList.toggle("show", window.scrollY > 320);
+    }, { passive: true });
+  }
+})();
+</script>
 </body>
 </html>

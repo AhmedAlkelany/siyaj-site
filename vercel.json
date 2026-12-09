@@ -3,19 +3,20 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/((?!v/|t/).*)",
+      "source": "/((?!v/|t/|s/|doc/|app|download).*)",
       "has": [{ "type": "host", "value": "siyaj.cloud" }],
       "destination": "https://www.siyaj.cloud/$1",
       "permanent": true
+    },
+    {
+      "source": "/(app|download)",
+      "destination": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
-      "source": "/v/:trapId",
-      "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
-    },
-    {
-      "source": "/t/:trapId",
+      "source": "/(v|t|s|doc)/:trapId",
       "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
     },
     {

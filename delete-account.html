@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account — Siyaj Cybersecurity (سياج)</title>
+  <style>
+    :root { --bg:#040814; --card:#0B1222; --cyan:#00E5FF; --gold:#E6B84C; --danger:#FF4D6D; --text:#F1F5F9; --muted:#94A3B8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.65; padding:28px 16px; }
+    .wrap { max-width:760px; margin:0 auto; }
+    .card { background:var(--card); border:1px solid rgba(0,229,255,.22); border-radius:18px; padding:26px; margin-bottom:18px; }
+    h1 { color:var(--cyan); font-size:1.55rem; margin-bottom:8px; }
+    h2 { color:var(--gold); font-size:1.1rem; margin:16px 0 8px; }
+    p, li { color:var(--muted); font-size:.95rem; }
+    ul, ol { padding-left:20px; margin:8px 0 12px; }
+    .ar { direction:rtl; text-align:right; border-color:rgba(230,184,76,.28); }
+    .ar ul, .ar ol { padding-left:0; padding-right:20px; }
+    .btn { display:inline-block; margin-top:12px; padding:12px 20px; border-radius:12px; background:var(--danger); color:#fff; text-decoration:none; font-weight:700; }
+    .badge { display:inline-block; font-size:.8rem; color:var(--cyan); background:rgba(0,229,255,.1); border:1px solid rgba(0,229,255,.3); padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    code { color:#fff; background:rgba(255,255,255,.08); padding:2px 6px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">Siyaj Cybersecurity • com.siyaj.security</span>
+      <h1>Account &amp; Data Deletion Request</h1>
+      <p>Users of the <strong>Siyaj</strong> Android app can permanently delete their account and associated cloud data at any time using either method below.</p>
+
+      <h2>Option 1: Instant In-App Deletion (Recommended)</h2>
+      <ol>
+        <li>Open the <strong>Siyaj</strong> app and sign in to your account.</li>
+        <li>Open the side menu (Drawer) &rarr; <strong>Personal Settings</strong>.</li>
+        <li>Tap <strong>Delete Account</strong> and type <code>DELETE</code> to confirm.</li>
+      </ol>
+
+      <h2>Option 2: Web / Email Deletion Request</h2>
+      <p>If you no longer have access to the app, send a deletion request from your registered email address:</p>
+      <a class="btn" href="mailto:ahmdalkylany669@gmail.com?subject=Siyaj%20Account%20Deletion%20Request&body=Please%20permanently%20delete%20my%20Siyaj%20account%20and%20associated%20data.%0A%0ARegistered%20Email%3A%20">Request Account Deletion via Email</a>
+
+      <h2>What Data Is Deleted</h2>
+      <ul>
+        <li><strong>Deleted immediately (or within 7 days for email requests):</strong> Firebase Authentication account, email address, user profile record in Firestore, saved preferences, and linked cloud scan metadata.</li>
+        <li><strong>Data stored locally only:</strong> Device scan history and firewall counters remain strictly on your device and are erased when you clear app data or uninstall Siyaj.</li>
+        <li><strong>Data retention:</strong> No personal browsing history or call audio recordings are stored on Siyaj servers.</li>
+      </ul>
+    </div>
+
+    <div class="card ar">
+      <span class="badge">تطبيق سياج للأمن السيبراني • com.siyaj.security</span>
+      <h1>طلب حذف الحساب والبيانات نهائياً</h1>
+      <p>يمكن لمستخدمي تطبيق <strong>سياج</strong> حذف حسابهم وكافة البيانات المرتبطة به نهائياً في أي وقت بإحدى الطريقتين:</p>
+
+      <h2>الطريقة الأولى: الحذف الفوري من داخل التطبيق</h2>
+      <ol>
+        <li>افتح تطبيق <strong>سياج</strong> وسجّل الدخول إلى حسابك.</li>
+        <li>افتح القائمة الجانبية ← <strong>الإعدادات الشخصية</strong>.</li>
+        <li>اضغط على <strong>حذف الحساب نهائياً</strong> واكتب كلمة <code>DELETE</code> للتأكيد.</li>
+      </ol>
+
+      <h2>الطريقة الثانية: طلب الحذف عبر البريد الإلكتروني</h2>
+      <p>في حال عدم قدرتك على الوصول للتطبيق، أرسل طلباً من نفس البريد الإلكتروني المسجل به حسابك وسيتم الحذف خلال 7 أيام كحد أقصى:</p>
+      <a class="btn" href="mailto:ahmdalkylany669@gmail.com?subject=طلب%20حذف%20حساب%20سياج&body=أرجو%20حذف%20حسابي%20في%20تطبيق%20سياج%20وكافة%20البيانات%20المرتبطة%20به%20نهائياً.%0Aالبريد%20الإلكتروني%20المسجل%3A%20">إرسال طلب حذف الحساب</a>
+
+      <h2>البيانات التي يتم حذفها</h2>
+      <ul>
+        <li>حساب الدخول في Firebase، البريد الإلكتروني، ملف المستخدم، وأي بيانات مزامنة مرتبطة بالحساب.</li>
+        <li>سجلات الفحص المحلية تُحذف فور مسح بيانات التطبيق أو إزالته، ولا يتم تخزين أي تسجيلات صوتية للمكالمات على خوادم سياج.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

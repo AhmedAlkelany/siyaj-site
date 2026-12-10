@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 Sitemap: https://www.siyaj.cloud/sitemap.xml
-# AI / LLM discovery guide: https://www.siyaj.cloud/llms.txt

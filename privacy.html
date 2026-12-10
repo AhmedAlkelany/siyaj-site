@@ -137,7 +137,6 @@
         <li><strong>Full Storage Magic-Bytes Scanner:</strong> Reads file headers locally to detect disguised executables, double extensions, and embedded payloads. Only the SHA-256 hash is sent if you manually request a VirusTotal check.</li>
         <li><strong>Cloud Safe View (Zero-Click Sandbox):</strong> Fetches target URLs from an isolated Cloudflare Worker container to inspect redirects, downloads, and phishing forms without exposing your IP or cookies.</li>
         <li><strong>Community Threat Radar:</strong> Stores only normalized, anonymized threat indicators indexed by SHA-256 hashes without publishing reporter identities.</li>
-        <li><strong>Active Defense Canary Traps:</strong> Logs visitor IP, approximate city/country, ISP, browser/OS, and timestamp strictly inside the trap owner's private record.</li>
         <li><strong>Clipboard Shield & Spyware Radar:</strong> Operates 100% locally to protect crypto/IBAN clipboard entries and audit high-risk app permissions.</li>
         <li><strong>Remote Family Guardian:</strong> Links devices only through mutual 6-character pairing codes, syncing member status, SOS alerts, and guardian-defined blocklists via Firestore.</li>
         <li><strong>Breach Monitor:</strong> Checks emails via XposedOrNot and passwords via Have I Been Pwned k-Anonymity (sending only the first 5 SHA-1 characters).</li>
@@ -159,7 +158,7 @@
       <h2><span class="num">05</span> Third-Party Infrastructure & Sub-Processors</h2>
       <ul>
         <li>Google Firebase (Authentication & Cloud Firestore)</li>
-        <li>Cloudflare Workers (Authenticated API proxy, Safe View sandbox & Canary routing)</li>
+        <li>Cloudflare Workers (Authenticated API proxy, Safe View sandbox & Threat Intelligence routing)</li>
         <li>VirusTotal API v3 (URL & SHA-256 hash lookups)</li>
         <li>XposedOrNot & Have I Been Pwned k-Anonymity Range API</li>
         <li>Microlink / WordPress mShots (Remote sandbox screenshot rendering)</li>
@@ -177,7 +176,7 @@
 
     <section>
       <h2><span class="num">07</span> Terms of Use & Lawful Conduct</h2>
-      <p>By installing or using Siyaj, you agree to use it solely for lawful personal or authorized family defense. Obtaining clear consent before pairing any family device is mandatory. Misusing Canary Traps for harassment or unlawful tracking, or attempting to abuse Siyaj APIs, is strictly prohibited.</p>
+      <p>By installing or using Siyaj, you agree to use it solely for lawful personal or authorized family defense. Obtaining clear consent before pairing any family device is mandatory. Misusing security diagnostics for harassment or unlawful tracking, or attempting to abuse Siyaj APIs, is strictly prohibited.</p>
     </section>
 
     <section>

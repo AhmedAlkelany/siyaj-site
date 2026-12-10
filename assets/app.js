@@ -127,7 +127,7 @@ const VIDEOS = [
   { id: 1, tag: "0:40 | Reel", file: "assets/videos/reel-input-output.mp4", ar: ["ريلز Input -> Output في سياج", "كيف يتحول الملف أو الرابط الخطير إلى إجراء حماية فوري في ثوانٍ."], en: ["Siyaj Input -> Output Reel", "How risky files and links become instant safe actions in seconds."] },
   { id: 2, tag: "1:15 | Demo", file: "assets/videos/demo-file-eicar.mp4", ar: ["تجربة حية: درع الملفات ورصد EICAR", "اختبار فعلي لتنزيل ملف EICAR وحذفه تلقائياً بالدرع اللحظي."], en: ["Live Demo: File Defender & EICAR", "Real-time detection and removal of EICAR test signatures."] },
   { id: 3, tag: "1:05 | Guide", file: "assets/videos/guide-browser-vpn.mp4", ar: ["شرح حارس المتصفحات و Security VPN", "خطوات تفعيل حماية جميع المتصفحات وفلترة DNS VPN بنقرة واحدة."], en: ["Browser Guard & DNS VPN Guide", "Enable universal browser protection and local DNS firewall."] },
-  { id: 4, tag: "1:20 | SOC", file: "assets/videos/guide-csi-canary.mp4", ar: ["تحقيق الحوادث الرقمية وكاشف المتصل", "فحص الروابط المعزول وتوثيق الحوادث الأمنية في سياج."], en: ["SOC Investigation & Caller ID", "Isolated URL inspection and documenting security incidents in Siyaj."] }
+  { id: 4, tag: "1:20 | SOC", file: "assets/videos/guide-soc-investigation.mp4", ar: ["تحقيق الحوادث الرقمية وكاشف المتصل", "فحص الروابط المعزول وتوثيق الحوادث الأمنية في سياج."], en: ["SOC Investigation & Caller ID", "Isolated URL inspection and documenting security incidents in Siyaj."] }
 ];
 
 const $ = (id) => document.getElementById(id);

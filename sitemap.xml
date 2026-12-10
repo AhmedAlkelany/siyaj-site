@@ -1,23 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.siyaj.cloud/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.siyaj.cloud/assets/og-cover.png</image:loc>
+      <image:title>سياج للأمن السيبراني | Siyaj Cybersecurity Suite</image:title>
+      <image:caption>منظومة سياج للأمن السيبراني والحماية الذكية</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.siyaj.cloud/assets/logo.png</image:loc>
+      <image:title>شعار سياج للأمن السيبراني</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.siyaj.cloud/assets/screenshots/shot-1.png</image:loc>
+      <image:title>واجهة تطبيق سياج للأندرويد</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.siyaj.cloud/assets/screenshots/shot-2.png</image:loc>
+      <image:title>فحص التهديدات بالذكاء الاصطناعي سياج AI</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.siyaj.cloud/academy.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.siyaj.cloud/assets/og-cover.png</image:loc>
+      <image:title>أكاديمية سياج التفاعلية للأمن السيبراني</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://www.siyaj.cloud/portal.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.siyaj.cloud/privacy.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 </urlset>

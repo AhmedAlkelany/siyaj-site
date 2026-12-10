@@ -132,7 +132,22 @@
       .spl-bar .btn,.flag-row .btn{width:100%;}
       .term-screen{height:290px;font-size:.73rem;}
     }
-  </style>
+  /* TryHackMe-style Live Flag Capture Banner */
+.term-line-flag{cursor:pointer;text-decoration:underline dotted rgba(251,191,36,.55);}
+.term-line-flag:hover{color:#fde68a;}
+#siyajFlagToast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140%);z-index:9999;width:min(94vw,540px);background:linear-gradient(135deg,#091428,#050b18);border:1.5px solid #fbbf24;border-radius:18px;padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.72),0 0 28px rgba(251,191,36,.22);transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .25s ease;opacity:0;pointer-events:none;}
+#siyajFlagToast.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto;}
+.sft-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+.sft-title{font-size:.86rem;font-weight:900;color:#fbbf24;display:flex;align-items:center;gap:7px;}
+.sft-close{background:transparent;border:none;color:#94a3b8;font-size:1.1rem;cursor:pointer;padding:2px 6px;border-radius:8px;}
+.sft-close:hover{color:#fff;background:rgba(255,255,255,.08);}
+.sft-code-row{display:flex;align-items:center;gap:8px;direction:ltr;background:#030712;border:1px solid rgba(0,229,255,.32);border-radius:12px;padding:9px 11px;}
+.sft-code{flex:1;font-family:"JetBrains Mono",monospace;font-size:.86rem;font-weight:700;color:#00e5ff;overflow-x:auto;white-space:nowrap;}
+.sft-btn{border:none;border-radius:9px;padding:7px 12px;font-size:.76rem;font-weight:800;cursor:pointer;white-space:nowrap;transition:transform .12s ease;}
+.sft-btn:active{transform:scale(.96);}
+.sft-copy{background:#00e5ff;color:#04101a;}
+.sft-fill{background:#fbbf24;color:#04101a;}
+</style>
 </head>
 <body>
   <header class="navbar">
@@ -1076,6 +1091,123 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         topBtn.classList.toggle("show", window.scrollY > 320);
       }, { passive: true });
     }
+  })();
+  </script>
+  <div id="siyajFlagToast" class="siyaj-flag-toast" role="status" aria-live="polite">
+    <div class="sft-top">
+      <div class="sft-title">&#127937; <span id="sftTitleTxt">تم اكتشاف فلاج! (Flag Captured)</span></div>
+      <button id="sftCloseBtn" class="sft-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="sft-code-row">
+      <span id="sftCodeTxt" class="sft-code">SIYAJ{...}</span>
+      <button id="sftCopyBtn" class="sft-btn sft-copy" type="button">نسخ / Copy</button>
+      <button id="sftFillBtn" class="sft-btn sft-fill" type="button">تسليم فوري</button>
+    </div>
+  </div>
+  <script id="siyaj-flag-helper">
+  (function () {
+    const toast = document.getElementById("siyajFlagToast");
+    const codeEl = document.getElementById("sftCodeTxt");
+    const copyBtn = document.getElementById("sftCopyBtn");
+    const fillBtn = document.getElementById("sftFillBtn");
+    const closeBtn = document.getElementById("sftCloseBtn");
+    const titleEl = document.getElementById("sftTitleTxt");
+    let currentFlag = "";
+    let hideTimer = null;
+    const shownFlags = new Set();
+
+    function copyText(txt, btnEl) {
+      if (!txt) return;
+      const done = () => {
+        if (!btnEl) return;
+        const old = btnEl.textContent;
+        btnEl.textContent = "✓ تم النسخ!";
+        setTimeout(() => { btnEl.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
+      } else {
+        fallbackCopy(txt, done);
+      }
+    }
+
+    function fallbackCopy(txt, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function showFlagBanner(flag, force) {
+      if (!flag || (!force && shownFlags.has(flag))) return;
+      shownFlags.add(flag);
+      currentFlag = flag;
+      const isAr = document.documentElement.lang === "ar";
+      titleEl.textContent = isAr ? "تم اكتشاف فلاج! اضغط للنسخ أو التسليم" : "Flag Captured! Click to Copy or Submit";
+      copyBtn.textContent = isAr ? "نسخ الفلاج" : "Copy Flag";
+      fillBtn.textContent = isAr ? "تسليم فوري" : "Auto-Submit";
+      codeEl.textContent = flag;
+      toast.classList.add("show");
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => toast.classList.remove("show"), 14000);
+    }
+
+    copyBtn.addEventListener("click", () => copyText(currentFlag, copyBtn));
+    closeBtn.addEventListener("click", () => toast.classList.remove("show"));
+
+    // زر التسليم الفوري: يبحث عن خانة المهمة النشطة المناسبة ويسلم الفلاج تلقائياً
+    fillBtn.addEventListener("click", () => {
+      if (!currentFlag) return;
+      const activePanel = document.querySelector(".room-panel.active");
+      if (!activePanel) return;
+      const cards = activePanel.querySelectorAll(".task-card:not(.solved)");
+      for (const card of cards) {
+        const inp = card.querySelector(".flag-input");
+        const btn = card.querySelector(".verify-btn");
+        if (!inp || !btn) continue;
+        inp.value = currentFlag;
+        btn.click();
+        if (card.classList.contains("solved")) {
+          toast.classList.remove("show");
+          return;
+        }
+      }
+      copyText(currentFlag, fillBtn);
+    });
+
+    // مراقبة كل شاشات المختبر (Splunk, DFIR, SQLi, IDOR, JWT, AttackBox) لرصد ظهور أي SIYAJ{...}
+    const watchIds = ["splResults", "termScreen", "sqliOut", "idorOut", "jwtOut", "atkScreen"];
+    const flagRx = /SIYAJ\{[A-Za-z0-9_:-]+\}/g;
+    const obs = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        const text = (m.target && m.target.textContent) ? m.target.textContent : "";
+        const matches = text.match(flagRx);
+        if (matches && matches.length) {
+          showFlagBanner(matches[matches.length - 1], false);
+        }
+      }
+    });
+    watchIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el, { childList: true, subtree: true, characterData: true });
+    });
+
+    // الضغط المباشر على أي فلاج في الشاشة ينسخه ويفتح البانر
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!target || !target.textContent) return;
+      if (target.closest && target.closest("#siyajFlagToast")) return;
+      const m = target.textContent.match(/SIYAJ\{[A-Za-z0-9_:-]+\}/);
+      if (m && (target.classList.contains("term-line-flag") || target.tagName === "TD")) {
+        showFlagBanner(m[0], true);
+        copyText(m[0], copyBtn);
+      }
+    });
   })();
   </script>
 </body>

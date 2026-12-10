@@ -1,25 +1,25 @@
 {
-    "appName":  "Siyaj Cybersecurity Suite",
-    "packageName":  "com.siyaj.security",
-    "versionName":  "2.3.0+10",
-    "versionCode":  9,
-    "minSupportedCode":  1,
-    "releaseDate":  "2026-12-07",
-    "sizeMb":  "83.53 MB",
-    "minAndroid":  "Android 8.0+",
-    "sha256":  "4d21abd605591d86dac4d09d9cd7f84aaa3a34f85af0c1b52dc0a034d9f86e04",
-    "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "changelogEn":  [
-                        "Enhanced File Defender, Browser Guard, and DNS Security VPN shields",
-                        "Upgraded Siyaj AI assistant and threat investigation workflows",
-                        "Improved background service stability and Android compatibility",
-                        "UI refinements and overall performance optimizations"
-                    ],
-    "changelogAr":  [
-                        "تطوير دروع الحماية: File Defender وBrowser Guard وDNS Security VPN",
-                        "تحسين المساعد الذكي Siyaj AI ومسارات فحص وتحليل التهديدات",
-                        "رفع استقرار خدمات العمل في الخلفية والتوافق مع أنظمة أندرويد",
-                        "تحسينات في واجهة المستخدم وسرعة استجابة التطبيق"
-                    ]
+    "appName": "Siyaj Cybersecurity Suite",
+    "packageName": "com.siyaj.security",
+    "versionName": "2.3.1+11",
+    "versionCode": 11,
+    "minSupportedCode": 1,
+    "releaseDate": "2026-12-10",
+    "sizeMb": "83.93 MB",
+    "minAndroid": "Android 8.0+",
+    "sha256": "d01fe448824c0dd1a57513b281a6051d1eb1aa6c4fe1470ee70ae3aa8b1bbb99",
+    "downloadUrl": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+    "releaseUrl": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+    "changelogEn": [
+        "Added AI Vision & file/image security analysis inside Siyaj AI",
+        "Full-screen login UI, Account Terms & permanent Delete Account support",
+        "VIP Siyaj IDs, fake-account auto-ban & live server status reports",
+        "Stability, security shields & Android compatibility improvements"
+    ],
+    "changelogAr": [
+        "إضافة فحص وتحليل الصور والملفات بالذكاء الاصطناعي داخل سياج AI",
+        "واجهة دخول بملء الشاشة مع بنود الاستخدام وخيار حذف الحساب نهائياً",
+        "تفعيل الآيديهات المميزة والحظر التلقائي وتقارير السيرفر الفورية",
+        "تحسينات شاملة في الأداء واستقرار دروع الحماية"
+    ]
 }

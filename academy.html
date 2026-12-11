@@ -202,7 +202,8 @@
         <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
       </div>
       <div>
-        <button id="resetLabBtn" class="btn btn-ghost" type="button" style="width:100%" data-ac="resetBtn">إعادة ضبط التقدم</button>
+        <button id="d1SyncBtn" class="btn btn-primary" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#9729; مزامنة التقدم مع سحابة سياج</button>
+<button id="resetLabBtn" class="btn btn-ghost" type="button" style="width:100%" data-ac="resetBtn">إعادة ضبط التقدم</button>
       </div>
     </section>
 
@@ -750,10 +751,39 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     let solved = {};
     try { solved = JSON.parse(localStorage.getItem("siyaj_academy_solved") || "{}"); } catch (_) { solved = {}; }
 
+    function calcCurrentXp() {
+      return Object.keys(solved).filter((k) => solved[k]).reduce((acc, id) => {
+        const t = TASKS.find((x) => x.id === id);
+        return acc + (t ? t.xp : 0);
+      }, 0);
+    }
+
     function saveSolved() {
       localStorage.setItem("siyaj_academy_solved", JSON.stringify(solved));
       updateProgressUI();
+      if (typeof window.__siyajPushD1 === "function") {
+        window.__siyajPushD1(solved, calcCurrentXp());
+      }
     }
+
+    window.__siyajAcademyBridge = {
+      getState: () => ({ solved: { ...solved }, xp: calcCurrentXp() }),
+      mergeRemote: (remoteSolved) => {
+        if (!remoteSolved || typeof remoteSolved !== "object") return;
+        let changed = false;
+        for (const k of Object.keys(remoteSolved)) {
+          if (remoteSolved[k] && !solved[k]) {
+            solved[k] = true;
+            changed = true;
+          }
+        }
+        if (changed) {
+          localStorage.setItem("siyaj_academy_solved", JSON.stringify(solved));
+          renderTasks();
+          updateProgressUI();
+        }
+      }
+    };
 
     function updateProgressUI() {
       const ids = Object.keys(solved).filter((k) => solved[k]);
@@ -1541,6 +1571,103 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     renderScene(0, false);
   })();
+  </script>
+  <script type="module" id="siyaj-d1-sync">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const WORKER_BASE = "https://siyaj-api-proxy.ahmdalkylany669.workers.dev";
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1IqHim31u1HOiJU3iIz2Gezi9PhA9930",
+      authDomain: "siyaj-87868.firebaseapp.com",
+      projectId: "siyaj-87868",
+      storageBucket: "siyaj-87868.firebasestorage.app",
+      messagingSenderId: "128027917065",
+      appId: "1:128027917065:web:800effce7cb3963236b1d8",
+      measurementId: "G-7J2V6D5NK2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    const btn = document.getElementById("d1SyncBtn");
+    let activeUser = null;
+    let saveTimer = null;
+
+    const isAr = () => document.documentElement.lang === "ar";
+
+    function setBtnState(textAr, textEn, synced) {
+      if (!btn) return;
+      btn.textContent = isAr() ? textAr : textEn;
+      btn.className = synced ? "btn btn-gold" : "btn btn-primary";
+    }
+
+    async function callD1(payload) {
+      if (!activeUser) return null;
+      const token = await activeUser.getIdToken();
+      const res = await fetch(WORKER_BASE + "/academy/progress", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    }
+
+    window.__siyajPushD1 = (solvedMap, xpVal) => {
+      if (!activeUser) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          const out = await callD1({ action: "save", solved: solvedMap, xp: xpVal });
+          if (out && out.ok) {
+            setBtnState("☁ تم الحفظ السحابي (" + xpVal + " XP)", "☁ Cloud Synced (" + xpVal + " XP)", true);
+          }
+        } catch (_) {}
+      }, 450);
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      activeUser = user || null;
+      if (!activeUser) {
+        setBtnState("☁ تسجيل الدخول لمزامنة التقدم", "☁ Sign in to Cloud Sync", false);
+        return;
+      }
+      setBtnState("☁ جاري مزامنة السحابة...", "☁ Syncing Cloud Progress...", true);
+      try {
+        const remote = await callD1({ action: "get" });
+        const bridge = window.__siyajAcademyBridge;
+        if (remote && remote.ok && bridge) {
+          bridge.mergeRemote(remote.solved || {});
+          const merged = bridge.getState();
+          if (merged.xp > Number(remote.xp || 0)) {
+            await callD1({ action: "save", solved: merged.solved, xp: merged.xp });
+          }
+          const shortName = (activeUser.displayName || activeUser.email || "").split("@")[0].slice(0, 14);
+          setBtnState("☁ متزامن: " + shortName + " (" + merged.xp + " XP)", "☁ Synced: " + shortName + " (" + merged.xp + " XP)", true);
+        } else {
+          setBtnState("☁ حسابك متصل (محلي)", "☁ Connected (Local)", true);
+        }
+      } catch (_) {
+        setBtnState("☁ متزامن محلياً", "☁ Synced Locally", true);
+      }
+    });
+
+    if (btn) {
+      btn.addEventListener("click", async () => {
+        if (activeUser) {
+          const st = window.__siyajAcademyBridge ? window.__siyajAcademyBridge.getState() : { solved: {}, xp: 0 };
+          window.__siyajPushD1(st.solved, st.xp);
+          return;
+        }
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (_) {}
+      });
+    }
   </script>
 </body>
 </html>

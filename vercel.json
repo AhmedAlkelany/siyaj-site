@@ -1,82 +1,181 @@
 {
-  "cleanUrls": false,
-  "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/",
-      "has": [{ "type": "host", "value": "siyaj.cloud" }],
-      "destination": "https://www.siyaj.cloud/",
-      "permanent": true
-    },
-    {
-      "source": "/app",
-      "destination": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-      "permanent": false
-    },
-    {
-      "source": "/download",
-      "destination": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    { "source": "/v/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/v/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/t/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/t/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/s/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/s/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/doc/:trapId/:slug", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/doc/:trapId", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId" },
-    { "source": "/t/:trapId/log", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log" },
-    { "source": "/t/:trapId/pixel", "destination": "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel" }
-  ],
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), geolocation=(), microphone=()" }
-      ]
-    },
-    {
-      "source": "/v/:trapId",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/v/:trapId/:slug",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/t/:trapId",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/t/:trapId/:slug",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/s/:trapId",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/s/:trapId/:slug",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/doc/:trapId",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/doc/:trapId/:slug",
-      "headers": [{ "key": "Permissions-Policy", "value": "camera=(self), geolocation=(self), microphone=()" }]
-    },
-    {
-      "source": "/version.json",
-      "headers": [{ "key": "Cache-Control", "value": "no-store, max-age=0" }]
-    }
-  ]
+    "cleanUrls":  false,
+    "trailingSlash":  false,
+    "redirects":  [
+                      {
+                          "source":  "/",
+                          "has":  [
+                                      {
+                                          "type":  "host",
+                                          "value":  "siyaj.cloud"
+                                      }
+                                  ],
+                          "destination":  "https://www.siyaj.cloud/",
+                          "permanent":  true
+                      },
+                      {
+                          "source":  "/app",
+                          "destination":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+                          "permanent":  false
+                      },
+                      {
+                          "source":  "/download",
+                          "destination":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+                          "permanent":  false
+                      }
+                  ],
+    "rewrites":  [
+                     {
+                         "source":  "/v/:trapId/:slug",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/v/:trapId",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/t/:trapId/:slug",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/t/:trapId",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/s/:trapId/:slug",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/s/:trapId",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/doc/:trapId/:slug",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/doc/:trapId",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                     },
+                     {
+                         "source":  "/t/:trapId/log",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log"
+                     },
+                     {
+                         "source":  "/t/:trapId/pixel",
+                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel"
+                     }
+                 ],
+    "headers":  [
+                    {
+                        "source":  "/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "Strict-Transport-Security",
+                                            "value":  "max-age=63072000; includeSubDomains; preload"
+                                        },
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "X-Frame-Options",
+                                            "value":  "DENY"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "strict-origin-when-cross-origin"
+                                        },
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(), geolocation=(), microphone=()"
+                                        },
+                                        {
+                                            "key":  "Content-Security-Policy",
+                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob:; connect-src \u0027self\u0027 https://siyaj-api-proxy.ahmdalkylany669.workers.dev https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://cloudflare-dns.com https://api.github.com; frame-src \u0027self\u0027 https://copy.sh https://*.firebaseapp.com https://accounts.google.com https:; object-src \u0027none\u0027; base-uri \u0027self\u0027; frame-ancestors \u0027none\u0027; upgrade-insecure-requests"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/v/:trapId",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/v/:trapId/:slug",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/t/:trapId",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/t/:trapId/:slug",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/s/:trapId",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/s/:trapId/:slug",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/doc/:trapId",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/doc/:trapId/:slug",
+                        "headers":  [
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/version.json",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, max-age=0"
+                                        }
+                                    ]
+                    }
+                ]
 }

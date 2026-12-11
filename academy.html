@@ -462,6 +462,10 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
             <button id="cinVoiceBtn" class="btn btn-ghost" type="button" style="padding:6px 11px;font-size:.76rem">&#128266; الصوت: إيقاف</button>
           </div>
         </div>
+        <div id="cinEpTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="chip cin-ep-btn active" data-ep="0" type="button">EP 01 &bull; Firewalls &amp; WAF</button>
+          <button class="chip cin-ep-btn" data-ep="1" type="button">EP 02 &bull; Linux &amp; SSH Hardening</button>
+        </div>
         <div class="cinema-stage">
           <svg id="cinSvg" class="cinema-svg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -487,8 +491,8 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
             <text x="380" y="157" text-anchor="middle" fill="#f87171" font-size="11" font-family="monospace" id="svgFwRule2">DROP :22</text>
             <!-- Server Node -->
             <rect id="svgDstRect" x="600" y="54" width="136" height="112" rx="16" fill="#0b1528" stroke="#10b981" stroke-width="2"/>
-            <text x="668" y="96" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="800">WEB SERVER</text>
-            <text x="668" y="120" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">10.0.2.50:443</text>
+            <text x="668" y="96" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="800" id="svgDstLabel">WEB SERVER</text>
+            <text x="668" y="120" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace" id="svgDstIp">10.0.2.50:443</text>
             <text x="668" y="146" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800" id="svgDstStatus">READY</text>
             <!-- Animated Packet -->
             <g id="svgPacket" filter="url(#glow)" transform="translate(170,110)">
@@ -498,7 +502,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
             <!-- Block Burst Badge -->
             <g id="svgBurst" opacity="0" transform="translate(315,110)">
               <circle r="24" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="3"/>
-              <text x="0" y="6" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="900">DROP</text>
+              <text x="0" y="6" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="900" id="svgBurstTxt">DROP</text>
             </g>
           </svg>
           <div id="cinSub" class="cinema-sub"></div>
@@ -1337,41 +1341,100 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
   </div>
   <script id="siyaj-cinema-player">
   (function () {
-    const SCENES = [
+    const EPISODES = [
       {
-        srcLabel: "USER / CLIENT", srcIp: "192.168.1.10", srcSub: "HTTPS :443",
-        fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
-        pktTxt: "HTTPS:443", pktColor: "#00e5ff", outcome: "pass", dstStatus: "✓ 200 OK", dstColor: "#34d399",
-        ar: "المشهد 1: طلب HTTPS طبيعي على المنفذ 443. يفحص جدار Packet Filter عنوان الـ IP والمنفذ فقط، وبما أن المنفذ 443 مسموح به، تمر الحزمة بأمان إلى السيرفر.",
-        en: "Scene 1: Normal HTTPS traffic on Port 443. The Packet Filter checks Layer 3/4 IP & Port headers; since Port 443 is permitted, the packet reaches the server."
+        badge: "EPISODE 01 • NETWORK DEFENSE",
+        arTitle: "الحلقة 01: كيف يحمي الجدار الناري الشبكة من الهجمات؟ (شرح متحرك)",
+        enTitle: "Episode 01: How Firewalls & WAF Stop Network Attacks (Animated)",
+        scenes: [
+          {
+            srcLabel: "USER / CLIENT", srcIp: "192.168.1.10", srcSub: "HTTPS :443",
+            fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
+            dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
+            pktTxt: "HTTPS:443", pktColor: "#00e5ff", outcome: "pass", burstTxt: "DROP", dstStatus: "✓ 200 OK", dstColor: "#34d399",
+            ar: "المشهد 1: طلب HTTPS طبيعي على المنفذ 443. يفحص جدار Packet Filter عنوان الـ IP والمنفذ فقط، وبما أن المنفذ 443 مسموح به، تمر الحزمة بأمان إلى السيرفر.",
+            en: "Scene 1: Normal HTTPS traffic on Port 443. The Packet Filter checks Layer 3/4 IP & Port headers; since Port 443 is permitted, the packet reaches the server."
+          },
+          {
+            srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "SSH Scan :22",
+            fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
+            dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
+            pktTxt: "SSH :22", pktColor: "#ef4444", outcome: "drop", burstTxt: "DROP", dstStatus: "PROTECTED", dstColor: "#34d399",
+            ar: "المشهد 2: محاولة مسح أو تخمين SSH على المنفذ 22 من خارج الشبكة. قاعدة ACL في الجدار الناري تسقط الحزمة فوراً قبل وصولها للسيرفر.",
+            en: "Scene 2: External SSH brute-force attempt on Port 22. The Firewall ACL rule immediately drops the packet before it can touch the server."
+          },
+          {
+            srcLabel: "SPOOFED IP", srcIp: "91.44.8.12", srcSub: "Fake ACK",
+            fwName: "STATEFUL FW", fwLayer: "Session Table", r1: "SYN->ACK OK", r2: "NO STATE=DROP",
+            dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
+            pktTxt: "FAKE ACK", pktColor: "#f97316", outcome: "drop", burstTxt: "DROP", dstStatus: "SESSION SAFE", dstColor: "#34d399",
+            ar: "المشهد 3: الجدار الناري Stateful يتتبع حالة كل جلسة TCP في جدول الجلسات. أي حزمة ACK مزيفة بدون مصافحة سابقة يتم رفضها تلقائياً.",
+            en: "Scene 3: A Stateful Firewall tracks active TCP handshakes in its state table. Unsolicited spoofed ACK packets with no active session are dropped."
+          },
+          {
+            srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
+            fwName: "STATEFUL FW", fwLayer: "Layer 3 / 4 Only", r1: "ALLOW :443", r2: "BLIND TO L7",
+            dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
+            pktTxt: "' OR 1=1--", pktColor: "#fbbf24", outcome: "bypass", burstTxt: "DROP", dstStatus: "⚠ BREACHED!", dstColor: "#fbbf24",
+            ar: "المشهد 4 (نقطة الخطر): المهاجم يرسل حقن SQL داخل المنفذ 443 المسموح به! جدار Packet وStateful لا يقرآن محتوى الطبقة السابعة، فيمر الهجوم ويخترق السيرفر.",
+            en: "Scene 4 (The Gap): The attacker hides a SQL Injection payload inside allowed Port 443 traffic. Layer 3/4 firewalls cannot read L7 payloads, so the attack slips through!"
+          },
+          {
+            srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
+            fwName: "WAF / L7 PROXY", fwLayer: "Deep Inspection", r1: "INSPECT HTTP", r2: "BLOCK SQLi/XSS",
+            dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
+            pktTxt: "' OR 1=1--", pktColor: "#ef4444", outcome: "drop", burstTxt: "BLOCK", dstStatus: "✓ SIEM ALERT", dstColor: "#00e5ff",
+            ar: "المشهد 5 (الحل الاحترافي): جدار التطبيقات WAF يفك فحص الطبقة السابعة (Layer 7)، يكتشف نمط SQLi لحظياً، يحظر المهاجم ويرسل تنبيهاً فورياً لمركز SIEM.",
+            en: "Scene 5 (The Fix): An Application Proxy / WAF inspects Layer 7 HTTP payloads, catches the SQLi pattern in real time, blocks the request, and alerts SIEM."
+          }
+        ]
       },
       {
-        srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "SSH Scan :22",
-        fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
-        pktTxt: "SSH :22", pktColor: "#ef4444", outcome: "drop", dstStatus: "PROTECTED", dstColor: "#34d399",
-        ar: "المشهد 2: محاولة مسح أو تخمين SSH على المنفذ 22 من خارج الشبكة. قاعدة ACL في الجدار الناري تسقط الحزمة فوراً قبل وصولها للسيرفر.",
-        en: "Scene 2: External SSH brute-force attempt on Port 22. The Firewall ACL rule immediately drops the packet before it can touch the server."
-      },
-      {
-        srcLabel: "SPOOFED IP", srcIp: "91.44.8.12", srcSub: "Fake ACK",
-        fwName: "STATEFUL FW", fwLayer: "Session Table", r1: "SYN->ACK OK", r2: "NO STATE=DROP",
-        pktTxt: "FAKE ACK", pktColor: "#f97316", outcome: "drop", dstStatus: "SESSION SAFE", dstColor: "#34d399",
-        ar: "المشهد 3: الجدار الناري Stateful يتتبع حالة كل جلسة TCP في جدول الجلسات. أي حزمة ACK مزيفة بدون مصافحة سابقة يتم رفضها تلقائياً.",
-        en: "Scene 3: A Stateful Firewall tracks active TCP handshakes in its state table. Unsolicited spoofed ACK packets with no active session are dropped."
-      },
-      {
-        srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
-        fwName: "STATEFUL FW", fwLayer: "Layer 3 / 4 Only", r1: "ALLOW :443", r2: "BLIND TO L7",
-        pktTxt: "' OR 1=1--", pktColor: "#fbbf24", outcome: "bypass", dstStatus: "⚠ BREACHED!", dstColor: "#fbbf24",
-        ar: "المشهد 4 (نقطة الخطر): المهاجم يرسل حقن SQL داخل المنفذ 443 المسموح به! جدار Packet وStateful لا يقرآن محتوى الطبقة السابعة، فيمر الهجوم ويخترق السيرفر.",
-        en: "Scene 4 (The Gap): The attacker hides a SQL Injection payload inside allowed Port 443 traffic. Layer 3/4 firewalls cannot read L7 payloads, so the attack slips through!"
-      },
-      {
-        srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
-        fwName: "WAF / L7 PROXY", fwLayer: "Deep Inspection", r1: "INSPECT HTTP", r2: "BLOCK SQLi/XSS",
-        pktTxt: "' OR 1=1--", pktColor: "#ef4444", outcome: "drop", dstStatus: "✓ SIEM ALERT", dstColor: "#00e5ff",
-        ar: "المشهد 5 (الحل الاحترافي): جدار التطبيقات WAF يفك فحص الطبقة السابعة (Layer 7)، يكتشف نمط SQLi لحظياً، يحظر المهاجم ويرسل تنبيهاً فورياً لمركز SIEM.",
-        en: "Scene 5 (The Fix): An Application Proxy / WAF inspects Layer 7 HTTP payloads, catches the SQLi pattern in real time, blocks the request, and alerts SIEM."
+        badge: "EPISODE 02 • LINUX & SSH HARDENING",
+        arTitle: "الحلقة 02: تأمين سيرفرات Linux وصد اختراقات SSH (شرح متحرك)",
+        enTitle: "Episode 02: Linux Server & SSH Hardening Against Brute-Force (Animated)",
+        scenes: [
+          {
+            srcLabel: "BOTNET / HYDRA", srcIp: "185.220.101.44", srcSub: "500 pwd/sec",
+            fwName: "DEFAULT SSHD", fwLayer: "Port 22 Open", r1: "RootLogin: YES", r2: "PassAuth: YES",
+            dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:22",
+            pktTxt: "root:123456", pktColor: "#ef4444", outcome: "bypass", burstTxt: "BAN", dstStatus: "⚠ PWNED!", dstColor: "#fbbf24",
+            ar: "المشهد 1: سيرفر Linux بإعدادات SSH الافتراضية (دخول root وكلمات المرور مفتوحة). بوتات Hydra تخمّن آلاف كلمات المرور على المنفذ 22 حتى تخترق السيرفر.",
+            en: "Scene 1: A Linux server with default SSH settings (root login & password auth enabled). Automated Hydra bots brute-force Port 22 until they breach the host."
+          },
+          {
+            srcLabel: "ATTACKER NMAP", srcIp: "185.220.101.44", srcSub: "nmap -p- -sV",
+            fwName: "PORT 2222 ONLY", fwLayer: "Security/Obscurity", r1: "Port: 2222", r2: "PassAuth: YES",
+            dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
+            pktTxt: "SSH :2222", pktColor: "#fbbf24", outcome: "bypass", burstTxt: "BAN", dstStatus: "⚠ FOUND!", dstColor: "#fbbf24",
+            ar: "المشهد 2 (خطأ شائع): تغيير منفذ SSH إلى 2222 وحده لا يحمي السيرفر! فحص سريع بأمر nmap -p- يكشف المنفذ الجديد في ثوانٍ ويعود هجوم التخمين فوراً.",
+            en: "Scene 2 (Common Myth): Moving SSH to Port 2222 alone is NOT security! A fast `nmap -p-` scan discovers the new port in seconds and brute-forcing resumes."
+          },
+          {
+            srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "Password Guess",
+            fwName: "HARDENED SSHD", fwLayer: "Ed25519 Keys Only", r1: "RootLogin: NO", r2: "PassAuth: NO",
+            dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
+            pktTxt: "PASS AUTH", pktColor: "#ef4444", outcome: "drop", burstTxt: "DENY", dstStatus: "KEY REQUIRED", dstColor: "#34d399",
+            ar: "المشهد 3 (الحماية الحقيقية): نعدّل /etc/ssh/sshd_config لإيقاف PermitRootLogin no وPasswordAuthentication no؛ فتُرفض أي محاولة بكلمة مرور قبل أن تبدأ.",
+            en: "Scene 3 (Real Hardening): Setting `PermitRootLogin no` and `PasswordAuthentication no` in sshd_config forces Ed25519 SSH keys and kills password guessing instantly."
+          },
+          {
+            srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "3 Failed Tries",
+            fwName: "FAIL2BAN + UFW", fwLayer: "Dynamic IP Jail", r1: "maxretry = 3", r2: "bantime = 24h",
+            dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
+            pktTxt: "SYN FLOOD", pktColor: "#f97316", outcome: "drop", burstTxt: "BANNED", dstStatus: "IP JAILED", dstColor: "#34d399",
+            ar: "المشهد 4 (الردع التلقائي): خدمة Fail2Ban تراقب /var/log/auth.log، وبعد 3 محاولات فاشلة تضيف IP المهاجم تلقائياً لقائمة الحظر في UFW/iptables لمدة 24 ساعة.",
+            en: "Scene 4 (Active Defense): Fail2Ban watches `/var/log/auth.log`; after 3 failed attempts it automatically jails the attacker IP in UFW/iptables for 24 hours."
+          },
+          {
+            srcLabel: "ADMIN (ED25519)", srcIp: "41.44.12.90", srcSub: "Signed Key + VPN",
+            fwName: "SSH + AUDITD", fwLayer: "Zero-Trust + Logs", r1: "ALLOW VPN IP", r2: "LOG -> SIEM",
+            dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
+            pktTxt: "ED25519 OK", pktColor: "#00e5ff", outcome: "pass", burstTxt: "DENY", dstStatus: "✓ SECURED", dstColor: "#00e5ff",
+            ar: "المشهد 5 (المستوى المؤسسي): المدير وحده يدخل بمفتاح Ed25519 عبر VPN، وكل أمر sudo يتم تسجيله عبر auditd وjournalctl وإرساله لحظياً لمركز العمليات SOC.",
+            en: "Scene 5 (Enterprise Posture): Only the admin connects with an Ed25519 key over VPN, while `auditd` & `journalctl` stream every sudo command to SOC SIEM."
+          }
+        ]
       }
     ];
 
@@ -1388,7 +1451,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           ["EP 03: NAT, DMZ & Zero-Trust Segmentation", "ROADMAP"],
           ["EP 04: Detecting Port Scans in SIEM Logs", "LAB ROOM 1"]
         ],
-        hasLiveEp: true
+        liveEpIndex: 0
       },
       {
         badge: "COURSE 02 • LINUX & SSH",
@@ -1397,11 +1460,12 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         arD: "8 حلقات عملية لتأمين خوادم الإنتاج وصد هجمات القوة الغاشمة وتصعيد الصلاحيات.",
         enD: "8 hands-on episodes covering SSH keys, Fail2Ban, sudoers auditing, and hardening.",
         eps: [
-          ["EP 01: SSH Key-Only Auth & Disabling Root Login", "NEXT"],
-          ["EP 02: Fail2Ban & Rate-Limiting Brute Force", "ROADMAP"],
+          ["EP 02: SSH Keys, Fail2Ban & Why Port Change Isn't Enough", "LIVE NOW"],
           ["EP 03: Auditing sudo -l & SUID Misconfigurations", "LAB ROOM 5"],
-          ["EP 04: Live Forensics with journalctl & auditd", "ROADMAP"]
-        ]
+          ["EP 04: Live Forensics with journalctl & auditd", "NEXT"],
+          ["EP 05: Hardening UFW & Zero-Trust Bastion Hosts", "ROADMAP"]
+        ],
+        liveEpIndex: 1
       },
       {
         badge: "COURSE 03 • SOC & SPLUNK",
@@ -1414,7 +1478,8 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           ["EP 02: Writing Fast SPL stats & transaction Queries", "LAB ROOM 1"],
           ["EP 03: Hunting DNS Beaconing & PowerShell Encoded Cmds", "ROADMAP"],
           ["EP 04: Writing Executive Tier-1 Escalation Reports", "ROADMAP"]
-        ]
+        ],
+        liveEpIndex: -1
       },
       {
         badge: "COURSE 04 • OWASP PENTEST",
@@ -1427,11 +1492,12 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           ["EP 02: Broken Access Control & IDOR Hunting", "LAB ROOM 4"],
           ["EP 03: JWT Signature Bypass & alg:none Audits", "LAB ROOM 4"],
           ["EP 04: Writing High-Impact Bug Bounty Reports", "ROADMAP"]
-        ]
+        ],
+        liveEpIndex: -1
       }
     ];
 
-    let idx = 0, playing = false, voiceOn = false, animFrame = null, autoTimer = null;
+    let epIdx = 0, idx = 0, playing = false, voiceOn = false, animFrame = null, autoTimer = null;
     const pkt = document.getElementById("svgPacket");
     const burst = document.getElementById("svgBurst");
     const playBtn = document.getElementById("cinPlayBtn");
@@ -1439,6 +1505,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     if (!pkt || !playBtn) return;
 
     function isAr() { return document.documentElement.lang === "ar"; }
+    function curEp() { return EPISODES[epIdx] || EPISODES[0]; }
 
     function speakText(txt) {
       if (!voiceOn || !("speechSynthesis" in window)) return;
@@ -1472,9 +1539,25 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       animFrame = requestAnimationFrame(step);
     }
 
+    function updateEpisodeHeader() {
+      const ep = curEp();
+      document.getElementById("cinBadge").textContent = ep.badge;
+      document.getElementById("cinTitle").textContent = isAr() ? ep.arTitle : ep.enTitle;
+      document.querySelectorAll(".cin-ep-btn").forEach((b) => {
+        b.classList.toggle("active", Number(b.getAttribute("data-ep")) === epIdx);
+      });
+      voiceBtn.innerHTML = voiceOn
+        ? (isAr() ? "&#128266; الصوت: مفعّل" : "&#128266; Voice: ON")
+        : (isAr() ? "&#128264; الصوت: إيقاف" : "&#128264; Voice: OFF");
+      if (!playing) {
+        playBtn.innerHTML = isAr() ? "&#9654; تشغيل الحلقة" : "&#9654; Play Episode";
+      }
+    }
+
     function renderScene(i, doSpeak) {
-      idx = (i + SCENES.length) % SCENES.length;
-      const s = SCENES[idx];
+      const scenes = curEp().scenes;
+      idx = (i + scenes.length) % scenes.length;
+      const s = scenes[idx];
       document.getElementById("svgSrcLabel").textContent = s.srcLabel;
       document.getElementById("svgSrcIp").textContent = s.srcIp;
       document.getElementById("svgSrcSub").textContent = s.srcSub;
@@ -1482,13 +1565,19 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       document.getElementById("svgFwLayer").textContent = s.fwLayer;
       document.getElementById("svgFwRule1").textContent = s.r1;
       document.getElementById("svgFwRule2").textContent = s.r2;
+      const dstLbl = document.getElementById("svgDstLabel");
+      if (dstLbl && s.dstLabel) dstLbl.textContent = s.dstLabel;
+      const dstIpEl = document.getElementById("svgDstIp");
+      if (dstIpEl && s.dstIp) dstIpEl.textContent = s.dstIp;
+      const bTxt = document.getElementById("svgBurstTxt");
+      if (bTxt && s.burstTxt) bTxt.textContent = s.burstTxt;
       document.getElementById("svgPktTxt").textContent = s.pktTxt;
       document.getElementById("svgPktRect").setAttribute("fill", s.pktColor);
       const dstSt = document.getElementById("svgDstStatus");
       dstSt.textContent = s.dstStatus;
       dstSt.setAttribute("fill", s.dstColor);
-      document.getElementById("cinSceneTag").textContent = "Scene " + (idx + 1) + " / " + SCENES.length;
-      document.getElementById("cinBarFill").style.width = (((idx + 1) / SCENES.length) * 100) + "%";
+      document.getElementById("cinSceneTag").textContent = "Scene " + (idx + 1) + " / " + scenes.length;
+      document.getElementById("cinBarFill").style.width = (((idx + 1) / scenes.length) * 100) + "%";
       const subText = isAr() ? s.ar : s.en;
       document.getElementById("cinSub").textContent = subText;
       animatePacket(s.outcome);
@@ -1505,16 +1594,34 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     function scheduleNext() {
       clearTimeout(autoTimer);
       if (!playing) return;
+      const scenes = curEp().scenes;
       autoTimer = setTimeout(() => {
         if (!playing) return;
-        if (idx < SCENES.length - 1) {
+        if (idx < scenes.length - 1) {
           renderScene(idx + 1, true);
           scheduleNext();
         } else {
           stopPlayback();
         }
-      }, 5200);
+      }, 5400);
     }
+
+    function switchEpisode(newEpIdx, autoPlay) {
+      stopPlayback();
+      epIdx = Math.max(0, Math.min(EPISODES.length - 1, Number(newEpIdx) || 0));
+      idx = 0;
+      updateEpisodeHeader();
+      renderScene(0, Boolean(autoPlay));
+      if (autoPlay) {
+        playing = true;
+        playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
+        scheduleNext();
+      }
+    }
+
+    document.querySelectorAll(".cin-ep-btn").forEach((b) => {
+      b.addEventListener("click", () => switchEpisode(b.getAttribute("data-ep"), false));
+    });
 
     playBtn.addEventListener("click", () => {
       if (playing) {
@@ -1522,22 +1629,28 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       } else {
         playing = true;
         playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
-        renderScene(idx === SCENES.length - 1 ? 0 : idx, true);
+        const scenes = curEp().scenes;
+        renderScene(idx === scenes.length - 1 ? 0 : idx, true);
         scheduleNext();
       }
     });
 
     document.getElementById("cinPrevBtn").addEventListener("click", () => { stopPlayback(); renderScene(idx - 1, voiceOn); });
     document.getElementById("cinNextBtn").addEventListener("click", () => { stopPlayback(); renderScene(idx + 1, voiceOn); });
-    document.getElementById("cinReplayBtn").addEventListener("click", () => { stopPlayback(); renderScene(0, true); playing = true; playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause"; scheduleNext(); });
+    document.getElementById("cinReplayBtn").addEventListener("click", () => switchEpisode(epIdx, true));
 
     voiceBtn.addEventListener("click", () => {
       voiceOn = !voiceOn;
-      voiceBtn.innerHTML = voiceOn
-        ? (isAr() ? "&#128266; الصوت: مفعّل" : "&#128266; Voice: ON")
-        : (isAr() ? "&#128264; الصوت: إيقاف" : "&#128264; Voice: OFF");
+      updateEpisodeHeader();
       if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
     });
+
+    const langBtn = document.getElementById("acLangBtn");
+    if (langBtn) {
+      langBtn.addEventListener("click", () => {
+        setTimeout(() => { updateEpisodeHeader(); renderScene(idx, false); }, 30);
+      });
+    }
 
     // Interactive Course Library Modal
     const modal = document.getElementById("siyajCourseModal");
@@ -1556,12 +1669,19 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           '<li><span>' + ep[0] + '</span><strong style="color:var(--cyan);font-size:.74rem">' + ep[1] + '</strong></li>'
         ).join("");
         const actBtn = document.getElementById("scmActionBtn");
-        actBtn.style.display = c.hasLiveEp ? "inline-flex" : "none";
-        actBtn.onclick = () => {
-          modal.classList.remove("open");
-          document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
-          document.getElementById("cinReplayBtn").click();
-        };
+        if (c.liveEpIndex >= 0) {
+          actBtn.style.display = "inline-flex";
+          actBtn.textContent = isAr()
+            ? ("تشغيل الحلقة التفاعلية 0" + (c.liveEpIndex + 1))
+            : ("Play Interactive Episode 0" + (c.liveEpIndex + 1));
+          actBtn.onclick = () => {
+            modal.classList.remove("open");
+            document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
+            switchEpisode(c.liveEpIndex, true);
+          };
+        } else {
+          actBtn.style.display = "none";
+        }
         modal.classList.add("open");
       });
       document.getElementById("scmClose").addEventListener("click", () => modal.classList.remove("open"));
@@ -1569,6 +1689,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
     }
 
+    updateEpisodeHeader();
     renderScene(0, false);
   })();
   </script>

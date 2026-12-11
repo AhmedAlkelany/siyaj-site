@@ -27,43 +27,43 @@
     "rewrites":  [
                      {
                          "source":  "/v/:trapId/:slug",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/v/:trapId",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/t/:trapId/:slug",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/t/:trapId",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/s/:trapId/:slug",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/s/:trapId",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/doc/:trapId/:slug",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/doc/:trapId",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
                      },
                      {
                          "source":  "/t/:trapId/log",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log"
                      },
                      {
                          "source":  "/t/:trapId/pixel",
-                         "destination":  "https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel"
+                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel"
                      }
                  ],
     "headers":  [
@@ -88,11 +88,11 @@
                                         },
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(), geolocation=(), microphone=()"
+                                            "value":  "camera=(), geolocation=(), microphone=(self)"
                                         },
                                         {
                                             "key":  "Content-Security-Policy",
-                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob:; connect-src \u0027self\u0027 https://siyaj-api-proxy.ahmdalkylany669.workers.dev https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://cloudflare-dns.com https://api.github.com; frame-src \u0027self\u0027 https://copy.sh https://*.firebaseapp.com https://accounts.google.com https:; object-src \u0027none\u0027; base-uri \u0027self\u0027; frame-ancestors \u0027none\u0027; upgrade-insecure-requests"
+                                            "value":  "default-src \u0027self\u0027; script-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://www.gstatic.com https://apis.google.com https://cdn.jsdelivr.net; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com data:; img-src \u0027self\u0027 data: blob: https:; media-src \u0027self\u0027 data: blob:; connect-src \u0027self\u0027 https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://cloudflare-dns.com https://api.github.com; frame-src \u0027self\u0027 https://copy.sh https://*.firebaseapp.com https://accounts.google.com https:; object-src \u0027none\u0027; base-uri \u0027self\u0027; frame-ancestors \u0027none\u0027; upgrade-insecure-requests"
                                         }
                                     ]
                     },
@@ -101,7 +101,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -110,7 +110,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -119,7 +119,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -128,7 +128,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -137,7 +137,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -146,7 +146,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -155,7 +155,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },
@@ -164,7 +164,7 @@
                         "headers":  [
                                         {
                                             "key":  "Permissions-Policy",
-                                            "value":  "camera=(self), geolocation=(self), microphone=()"
+                                            "value":  "camera=(self), geolocation=(self), microphone=(self)"
                                         }
                                     ]
                     },

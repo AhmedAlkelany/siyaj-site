@@ -128,6 +128,37 @@
     ]
   }
   </script>
+  <style id="siyaj-inline-video-css">
+    #siyajVideoModal{display:none!important;}
+    #siyajStudioVideoGrid.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:22px;}
+    .sv-card{background:linear-gradient(165deg,#091428,#050a16);border:1px solid rgba(0,229,255,.26);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
+    .sv-card:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.55);}
+    .sv-card.active-play{border-color:#fbbf24;box-shadow:0 0 32px rgba(251,191,36,.22);}
+    .sv-stage-box{position:relative;aspect-ratio:16/9;background:#02050c;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;}
+    .sv-stage-box svg,.sv-stage-box canvas{width:100%;height:100%;display:block;}
+    .sv-play-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(0,229,255,.92);color:#04101a;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;box-shadow:0 0 30px rgba(0,229,255,.55);transition:transform .2s ease,background .2s ease;pointer-events:none;}
+    .sv-card:hover .sv-play-orb{transform:translate(-50%,-50%) scale(1.1);background:#fbbf24;}
+    .sv-tag-pill{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(2,6,23,.85);border:1px solid rgba(0,229,255,.45);color:#00e5ff;pointer-events:none;}
+    .sv-dur-pill{position:absolute;bottom:10px;left:10px;font-family:monospace;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(2,6,23,.85);color:#fbbf24;pointer-events:none;}
+    .sv-inline-controls{display:none;background:#040916;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.08);flex-direction:column;gap:8px;}
+    .sv-card.active-play .sv-inline-controls{display:flex;}
+    .sv-seek{height:6px;border-radius:999px;background:rgba(255,255,255,.14);cursor:pointer;overflow:hidden;}
+    .sv-seek-fill{height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#fbbf24);}
+    .sv-ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
+    .sv-btn-sm{background:rgba(0,229,255,.14);border:1px solid rgba(0,229,255,.4);color:#e2e8f0;border-radius:8px;padding:4px 9px;font-size:.74rem;font-weight:800;cursor:pointer;}
+    .sv-btn-sm:hover{background:#00e5ff;color:#04101a;}
+    .sv-btn-gold{background:#fbbf24;border:1px solid #fbbf24;color:#04101a;}
+    .sv-inline-sub{display:none;background:#060f22;padding:8px 12px;font-size:.78rem;line-height:1.55;color:#fde68a;border-bottom:1px solid rgba(251,191,36,.28);text-align:center;}
+    .sv-card.active-play .sv-inline-sub{display:block;}
+    .sv-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
+    .sv-title{font-size:.96rem;font-weight:900;color:#f8fafc;line-height:1.45;margin:0;}
+    .sv-desc{font-size:.82rem;color:#94a3b8;line-height:1.6;flex:1;margin:0;}
+    /* Fullscreen Mode when user clicks Expand inside the card */
+    .sv-fs-wrap:fullscreen{background:#02050c;display:flex;flex-direction:column;justify-content:center;width:100vw;height:100vh;padding:12px;box-sizing:border-box;}
+    .sv-fs-wrap:fullscreen .sv-stage-box{flex:1;aspect-ratio:auto;max-height:calc(100vh - 125px);}
+    .sv-fs-wrap:fullscreen .sv-stage-box canvas{object-fit:contain;}
+    .sv-fs-wrap:fullscreen .sv-inline-sub{font-size:1rem;padding:10px 18px;}
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -425,39 +456,10 @@
     });
   });
   </script>
-
-  <div id="siyajVideoModal" role="dialog" aria-modal="true">
-    <div class="svm-shell" id="svmFullscreenBox">
-      <div class="svm-top">
-        <strong id="svmTitle" style="font-size:.98rem;color:#f8fafc"></strong>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button id="svmFsBtn" class="btn btn-ghost" type="button" style="padding:5px 10px;font-size:.76rem">&#9974; شاشة كاملة</button>
-          <button id="svmCloseBtn" class="btn btn-ghost" type="button" style="padding:5px 11px;font-size:.9rem">&times;</button>
-        </div>
-      </div>
-      <div class="svm-stage">
-        <canvas id="svmCanvas" width="1280" height="720" style="width:100%;height:100%;display:block"></canvas>
-        <div id="svmSub" class="svm-sub"></div>
-      </div>
-      <div class="svm-controls">
-        <div class="svm-seek" id="svmSeek"><div class="svm-seek-fill" id="svmSeekFill"></div></div>
-        <div class="svm-row">
-          <div style="display:flex;gap:8px;align-items:center">
-            <button id="svmPlayBtn" class="btn btn-primary" type="button" style="padding:7px 16px;font-size:.82rem">&#10074;&#10074; إيقاف مؤقت</button>
-            <button id="svmSpeedBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.78rem">1.0x</button>
-          </div>
-          <span id="svmTime" style="font-family:monospace;font-size:.82rem;color:#94a3b8">0:00 / 0:00</span>
-        </div>
-      </div>
-    </div>
-  </div>
   <script id="siyaj-video-hub">
   (function () {
     const grid = document.getElementById("siyajStudioVideoGrid");
-    const modal = document.getElementById("siyajVideoModal");
-    const canvas = document.getElementById("svmCanvas");
-    if (!grid || !modal || !canvas) return;
-    const ctx = canvas.getContext("2d");
+    if (!grid) return;
 
     const VIDEOS = [
       {
@@ -468,7 +470,7 @@
         arDesc: "شاهد عملياً كيف يحمي درع File Defender ودرع Browser Guard هاتفك لحظياً من الفيروسات والتصيد.",
         enDesc: "Watch how Real-Time File Defender and Browser Guard protect your phone from malware & phishing.",
         arSlides: [
-          { h: "منظومة سياج للأمن السيبراني", s: "6 دروع حماية تعمل معاً لحماية هاتفك وبياناتك لحظة بلحظة", items: ["درع File Defender الفوري: مفعّل", "حارس المتصفحات Browser Guard: مفعّل", "حماية الشبكة والخصوصية: مفعّل"], badge: "حماية نشطة 100%" },
+          { h: "منظومة سياج للأمن السيبراني", s: "6 دروع حماية تعمل معاً لحماية هاتفك لحظة بلحظة", items: ["درع File Defender الفوري: مفعّل", "حارس المتصفحات Browser Guard: مفعّل", "حماية الشبكة والخصوصية: مفعّل"], badge: "حماية نشطة 100%" },
           { h: "فحص Magic-Bytes وتوقيع EICAR", s: "يكشف الملفات المموّهة والبرمجيات الخبيثة قبل تشغيلها", items: ["تحليل البصمة الداخلية Magic-Bytes", "كشف صلاحيات تطبيقات APK الخطيرة", "حذف وعزل التهديد بضغطة واحدة"], badge: "تم رصد التهديد وعزله" },
           { h: "حارس المتصفحات Browser Guard", s: "يحجب روابط Phishing والاحتيال تلقائياً عبر كل المتصفحات", items: ["فحص النطاق لحظياً قبل الفتح", "شاشة تحذير فورية للروابط الخبيثة", "حماية شاملة لجميع المتصفحات"], badge: "تصفح آمن 24/7" }
         ],
@@ -543,62 +545,88 @@
       return false;
     }
 
+    function accentOf(v) {
+      return v.theme === "tour" ? "#00e5ff" : v.theme === "ai" ? "#a855f7" : v.theme === "vpn" ? "#10b981" : "#fbbf24";
+    }
+
     function thumbSvg(v, ar) {
-      const accent = v.theme === "tour" ? "#00e5ff" : v.theme === "ai" ? "#a855f7" : v.theme === "vpn" ? "#10b981" : "#fbbf24";
-      const lbl = ar ? v.arTitle.slice(0, 32) : v.enTitle.slice(0, 32);
+      const accent = accentOf(v);
+      const lbl = ar ? v.arTitle.slice(0, 30) : v.enTitle.slice(0, 30);
       return `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="g_${v.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1b36"/><stop offset="100%" stop-color="#030712"/></linearGradient></defs>
         <rect width="480" height="270" fill="url(#g_${v.id})"/>
-        <circle cx="90" cy="60" r="85" fill="${accent}" fill-opacity="0.12"/>
-        <rect x="42" y="34" width="396" height="202" rx="18" fill="#060f22" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.5"/>
-        <rect x="64" y="54" width="120" height="10" rx="5" fill="${accent}" fill-opacity="0.65"/>
-        <rect x="64" y="80" width="352" height="86" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.09)"/>
-        <text x="240" y="128" text-anchor="middle" fill="#f8fafc" font-size="15.5" font-weight="800" font-family="Cairo, system-ui">${lbl}</text>
-        <rect x="64" y="186" width="352" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
-        <rect x="64" y="186" width="210" height="8" rx="4" fill="${accent}"/>
+        <circle cx="90" cy="60" r="85" fill="${accent}" fill-opacity="0.14"/>
+        <rect x="38" y="32" width="404" height="206" rx="18" fill="#060f22" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5"/>
+        <rect x="60" y="52" width="120" height="10" rx="5" fill="${accent}" fill-opacity="0.65"/>
+        <rect x="60" y="78" width="360" height="86" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.09)"/>
+        <text x="240" y="126" text-anchor="middle" fill="#f8fafc" font-size="15.5" font-weight="800" font-family="Cairo, system-ui">${lbl}</text>
+        <rect x="60" y="184" width="360" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <rect x="60" y="184" width="210" height="8" rx="4" fill="${accent}"/>
       </svg>`;
-    }
-
-    function renderGrid() {
-      const ar = isAr();
-      grid.innerHTML = VIDEOS.map((v) => `
-        <article class="sv-card" data-open="${v.id}">
-          <div class="sv-thumb">
-            ${thumbSvg(v, ar)}
-            <span class="sv-tag-pill">${ar ? v.arTag : v.enTag}</span>
-            <div class="sv-play-orb">&#9654;</div>
-            <span class="sv-dur-pill">${v.dur}</span>
-          </div>
-          <div class="sv-body">
-            <h3 class="sv-title">${ar ? v.arTitle : v.enTitle}</h3>
-            <p class="sv-desc">${ar ? v.arDesc : v.enDesc}</p>
-            <div class="sv-ctrl">
-              <button class="btn btn-primary" type="button" style="width:100%;font-size:.82rem">&#9654; ${ar ? "تشغيل الفيديو المرئي" : "Watch Visual Video"}</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
     }
 
     const audio = new Audio();
     const SPEEDS = [1.0, 1.25, 1.5];
-    let curVid = null, speedIdx = 0, rafId = null;
+    let activeId = null, speedIdx = 0, rafId = null;
 
     function fmt(s) {
       if (!isFinite(s) || s < 0) return "0:00";
       return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
     }
 
-    function drawFrame(now) {
-      if (!curVid) return;
-      const W = 1280, H = 720, t = now * 0.001;
+    function renderGrid() {
       const ar = isAr();
+      const prevActive = activeId;
+      grid.innerHTML = VIDEOS.map((v) => `
+        <article class="sv-card" data-vid="${v.id}">
+          <div class="sv-fs-wrap" id="fs-${v.id}">
+            <div class="sv-stage-box" data-stage="${v.id}">
+              <div id="thumb-${v.id}" style="width:100%;height:100%;position:relative">
+                ${thumbSvg(v, ar)}
+                <span class="sv-tag-pill">${ar ? v.arTag : v.enTag}</span>
+                <div class="sv-play-orb">&#9654;</div>
+                <span class="sv-dur-pill">${v.dur}</span>
+              </div>
+              <canvas id="cvs-${v.id}" width="1280" height="720" style="display:none"></canvas>
+            </div>
+            <div class="sv-inline-sub" id="sub-${v.id}"></div>
+            <div class="sv-inline-controls">
+              <div class="sv-seek" data-seek="${v.id}"><div class="sv-seek-fill" id="bar-${v.id}"></div></div>
+              <div class="sv-ctrl-row">
+                <div style="display:flex;gap:6px;align-items:center">
+                  <button class="sv-btn-sm sv-btn-gold" type="button" data-toggle="${v.id}" id="pbtn-${v.id}">&#10074;&#10074; ${ar ? "إيقاف" : "Pause"}</button>
+                  <button class="sv-btn-sm" type="button" data-speed="${v.id}" id="sbtn-${v.id}">${SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0")}x</button>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <span id="time-${v.id}" style="font-family:monospace;font-size:.73rem;color:#94a3b8">0:00 / ${v.dur}</span>
+                  <button class="sv-btn-sm" type="button" data-fs="${v.id}" title="${ar ? 'شاشة كاملة' : 'Fullscreen'}">&#9974; ${ar ? "تكبير" : "Full"}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sv-body">
+            <h3 class="sv-title">${ar ? v.arTitle : v.enTitle}</h3>
+            <p class="sv-desc">${ar ? v.arDesc : v.enDesc}</p>
+            <button class="btn btn-primary" type="button" data-launch="${v.id}" style="width:100%;font-size:.82rem">&#9654; ${ar ? "تشغيل الفيديو هنا" : "Play Video Here"}</button>
+          </div>
+        </article>
+      `).join("");
+      if (prevActive) activateCardVisual(prevActive, false);
+    }
+
+    function drawActiveCanvas(now) {
+      if (!activeId) return;
+      const v = VIDEOS.find((x) => x.id === activeId);
+      const cvs = document.getElementById("cvs-" + activeId);
+      if (!v || !cvs) return;
+      const ctx = cvs.getContext("2d");
+      const W = 1280, H = 720, t = now * 0.001, ar = isAr();
       const prog = (isFinite(audio.duration) && audio.duration > 0) ? (audio.currentTime / audio.duration) : ((t * 0.05) % 1);
-      const slides = ar ? curVid.arSlides : curVid.enSlides;
+      const slides = ar ? v.arSlides : v.enSlides;
       const stage = prog < 0.34 ? 0 : (prog < 0.68 ? 1 : 2);
       const slide = slides[stage];
       const localP = Math.min(1, ((prog - stage * 0.333) / 0.333) * 2.5);
-      const accent = curVid.theme === "tour" ? "#00e5ff" : curVid.theme === "ai" ? "#a855f7" : curVid.theme === "vpn" ? "#10b981" : "#fbbf24";
+      const accent = accentOf(v);
 
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, "#050e24"); bg.addColorStop(0.5, "#091836"); bg.addColorStop(1, "#030712");
@@ -609,24 +637,18 @@
       for (let x = off; x < W; x += 56) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = off; y < H; y += 56) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-      const glow = ctx.createRadialGradient(280, 340, 20, 280, 340, 260);
-      glow.addColorStop(0, accent + "33"); glow.addColorStop(1, "transparent");
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-
-      ctx.fillStyle = "rgba(2,6,23,0.72)"; ctx.fillRect(0, 0, W, 68);
+      ctx.fillStyle = "rgba(2,6,23,0.75)"; ctx.fillRect(0, 0, W, 68);
       ctx.strokeStyle = accent + "55"; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(0, 68); ctx.lineTo(W, 68); ctx.stroke();
       ctx.fillStyle = accent; ctx.font = "900 22px Cairo, system-ui"; ctx.textAlign = "left";
-      ctx.fillText(ar ? "منظومة سياج للأمن السيبراني • شرح مرئي" : "SIYAJ CYBERSECURITY SUITE • VISUAL EXPLAINER", 40, 43);
+      ctx.fillText(ar ? "منظومة سياج للأمن السيبراني • شرح مرئي" : "SIYAJ CYBERSECURITY SUITE • EXPLAINER", 36, 43);
       ctx.fillStyle = "#fbbf24"; ctx.textAlign = "right"; ctx.font = "800 20px monospace";
-      ctx.fillText("SCENE " + (stage + 1) + "/3  •  " + Math.round(prog * 100) + "%", W - 40, 43);
+      ctx.fillText("SCENE " + (stage + 1) + "/3  •  " + Math.round(prog * 100) + "%", W - 36, 43);
 
-      // Left: Animated Smartphone Radar Mockup
-      const px = 110, py = 110, pw = 310, ph = 520;
+      // Left Phone Radar
+      const px = 95, py = 108, pw = 315, ph = 530;
       ctx.fillStyle = "#040a18"; ctx.strokeStyle = accent; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 34); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "#0b162d"; ctx.beginPath(); ctx.roundRect(px + 95, py + 12, 120, 18, 9); ctx.fill();
-
       const rcx = px + pw / 2, rcy = py + 185;
       for (let r = 35; r <= 95; r += 30) {
         ctx.strokeStyle = accent + "44"; ctx.lineWidth = 2;
@@ -639,111 +661,132 @@
       ctx.beginPath(); ctx.arc(rcx, rcy, 12 + Math.sin(t * 5) * 3, 0, Math.PI * 2); ctx.fill();
 
       ctx.fillStyle = accent + "22"; ctx.strokeStyle = accent; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(px + 26, py + 310, pw - 52, 54, 14); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(px + 24, py + 312, pw - 48, 54, 14); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#ffffff"; ctx.font = "800 18px Cairo, system-ui"; ctx.textAlign = "center";
-      ctx.fillText(slide.badge, rcx, py + 344);
-
-      ctx.fillStyle = "rgba(255,255,255,0.1)";
-      ctx.beginPath(); ctx.roundRect(px + 28, py + 390, pw - 56, 12, 6); ctx.fill();
-      ctx.fillStyle = accent;
-      const barW = ((t * 90) % (pw - 56));
-      ctx.beginPath(); ctx.roundRect(px + 28, py + 390, Math.max(40, barW), 12, 6); ctx.fill();
+      ctx.fillText(slide.badge, rcx, py + 346);
 
       for (let i = 0; i < 16; i++) {
-        const bh = audio.paused ? 8 : (10 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 38);
+        const bh = audio.paused ? 8 : (10 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 42);
         ctx.fillStyle = i % 2 === 0 ? accent : "#fbbf24";
-        ctx.fillRect(px + 54 + i * 13, py + 485 - bh, 7, bh);
+        ctx.fillRect(px + 56 + i * 13, py + 485 - bh, 7, bh);
       }
 
-      // Right: Animated Storyboard Cards
-      const rx = 475, rw = 755;
+      // Right Storyboard Cards
+      const rx = 460, rw = 775;
       ctx.textAlign = ar ? "right" : "left";
-      const textX = ar ? (rx + rw - 10) : (rx + 10);
+      const tx = ar ? (rx + rw - 10) : (rx + 10);
       ctx.fillStyle = "#ffffff"; ctx.font = "900 38px Cairo, system-ui";
-      ctx.fillText(slide.h, textX, 175);
+      ctx.fillText(slide.h, tx, 175);
       ctx.fillStyle = "#cbd5e1"; ctx.font = "600 22px Cairo, system-ui";
-      ctx.fillText(slide.s, textX, 224);
+      ctx.fillText(slide.s, tx, 224);
 
       slide.items.forEach((item, i) => {
         const itemDelay = Math.max(0, Math.min(1, (localP - i * 0.18) * 2.2));
-        const shift = (1 - itemDelay) * (ar ? -40 : 40);
-        const cy = 272 + i * 102;
+        const shift = (1 - itemDelay) * (ar ? -36 : 36);
+        const cy = 276 + i * 106;
         ctx.save();
-        ctx.globalAlpha = 0.25 + itemDelay * 0.75;
-        ctx.fillStyle = "rgba(10, 22, 46, 0.92)";
+        ctx.globalAlpha = 0.28 + itemDelay * 0.72;
+        ctx.fillStyle = "rgba(10, 22, 46, 0.94)";
         ctx.strokeStyle = i === (Math.floor(t * 1.4) % 3) ? "#fbbf24" : (accent + "66");
         ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.roundRect(rx + shift, cy, rw, 80, 18); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(rx + shift, cy, rw, 82, 18); ctx.fill(); ctx.stroke();
 
         const bx = ar ? (rx + rw - 44 + shift) : (rx + 44 + shift);
         ctx.fillStyle = accent;
-        ctx.beginPath(); ctx.arc(bx, cy + 40, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, cy + 41, 22, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = "#04101a"; ctx.font = "900 20px system-ui"; ctx.textAlign = "center";
-        ctx.fillText(String(i + 1), bx, cy + 47);
+        ctx.fillText(String(i + 1), bx, cy + 48);
 
-        ctx.fillStyle = "#f8fafc"; ctx.font = "800 23px Cairo, system-ui";
+        ctx.fillStyle = "#f8fafc"; ctx.font = "800 24px Cairo, system-ui";
         ctx.textAlign = ar ? "right" : "left";
-        ctx.fillText(item, ar ? (rx + rw - 82 + shift) : (rx + 82 + shift), cy + 48);
+        ctx.fillText(item, ar ? (rx + rw - 82 + shift) : (rx + 82 + shift), cy + 49);
         ctx.restore();
       });
 
-      document.getElementById("svmSub").textContent = slide.h + " — " + slide.s;
-      if (modal.classList.contains("open")) rafId = requestAnimationFrame(drawFrame);
+      const subEl = document.getElementById("sub-" + activeId);
+      if (subEl) subEl.textContent = slide.h + " — " + slide.s;
+
+      rafId = requestAnimationFrame(drawActiveCanvas);
     }
 
-    function openVideo(id) {
+    function activateCardVisual(id, startAudio) {
+      grid.querySelectorAll(".sv-card").forEach((c) => {
+        const cid = c.getAttribute("data-vid");
+        const isThis = cid === id;
+        c.classList.toggle("active-play", isThis);
+        const th = document.getElementById("thumb-" + cid);
+        const cv = document.getElementById("cvs-" + cid);
+        if (th) th.style.display = isThis ? "none" : "block";
+        if (cv) cv.style.display = isThis ? "block" : "none";
+      });
+      activeId = id;
       const v = VIDEOS.find((x) => x.id === id);
-      if (!v) return;
-      curVid = v;
-      const ar = isAr();
-      document.getElementById("svmTitle").textContent = ar ? v.arTitle : v.enTitle;
-      document.getElementById("svmFsBtn").innerHTML = ar ? "&#9974; شاشة كاملة" : "&#9974; Fullscreen";
-      modal.classList.add("open");
-      audio.src = v.audio;
-      audio.playbackRate = SPEEDS[speedIdx];
-      audio.play().catch(() => {});
-      document.getElementById("svmPlayBtn").innerHTML = ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
+      if (v && startAudio) {
+        audio.src = v.audio;
+        audio.playbackRate = SPEEDS[speedIdx];
+        audio.play().catch(() => {});
+        const pb = document.getElementById("pbtn-" + id);
+        if (pb) pb.innerHTML = isAr() ? "&#10074;&#10074; إيقاف" : "&#10074;&#10074; Pause";
+      }
       cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(drawFrame);
+      rafId = requestAnimationFrame(drawActiveCanvas);
     }
 
-    function closeVideo() {
-      modal.classList.remove("open");
-      audio.pause();
-      cancelAnimationFrame(rafId);
-      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    function togglePlay(id) {
+      if (activeId !== id) {
+        activateCardVisual(id, true);
+        return;
+      }
+      const pb = document.getElementById("pbtn-" + id);
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        if (pb) pb.innerHTML = isAr() ? "&#10074;&#10074; إيقاف" : "&#10074;&#10074; Pause";
+      } else {
+        audio.pause();
+        if (pb) pb.innerHTML = isAr() ? "&#9654; تشغيل" : "&#9654; Play";
+      }
     }
 
-    grid.addEventListener("click", (e) => { const card = e.target.closest("[data-open]"); if (card) openVideo(card.getAttribute("data-open")); });
-    document.getElementById("svmCloseBtn").addEventListener("click", closeVideo);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeVideo(); });
-    document.getElementById("svmPlayBtn").addEventListener("click", () => {
-      const ar = isAr();
-      if (audio.paused) { audio.play().catch(() => {}); document.getElementById("svmPlayBtn").innerHTML = ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause"; }
-      else { audio.pause(); document.getElementById("svmPlayBtn").innerHTML = ar ? "&#9654; تشغيل" : "&#9654; Play"; }
+    grid.addEventListener("click", (e) => {
+      const fsBtn = e.target.closest("[data-fs]");
+      if (fsBtn) {
+        const box = document.getElementById("fs-" + fsBtn.getAttribute("data-fs"));
+        if (!document.fullscreenElement) box?.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+        return;
+      }
+      const spdBtn = e.target.closest("[data-speed]");
+      if (spdBtn) {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        audio.playbackRate = SPEEDS[speedIdx];
+        grid.querySelectorAll("[data-speed]").forEach((b) => { b.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x"; });
+        return;
+      }
+      const seek = e.target.closest("[data-seek]");
+      if (seek && seek.getAttribute("data-seek") === activeId && isFinite(audio.duration) && audio.duration > 0) {
+        const r = seek.getBoundingClientRect();
+        audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
+        return;
+      }
+      const tog = e.target.closest("[data-toggle],[data-launch],[data-stage]");
+      if (tog) {
+        const id = tog.getAttribute("data-toggle") || tog.getAttribute("data-launch") || tog.getAttribute("data-stage");
+        togglePlay(id);
+      }
     });
-    document.getElementById("svmSpeedBtn").addEventListener("click", (e) => {
-      speedIdx = (speedIdx + 1) % SPEEDS.length;
-      audio.playbackRate = SPEEDS[speedIdx];
-      e.target.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
-    });
-    document.getElementById("svmFsBtn").addEventListener("click", () => {
-      const box = document.getElementById("svmFullscreenBox");
-      if (!document.fullscreenElement) box.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
-    });
-    document.getElementById("svmSeek").addEventListener("click", (e) => {
-      if (!isFinite(audio.duration) || audio.duration <= 0) return;
-      const r = e.currentTarget.getBoundingClientRect();
-      audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
-    });
+
     audio.addEventListener("timeupdate", () => {
-      if (!isFinite(audio.duration) || audio.duration <= 0) return;
-      document.getElementById("svmSeekFill").style.width = ((audio.currentTime / audio.duration) * 100).toFixed(1) + "%";
-      document.getElementById("svmTime").textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+      if (!activeId || !isFinite(audio.duration) || audio.duration <= 0) return;
+      const bar = document.getElementById("bar-" + activeId);
+      if (bar) bar.style.width = ((audio.currentTime / audio.duration) * 100).toFixed(1) + "%";
+      const tm = document.getElementById("time-" + activeId);
+      if (tm) tm.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
     });
+
     audio.addEventListener("ended", () => {
-      document.getElementById("svmPlayBtn").innerHTML = isAr() ? "&#8635; إعادة التشغيل" : "&#8635; Replay";
+      if (!activeId) return;
+      const pb = document.getElementById("pbtn-" + activeId);
+      if (pb) pb.innerHTML = isAr() ? "&#8635; إعادة" : "&#8635; Replay";
     });
 
     const obs = new MutationObserver(() => renderGrid());
@@ -752,6 +795,6 @@
     window.addEventListener("load", () => setTimeout(renderGrid, 60));
     renderGrid();
   })();
-  </script>
+</script>
 </body>
 </html>

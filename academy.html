@@ -2679,7 +2679,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     const lmsCtx = lmsCanvas ? lmsCanvas.getContext("2d") : null;
     const lmsAudio = new Audio();
     const LMS_SPEEDS = [1.0, 1.25, 1.5];
-    let activeCourse = LMS_COURSES[0], activeLessonIdx = 0, activePartIdx = 0, lmsSpeedIdx = 0, lmsRaf = null;
+    let activeCourse = LMS_COURSES[0], activeLessonIdx = 0, activePartIdx = 0, lmsSpeedIdx = 0, lmsAudioLang = 'ar', lmsRaf = null;
 
     function courseProgress(c) {
       const doneCount = c.lessons.filter((l) => lmsDone[l.id]).length;
@@ -2910,21 +2910,18 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       if (lmsAudio.paused) { lmsAudio.play().catch(() => {}); document.getElementById("lmsPlayBtn").innerHTML = "&#10074;&#10074; إيقاف مؤقت"; }
       else { lmsAudio.pause(); document.getElementById("lmsPlayBtn").innerHTML = "&#9654; تشغيل الدرس"; }
     });
-        document.getElementById("lmsAudioLangBtn")?.addEventListener("click", () => {
+            document.getElementById("lmsAudioLangBtn")?.addEventListener("click", () => {
       lmsAudioLang = (lmsAudioLang === "ar") ? "en" : "ar";
       const wasPlaying = !lmsAudio.paused;
       const ratio = (isFinite(lmsAudio.duration) && lmsAudio.duration > 0) ? (lmsAudio.currentTime / lmsAudio.duration) : 0;
-      loadPart(activePartIdx, false);
-      lmsAudio.onloadedmetadata = () => {
-        if (ratio > 0 && isFinite(lmsAudio.duration)) lmsAudio.currentTime = ratio * lmsAudio.duration;
-        lmsAudio.onloadedmetadata = null;
-        if (wasPlaying) {
-          lmsAudio.play().catch(() => {});
-          document.getElementById("lmsPlayBtn").innerHTML = "&#10074;&#10074; إيقاف مؤقت";
+      lmsAudio.addEventListener("loadedmetadata", () => {
+        if (ratio > 0 && isFinite(lmsAudio.duration)) {
+          try { lmsAudio.currentTime = ratio * lmsAudio.duration; } catch (_) {}
         }
-      };
+      }, { once: true });
+      loadPart(activePartIdx, wasPlaying);
     });
-    document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
+document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       lmsSpeedIdx = (lmsSpeedIdx + 1) % LMS_SPEEDS.length;
       lmsAudio.playbackRate = LMS_SPEEDS[lmsSpeedIdx];
       e.target.textContent = LMS_SPEEDS[lmsSpeedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";

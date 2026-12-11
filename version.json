@@ -1,25 +1,25 @@
 {
-    "appName": "Siyaj Cybersecurity Suite",
-    "packageName": "com.siyaj.security",
-    "versionName": "2.3.1+11",
-    "versionCode": 11,
-    "minSupportedCode": 1,
-    "releaseDate": "2026-12-10",
-    "sizeMb": "83.93 MB",
-    "minAndroid": "Android 8.0+",
-    "sha256": "0d819ce97dcd843f556b5499ddff9629948b5434b4b0b11ad241b00a19f35003",
-    "downloadUrl": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "releaseUrl": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "changelogEn": [
-        "Added AI Vision & file/image security analysis inside Siyaj AI",
-        "Full-screen login UI, Account Terms & permanent Delete Account support",
-        "VIP Siyaj IDs, fake-account auto-ban & live server status reports",
-        "Stability, security shields & Android compatibility improvements"
-    ],
-    "changelogAr": [
-        "إضافة فحص وتحليل الصور والملفات بالذكاء الاصطناعي داخل سياج AI",
-        "واجهة دخول بملء الشاشة مع بنود الاستخدام وخيار حذف الحساب نهائياً",
-        "تفعيل الآيديهات المميزة والحظر التلقائي وتقارير السيرفر الفورية",
-        "تحسينات شاملة في الأداء واستقرار دروع الحماية"
-    ]
+    "appName":  "Siyaj Cybersecurity Suite",
+    "packageName":  "com.siyaj.security",
+    "versionName":  "2.3.2",
+    "versionCode":  12,
+    "minSupportedCode":  1,
+    "releaseDate":  "2026-12-11",
+    "sizeMb":  "84.29 MB",
+    "minAndroid":  "Android 8.0+",
+    "sha256":  "24baec69bbcc042c78d652628fa0a1bb00494711eda2cd75569b8d59f5ac3636",
+    "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+    "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+    "changelogEn":  [
+                        "Fixed Full File Scanner performance and timeout handling on large devices",
+                        "New Profile Settings screen (Name, Phone, Password) \u0026 collapsible Settings menu",
+                        "Smooth auto-biometric lock option on login \u0026 improved Check for Updates feedback",
+                        "Android 14/15 foreground service compliance \u0026 prominent security disclosures"
+                    ],
+    "changelogAr":  [
+                        "إصلاح وتسريع محرك فحص الملفات الشامل ومنع تعليقه على الأجهزة ذات الملفات الكثيرة",
+                        "إضافة شاشة الملف الشخصي (الاسم، الهاتف، كلمة المرور) وتنظيم الإعدادات بأقسام قابلة للطي",
+                        "خيار تفعيل البصمة البيومترية بسلاسة عند الدخول وتفعيل زر التحقق من التحديثات الفوري",
+                        "تحسين التوافق مع أندرويد 14/15 ونوافذ الإفصاح الأمنية وصياغة واجهة احترافية"
+                    ]
 }

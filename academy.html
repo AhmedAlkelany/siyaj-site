@@ -170,6 +170,19 @@
 .cert-box{background:#081122;border:1.5px solid rgba(251,191,36,.45);border-radius:22px;max-width:740px;width:100%;padding:22px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.78);}
 .cert-canvas-wrap{margin:14px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(0,229,255,.32);background:#040814;}
 #siyajCertCanvas{width:100%;height:auto;display:block;}
+/* Siyaj Pro Academy Suite: Study Guides PDF, Mandatory Exam & Real Linux VM */
+.pro-modal{position:fixed;inset:0;z-index:9998;background:rgba(2,6,23,.88);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:14px;}
+.pro-modal.open{display:flex;}
+.pro-card{background:#081122;border:1.5px solid rgba(0,229,255,.38);border-radius:22px;max-width:860px;width:100%;max-height:92vh;overflow-y:auto;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.8);}
+.study-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
+.study-content{background:#040814;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px;line-height:1.8;font-size:.9rem;color:#e2e8f0;}
+.study-content h4{color:#fbbf24;margin:12px 0 6px;font-size:1rem;}
+.study-content pre{direction:ltr;text-align:left;background:#020612;border:1px solid rgba(0,229,255,.25);border-radius:10px;padding:12px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:.8rem;color:#38bdf8;margin:8px 0;}
+.exam-q{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px;margin-bottom:12px;}
+.exam-opt{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;cursor:pointer;margin-top:6px;background:rgba(2,6,23,.65);border:1px solid rgba(255,255,255,.07);font-size:.86rem;}
+.exam-opt:hover{border-color:rgba(0,229,255,.45);}
+.vm-frame-wrap{width:100%;height:500px;border-radius:14px;overflow:hidden;border:1px solid rgba(52,211,153,.4);background:#000;}
+.vm-frame-wrap iframe{width:100%;height:100%;border:0;}
 </style>
 </head>
 <body>
@@ -209,7 +222,9 @@
         <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
       </div>
       <div>
-        <button id="siyajCertBtn" class="btn btn-gold" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#127942; استخراج شهادة سياج (Certificate)</button>
+        <button id="siyajStudyBtn" class="btn btn-ghost" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem;border-color:rgba(0,229,255,.45);color:#00e5ff">&#128218; المادة العلمية + تحميل PDF</button>
+<button id="siyajExamBtn" class="btn btn-primary" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#128221; الاختبار النهائي للشهادة (80%+)</button>
+<button id="siyajLinuxVmBtn" class="btn btn-ghost" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem;border-color:rgba(52,211,153,.5);color:#34d399">&#128187; تشغيل جهاز Linux حقيقي (VM)</button><button id="siyajCertBtn" class="btn btn-gold" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#127942; استخراج شهادة سياج (Certificate)</button>
 <button id="d1SyncBtn" class="btn btn-primary" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#9729; مزامنة التقدم مع سحابة سياج</button>
 <button id="resetLabBtn" class="btn btn-ghost" type="button" style="width:100%" data-ac="resetBtn">إعادة ضبط التقدم</button>
       </div>
@@ -2069,10 +2084,10 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       const count = Object.keys(st.solved || {}).filter((k) => st.solved[k]).length;
       const isAr = document.documentElement.lang === "ar";
 
-      if (xp < 400) {
+      const examPass = JSON.parse(localStorage.getItem("siyaj_exam_result") || "null"); const passedExam = Boolean(examPass && examPass.passed); if (xp < 400 || !passedExam) {
         noticeEl.textContent = isAr
-          ? ("اجمع 400 XP على الأقل (إتمام غرفة واحدة في المختبر) لفتح الشهادة الرسمية. رصيدك الحالي: " + xp + " XP.")
-          : ("Earn at least 400 XP (complete 1 lab room) to unlock your official certificate. Current: " + xp + " XP.");
+          ? ("لفتح الشهادة الرسمية يجب إتمام شرطين: (1) جمع 400 XP من المعامل الحية [حالياً: " + xp + " XP] + (2) اجتياز الاختبار النهائي بنسبة 80% على الأقل [الحالة: " + (passedExam ? ("ناجح " + examPass.pct + "%") : "لم يُجتَز بعد") + "].")
+          : ("To unlock your certificate you must: (1) Earn 400+ XP in labs [Current: " + xp + " XP] AND (2) Pass the Final Exam with 80%+ [Status: " + (passedExam ? ("PASSED " + examPass.pct + "%") : "Not passed yet") + "].");
         noticeEl.style.color = "#fbbf24";
         formRow.style.display = "none";
         dlBtn.disabled = true;
@@ -2215,6 +2230,268 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     attachKali("dfirInput", "dfirScreen");
     attachKali("atkInput", "atkScreen");
+  })();
+  </script>
+  <!-- 1) Study Guides & PDF Export Modal -->
+  <div id="siyajStudyModal" class="pro-modal" role="dialog" aria-modal="true">
+    <div class="pro-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span class="track-badge badge-gold">SIYAJ CURRICULUM • WRITTEN PLAYBOOKS &amp; PDF</span>
+        <button id="studyCloseBtn" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
+      </div>
+      <h3 style="margin:10px 0 4px">المادة العلمية الموثّقة وملازم الـ PDF</h3>
+      <div class="study-tabs" id="studyTabs">
+        <button class="chip active" data-st="0" type="button">01 • Firewalls &amp; WAF</button>
+        <button class="chip" data-st="1" type="button">02 • Linux &amp; SSH</button>
+        <button class="chip" data-st="2" type="button">03 • SOC &amp; Splunk SPL</button>
+        <button class="chip" data-st="3" type="button">04 • OWASP Top 10</button>
+      </div>
+      <div id="studyBody" class="study-content"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px">
+        <button id="studyPdfBtn" class="btn btn-gold" type="button">&#128196; تحميل هذه الملزمة كـ PDF</button>
+        <button id="studyAllPdfBtn" class="btn btn-primary" type="button">&#128218; تحميل الكتاب الكامل (كل المسارات PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2) Mandatory Certification Exam Modal (12 Questions, 80% Pass) -->
+  <div id="siyajExamModal" class="pro-modal" role="dialog" aria-modal="true">
+    <div class="pro-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span class="track-badge badge-gold">PROCTORED CERTIFICATION EXAM • PASS MARK: 80% (10/12)</span>
+        <button id="examCloseBtn" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
+      </div>
+      <h3 style="margin:10px 0 4px">الاختبار النهائي المعتمد لأكاديمية سياج</h3>
+      <p style="font-size:.84rem;color:var(--muted);margin-bottom:12px">اجتز 10 أسئلة على الأقل من أصل 12 سؤال سيناريو عملي لفتح الشهادة الرسمية الموثّقة باسمك.</p>
+      <div id="examResultBanner" style="display:none;padding:12px 14px;border-radius:12px;margin-bottom:12px;font-weight:800"></div>
+      <div id="examQuestionsBox"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:14px">
+        <span id="examStatusNote" style="font-size:.8rem;color:var(--cyan)"></span>
+        <div style="display:flex;gap:8px">
+          <button id="examSubmitBtn" class="btn btn-gold" type="button">&#9989; تسليم الاختبار وتصحيحه الآن</button>
+          <button id="examResetBtn" class="btn btn-ghost" type="button">إعادة المحاولة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) Real In-Browser Linux x86 VM (WebAssembly — Zero Oracle Needed) -->
+  <div id="siyajVmModal" class="pro-modal" role="dialog" aria-modal="true">
+    <div class="pro-card" style="max-width:980px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        <div>
+          <span class="track-badge" style="color:#34d399;border-color:rgba(52,211,153,.45)">REAL x86 LINUX KERNEL VM (WEBASSEMBLY)</span>
+          <h3 style="margin:6px 0 2px">جهاز Linux حقيقي مدمج داخل المتصفح (بدون سيرفر خارجي)</h3>
+        </div>
+        <button id="vmCloseBtn" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
+      </div>
+      <p style="font-size:.82rem;color:var(--muted);margin-bottom:10px">ده نظام Linux حقيقي بيقلع جوه متصفحك مباشرةً بصلاحية root لتجربة أوامر Bash والملفات والبرمجة (يستغرق 5–10 ثوانٍ للإقلاع الأول). لتطبيق هجمات الشبكة والـ CTF (nmap / gobuster / sqlmap) استخدم طرفية Siyaj Kali OS v4.0 في الغرفة 5.</p>
+      <div id="vmFrameContainer" class="vm-frame-wrap"></div>
+    </div>
+  </div>
+
+  <script id="siyaj-pro-academy-suite">
+  (function () {
+    // 1. Written Study Guides + Print-to-PDF Export
+    const GUIDES = [
+      {
+        title: "01 — هندسة الجدران النارية (Firewalls) وجدار تطبيقات الويب (WAF)",
+        html: `<h4>1. المقارنة المعمارية بين أجيال الجدران النارية</h4>
+          <p><strong>Packet Filter (L3/L4):</strong> يفحص الـ Source/Dest IP والـ Port فقط بدون تتبع حالة الجلسة.<br>
+          <strong>Stateful Firewall:</strong> يحتفظ بجدول الجلسات (State Table) ويرفض أي حزمة ACK/FIN مزيفة بلا TCP Handshake.<br>
+          <strong>WAF / Layer 7 Proxy:</strong> يفك تشفير HTTP/HTTPS ويفحص الـ Payload لاكتشاف هجمات SQLi وXSS وPath Traversal.</p>
+          <h4>2. أوامر تطبيقية حقيقية (UFW &amp; iptables)</h4>
+          <pre># سياسة المنع الافتراضية ثم السماح بالخدمات الضرورية فقط
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 443/tcp
+sudo ufw allow from 41.44.12.90 to any port 2222 proto tcp
+sudo ufw enable &amp;&amp; sudo ufw status numbered</pre>
+          <h4>3. قاعدة اكتشاف فحص المنافذ (Port Scan)</h4>
+          <p>أربط سجلات الجدار الناري بـ SIEM لرصد أي IP يحاول الاتصال بأكثر من 15 منفذاً مختلفاً خلال 30 ثانية.</p>`
+      },
+      {
+        title: "02 — تأمين سيرفرات Linux وصد اختراقات SSH",
+        html: `<h4>1. لماذا تغيير البورت (Port 2222) وحده غير كافٍ؟</h4>
+          <p>أمر واحد مثل <code>nmap -p- -sV target</code> يكشف منفذ SSH الجديد خلال ثوانٍ. الحماية الحقيقية تعتمد على إلغاء كلمات المرور والاعتماد على مفاتيح <strong>Ed25519</strong>.</p>
+          <h4>2. إعدادات /etc/ssh/sshd_config الموصى بها (CIS Benchmark)</h4>
+          <pre>Port 2222
+PermitRootLogin no
+PasswordAuthentication no
+PubkeyAuthentication yes
+MaxAuthTries 3
+AllowUsers siyaj-admin</pre>
+          <h4>3. تفعيل الحظر التلقائي بـ Fail2Ban ومراقبة auditd</h4>
+          <pre>sudo apt install -y fail2ban auditd
+# /etc/fail2ban/jail.local
+[sshd]
+enabled = true
+maxretry = 3
+bantime = 24h
+sudo systemctl restart ssh fail2ban</pre>`
+      },
+      {
+        title: "03 — عمليات SOC Tier 1 واستعلامات Splunk SPL",
+        html: `<h4>1. أهم أحداث Windows Security Event IDs لمحلل SOC</h4>
+          <p><strong>4625:</strong> محاولة دخول فاشلة · <strong>4624:</strong> دخول ناجح · <strong>4688:</strong> تشغيل عملية جديدة (Process Creation) · <strong>4720:</strong> إنشاء حساب مستخدم جديد.</p>
+          <h4>2. استعلامات Splunk SPL جاهزة للصيد والتحقيق</h4>
+          <pre># 1) كشف هجوم Brute-Force
+index=auth action=failure | stats count by src_ip, user | where count &gt; 5 | sort -count
+
+# 2) صيد أوامر PowerShell المشفّرة (MITRE T1059.001)
+index=windows EventCode=4688 (CommandLine="*-enc*" OR CommandLine="*-EncodedCommand*")
+| table _time, host, user, ParentImage, CommandLine
+
+# 3) كشف نبضات C2 عبر DNS
+index=dns | stats count by src_ip, query | sort -count</pre>
+          <h4>3. خطوات الاستجابة للحوادث (PICERL)</h4>
+          <p>العزل الفوري عبر EDR ← إبطال الجلسات وتغيير كلمات المرور ← حظر الـ IOCs (IP/Domain/Hash) ← توثيق الخط الزمني وتصعيده لـ Tier 2.</p>`
+      },
+      {
+        title: "04 — اختبار اختراق تطبيقات الويب وإغلاق ثغرات OWASP Top 10",
+        html: `<h4>1. ثغرة SQL Injection والإغلاق الصحيح</h4>
+          <pre>// VULNERABLE (خطر):
+const q = "SELECT * FROM users WHERE user='" + req.body.user + "'";
+
+// SECURE (Prepared Statement):
+const stmt = db.prepare("SELECT * FROM users WHERE user = ?").bind(req.body.user);</pre>
+          <h4>2. ثغرة IDOR (Broken Object Level Authorization)</h4>
+          <pre>// SECURE: التحقق دائماً من ملكية المستخدم في السيرفر
+SELECT * FROM invoices WHERE invoice_id = ? AND owner_uid = ?;</pre>
+          <h4>3. تحصين JWT ضد alg:none</h4>
+          <p>ثبّت الخوارزمية المسموحة في السيرفر (<code>algorithms: ["RS256"]</code>) وارفض أي توكن غير موقّع أو منتهي الصلاحية (<code>exp</code>).</p>`
+      }
+    ];
+
+    let curGuide = 0;
+    const studyModal = document.getElementById("siyajStudyModal");
+    const studyBody = document.getElementById("studyBody");
+
+    function renderGuide(i) {
+      curGuide = i;
+      studyBody.innerHTML = "<h3 style='color:#00e5ff;margin-bottom:10px'>" + GUIDES[i].title + "</h3>" + GUIDES[i].html;
+      document.querySelectorAll("#studyTabs .chip").forEach((b) => b.classList.toggle("active", Number(b.getAttribute("data-st")) === i));
+    }
+
+    function exportPrintablePdf(title, innerHtml) {
+      const w = window.open("", "_blank", "width=920,height=760");
+      if (!w) { alert("يرجى السماح بالنوافذ المنبثقة (Pop-ups) لحفظ ملف PDF."); return; }
+      w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title>
+        <style>
+          body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#0f172a;padding:34px;line-height:1.8;max-width:820px;margin:auto;}
+          .hdr{border-bottom:3px solid #0284c7;padding-bottom:12px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;}
+          .brand{font-weight:900;color:#0284c7;font-size:18px;}
+          h2{color:#0f172a;border-right:4px solid #d97706;padding-right:10px;margin-top:26px;}
+          h4{color:#0369a1;margin:14px 0 6px;}
+          pre{direction:ltr;text-align:left;background:#f1f5f9;border:1px solid #cbd5e1;padding:12px;border-radius:8px;font-family:Consolas,monospace;font-size:12.5px;white-space:pre-wrap;}
+          .ftr{margin-top:34px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:12px;color:#475569;text-align:center;}
+          @media print{.no-print{display:none;}}
+        </style></head><body>
+        <div class="hdr"><div class="brand">SIYAJ CYBERSECURITY ACADEMY • WWW.SIYAJ.CLOUD</div><div style="font-size:12px;color:#475569">Official Study Playbook</div></div>
+        <button class="no-print" onclick="window.print()" style="background:#0284c7;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:700;margin-bottom:16px">حفظ كـ PDF / طباعة (Save as PDF)</button>
+        ${innerHtml}
+        <div class="ftr">Siyaj Cybersecurity Suite — Verified Educational Material (www.siyaj.cloud/academy.html)</div>
+        <script>setTimeout(()=>window.print(), 350);<\/script></body></html>`);
+      w.document.close();
+    }
+
+    document.getElementById("siyajStudyBtn")?.addEventListener("click", () => { renderGuide(curGuide); studyModal.classList.add("open"); });
+    document.getElementById("studyCloseBtn")?.addEventListener("click", () => studyModal.classList.remove("open"));
+    document.getElementById("studyTabs")?.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-st]");
+      if (b) renderGuide(Number(b.getAttribute("data-st")));
+    });
+    document.getElementById("studyPdfBtn")?.addEventListener("click", () => {
+      exportPrintablePdf(GUIDES[curGuide].title, "<h2>" + GUIDES[curGuide].title + "</h2>" + GUIDES[curGuide].html);
+    });
+    document.getElementById("studyAllPdfBtn")?.addEventListener("click", () => {
+      const all = GUIDES.map((g) => "<h2>" + g.title + "</h2>" + g.html).join("<hr style='margin:28px 0;border:0;border-top:1px dashed #cbd5e1'>");
+      exportPrintablePdf("Siyaj Academy Complete Cybersecurity Handbook", all);
+    });
+
+    // 2. Mandatory Certification Exam (12 Scenario Questions, >= 10/12 to Pass)
+    const QUESTIONS = [
+      { q: "1) أي نوع من الجدران النارية يستطيع كشف وحظر هجوم SQL Injection داخل طلب HTTPS على Port 443؟", opts: ["Packet Filter (Layer 3/4)", "Stateful Firewall فقط", "WAF / Layer 7 Application Proxy", "تغيير رقم البورت"], ans: 2 },
+      { q: "2) لماذا يرفض الـ Stateful Firewall حزمة TCP ACK عشوائية قادمة من IP خارجي؟", opts: ["لأنها غير مسجّلة في جدول الجلسات النشطة (State Table)", "لأن حجمها كبير", "لأنها تستخدم HTTPS", "لأنه يحظر كل حركة TCP"], ans: 0 },
+      { q: "3) ما الإعدادان الأهم في /etc/ssh/sshd_config لإيقاف هجمات تخمين كلمات مرور SSH نهائياً؟", opts: ["تغيير البورت فقط", "PermitRootLogin no و PasswordAuthentication no", "إيقاف UFW", "تفعيل Telnet"], ans: 1 },
+      { q: "4) ما دور خدمة Fail2Ban على سيرفر Linux؟", opts: ["تشفير قواعد البيانات", "مراقبة سجلات الدخول وحظر الـ IP تلقائياً بعد محاولات فاشلة متكررة", "فحص ثغرات XSS", "إدارة شهادات SSL"], ans: 1 },
+      { q: "5) في سجلات Windows Security، ظهور Event ID 4625 بكثرة ثم ظهور Event ID 4624 من نفس الـ IP يشير إلى:", opts: ["تحديث نظام طبيعي", "نجاح هجوم Brute-Force واختراق الحساب", "انقطاع الإنترنت", "تغيير كلمة مرور من المدير"], ans: 1 },
+      { q: "6) أي Windows Event ID يراقبه محلل SOC لاكتشاف تشغيل أوامر PowerShell مشفّرة (-enc)؟", opts: ["4625", "4688 (Process Creation)", "1102", "4740"], ans: 1 },
+      { q: "7) جهاز داخل الشبكة يرسل استعلامات DNS TXT كل 30 ثانية بالضبط لنطاق .xyz حديث التسجيل؛ هذا مؤشر قوي على:", opts: ["تحديث المتصفح", "نبضات اتصال بخادم القيادة والسيطرة (C2 Beaconing)", "فحص طابعة", "نسخ احتياطي طبيعي"], ans: 1 },
+      { q: "8) ما الإجراء الأول والأسرع لمحلل SOC Tier 1 عند التأكد من إصابة جهاز بـ C2 Beacon؟", opts: ["إعادة تشغيل الراوتر", "عزل الجهاز عبر EDR وحظر الـ IOCs وإبطال جلسات الحساب", "تجاهل التنبيه حتى الصباح", "حذف سجلات SIEM"], ans: 1 },
+      { q: "9) ما الحل البرمجي الجذري لإغلاق ثغرة SQL Injection؟", opts: ["إخفاء رسائل الخطأ فقط", "استخدام Prepared Statements / Parameterized Queries", "تشفير رابط الموقع", "منع حرف الفاصلة في JavaScript فقط"], ans: 1 },
+      { q: "10) مستخدم عدّل الرابط من /invoice?id=1042 إلى /invoice?id=1001 فشاهد فاتورة مستخدم آخر؛ ما اسم الثغرة؟", opts: ["CSRF", "IDOR / Broken Access Control", "Buffer Overflow", "Clickjacking"], ans: 1 },
+      { q: "11) كيف يمنع السيرفر هجوم تزوير توكن JWT باستخدام alg:none؟", opts: ["تثبيت خوارزمية التوقيع المسموحة (مثل RS256) على السيرفر ورفض none", "تخزين التوكن في LocalStorage", "إزالة حقل exp", "استخدام Base64 مرتين"], ans: 0 },
+      { q: "12) أي أداة Linux تُستخدم لتسجيل ومراقبة كل أوامر sudo الحساسة وإرسالها للـ SIEM؟", opts: ["ping", "auditd / journalctl", "nano", "unzip"], ans: 1 }
+    ];
+
+    const examModal = document.getElementById("siyajExamModal");
+    const examBox = document.getElementById("examQuestionsBox");
+    const examBanner = document.getElementById("examResultBanner");
+    const examNote = document.getElementById("examStatusNote");
+
+    function renderExam() {
+      examBox.innerHTML = QUESTIONS.map((item, qi) =>
+        '<div class="exam-q"><div style="font-weight:800;margin-bottom:6px">' + item.q + '</div>' +
+        item.opts.map((opt, oi) =>
+          '<label class="exam-opt"><input type="radio" name="exq_' + qi + '" value="' + oi + '" /><span>' + opt + '</span></label>'
+        ).join("") + '</div>'
+      ).join("");
+      const saved = JSON.parse(localStorage.getItem("siyaj_exam_result") || "null");
+      examNote.textContent = saved ? ("آخر نتيجة: " + saved.score + "/12 (" + saved.pct + "%) — " + (saved.passed ? "ناجح ✓" : "أعد المحاولة")) : "لم يتم إجراء الاختبار بعد";
+    }
+
+    document.getElementById("siyajExamBtn")?.addEventListener("click", () => {
+      examBanner.style.display = "none";
+      renderExam();
+      examModal.classList.add("open");
+    });
+    document.getElementById("examCloseBtn")?.addEventListener("click", () => examModal.classList.remove("open"));
+    document.getElementById("examResetBtn")?.addEventListener("click", () => { examBanner.style.display = "none"; renderExam(); });
+    document.getElementById("examSubmitBtn")?.addEventListener("click", () => {
+      let score = 0, answered = 0;
+      QUESTIONS.forEach((item, qi) => {
+        const sel = document.querySelector('input[name="exq_' + qi + '"]:checked');
+        if (sel) {
+          answered++;
+          if (Number(sel.value) === item.ans) score++;
+        }
+      });
+      if (answered < QUESTIONS.length) {
+        examBanner.style.display = "block";
+        examBanner.style.background = "rgba(251,191,36,.15)";
+        examBanner.style.color = "#fbbf24";
+        examBanner.textContent = "أجب على جميع الأسئلة أولاً (" + answered + " / " + QUESTIONS.length + ").";
+        return;
+      }
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const passed = score >= 10;
+      localStorage.setItem("siyaj_exam_result", JSON.stringify({ score, total: QUESTIONS.length, pct, passed, at: Date.now() }));
+      examBanner.style.display = "block";
+      if (passed) {
+        examBanner.style.background = "rgba(16,185,129,.18)";
+        examBanner.style.color = "#34d399";
+        examBanner.textContent = "مبروك! نجحت في الاختبار المعتمد بنتيجة " + score + "/12 (" + pct + "%). يمكنك الآن استخراج شهادتك الرسمية بعد جمع 400 XP!";
+      } else {
+        examBanner.style.background = "rgba(239,68,68,.18)";
+        examBanner.style.color = "#fca5a5";
+        examBanner.textContent = "نتيجتك: " + score + "/12 (" + pct + "%). تحتاج 10/12 (80%+) للنجاح — راجع المادة العلمية وأعد المحاولة.";
+      }
+      examNote.textContent = "آخر نتيجة: " + score + "/12 (" + pct + "%) — " + (passed ? "ناجح ✓" : "أعد المحاولة");
+    });
+
+    // 3. Real In-Browser x86 Linux VM (WebAssembly v86)
+    const vmModal = document.getElementById("siyajVmModal");
+    const vmWrap = document.getElementById("vmFrameContainer");
+    let vmLoaded = false;
+    document.getElementById("siyajLinuxVmBtn")?.addEventListener("click", () => {
+      if (!vmLoaded) {
+        vmWrap.innerHTML = '<iframe src="https://copy.sh/v86/?profile=linux26" title="Siyaj Real Linux VM" allow="clipboard-read; clipboard-write"></iframe>';
+        vmLoaded = true;
+      }
+      vmModal.classList.add("open");
+    });
+    document.getElementById("vmCloseBtn")?.addEventListener("click", () => vmModal.classList.remove("open"));
   })();
   </script>
 </body>

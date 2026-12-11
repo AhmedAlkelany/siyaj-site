@@ -261,7 +261,8 @@
           </div>
           <p data-i18n="vidSub">شروحات مرئية قصيرة لآلية عمل الدروع وسيناريوهات الـ Input / Output، مرتبطة مباشرة بالتطبيق والموقع.</p>
         </div>
-        <div class="video-grid" id="videoGrid"></div>
+        <div id="videoGrid" style="display:none" aria-hidden="true"></div>
+<div class="video-grid" id="siyajStudioVideoGrid"></div>
       </div>
     </section>
 
@@ -426,7 +427,7 @@
   </script>
   <script id="siyaj-video-hub">
   (function () {
-    const grid = document.getElementById("videoGrid");
+    const grid = document.getElementById("siyajStudioVideoGrid");
     if (!grid) return;
 
     const REELS = [

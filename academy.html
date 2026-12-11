@@ -212,6 +212,40 @@
 #vmFullscreenShell:fullscreen{background:#02050c;padding:14px;display:flex;flex-direction:column;height:100vh;}
 #vmFullscreenShell:fullscreen .vm-frame-wrap{flex:1;height:auto!important;}
 </style>
+  <style id="siyaj-v4-fix-css">
+    .lms-main{display:block!important;padding:20px!important;overflow-y:auto!important;background:#030816!important;}
+    .lms-view-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center;justify-content:space-between;}
+    .lms-player-wrap{width:100%!important;max-width:960px!important;margin:0 auto 16px!important;flex-shrink:0!important;background:#02050c;border:1.5px solid rgba(0,229,255,.4);border-radius:18px;overflow:hidden;box-shadow:0 18px 48px rgba(0,0,0,.6);}
+    .lms-stage{position:relative!important;width:100%!important;aspect-ratio:16/9!important;min-height:260px!important;max-height:540px!important;background:#02050c!important;overflow:hidden!important;}
+    #lmsCanvas{width:100%!important;height:100%!important;display:block!important;}
+    .lms-sub{position:static!important;transform:none!important;width:100%!important;border-radius:0!important;border:0!important;border-top:1px solid rgba(251,191,36,.35)!important;background:#050c1d!important;padding:12px 18px!important;font-size:.94rem!important;line-height:1.7!important;text-align:center!important;color:#f8fafc!important;}
+    .lms-quiz-box{max-width:960px;margin:0 auto;}
+    .lms-after-bar{display:none;max-width:960px;margin:0 auto;padding:14px 18px;border-radius:14px;background:rgba(16,185,129,.12);border:1.5px solid rgba(16,185,129,.45);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .lms-after-bar.show{display:flex;}
+
+    #siyajVmModal{padding:0!important;background:#02050c!important;}
+    #vmFullscreenShell{max-width:none!important;width:100vw!important;height:100vh!important;max-height:100vh!important;border-radius:0!important;border:0!important;padding:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:radial-gradient(circle at 50% 45%,#0b1d3a 0%,#050b18 65%,#02040a 100%)!important;}
+    .kali-top{height:38px;background:rgba(4,9,20,.95);border-bottom:1px solid rgba(0,229,255,.32);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-family:"JetBrains Mono",monospace;font-size:.76rem;color:#e2e8f0;flex-shrink:0;direction:ltr;}
+    .kali-top-grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .kali-chip{background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.35);color:#00e5ff;padding:3px 9px;border-radius:6px;cursor:pointer;font-size:.73rem;font-weight:700;}
+    .kali-chip:hover,.kali-chip.active{background:#00e5ff;color:#04101a;}
+    .kali-desktop{flex:1;position:relative;display:grid;grid-template-columns:88px 1fr;overflow:hidden;direction:ltr;}
+    .kali-dock{background:rgba(2,6,16,.78);border-right:1px solid rgba(255,255,255,.08);padding:12px 6px;display:flex;flex-direction:column;gap:12px;align-items:center;}
+    .kali-app-icon{width:72px;padding:8px 4px;border-radius:10px;background:transparent;border:1px solid transparent;color:#cbd5e1;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.66rem;text-align:center;}
+    .kali-app-icon:hover,.kali-app-icon.active{background:rgba(0,229,255,.14);border-color:rgba(0,229,255,.45);color:#fff;}
+    .kali-app-icon span.ico{font-size:1.35rem;}
+    .kali-canvas-area{padding:14px;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+    .kali-win{flex:1;background:rgba(5,10,20,.94);border:1.5px solid rgba(0,229,255,.42);border-radius:12px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.78);}
+    .kali-win.open{display:flex;}
+    .kali-win-bar{height:34px;background:#0a152a;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-family:"JetBrains Mono",monospace;font-size:.76rem;color:#38bdf8;}
+    .kali-dots{display:flex;gap:6px;}
+    .kali-dots i{width:10px;height:10px;border-radius:50%;display:inline-block;}
+    .kali-term-body{flex:1;padding:12px;overflow-y:auto;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.55;color:#e2e8f0;background:#03060e;}
+    .kali-term-input-row{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#060c1a;border-top:1px solid rgba(0,229,255,.25);}
+    .kali-term-input-row input{flex:1;background:transparent;border:0;outline:none;color:#00e5ff;font-family:"JetBrains Mono",monospace;font-size:.84rem;}
+    .kali-fm-grid{display:grid;grid-template-columns:220px 1fr;flex:1;overflow:hidden;}
+    @media(max-width:760px){.kali-desktop{grid-template-columns:64px 1fr;}.kali-fm-grid{grid-template-columns:1fr;}}
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -1934,10 +1968,10 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           const shortName = (activeUser.displayName || activeUser.email || "").split("@")[0].slice(0, 14);
           setBtnState("☁ متزامن: " + shortName + " (" + merged.xp + " XP)", "☁ Synced: " + shortName + " (" + merged.xp + " XP)", true);
         } else {
-          setBtnState("☁ حسابك متصل (محلي)", "☁ Connected (Local)", true);
+          setBtnState("☁ تم ربط حسابك (التقدم محفوظ)", "☁ Account Linked (Progress Saved)", true);
         }
       } catch (_) {
-        setBtnState("☁ متزامن محلياً", "☁ Synced Locally", true);
+        setBtnState("☁ التقدم محفوظ تلقائياً", "☁ Progress Auto-Saved", true);
       }
     });
 
@@ -2261,11 +2295,11 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
   })();
   </script>
 
-  <!-- 1) World-Class LMS Split-Pane Course Workspace (Mahara-Tech / Coursera Style) -->
+  <!-- 1) Clean LMS Split-Pane Course Workspace (Dedicated Video View + Separate Quiz View) -->
   <div id="siyajLmsModal" role="dialog" aria-modal="true">
     <div class="lms-topbar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="track-badge badge-gold" id="lmsCourseBadge">COURSE</span>
+        <span class="track-badge badge-gold" id="lmsCourseBadge">دورة تدريبية</span>
         <strong id="lmsCourseTitle" style="font-size:1rem;color:#fff"></strong>
       </div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -2276,47 +2310,73 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     <div class="lms-workspace">
       <aside class="lms-sidebar">
         <div>
-          <div style="display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:6px">
-            <span style="color:var(--muted)">تقدمك في الكورس</span>
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px">
+            <span style="color:var(--muted)">نسبة إنجاز الدورة</span>
             <strong id="lmsSidePct" style="color:#00e5ff">0%</strong>
           </div>
           <div class="lms-prog-track"><div id="lmsSideFill" class="lms-prog-fill" style="width:0%"></div></div>
         </div>
-        <div style="font-size:.76rem;color:var(--gold);font-weight:800;margin-top:6px">دروس ومقاطع الكورس</div>
+        <div style="font-size:.78rem;color:var(--gold);font-weight:800;margin-top:6px">دروس الدورة بالترتيب</div>
         <div id="lmsLessonList" style="display:flex;flex-direction:column;gap:8px"></div>
         <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px">
-          <button id="lmsOpenPdfBtn" class="btn btn-ghost" type="button" style="width:100%;font-size:.78rem">&#128218; ملزمة الكورس (PDF)</button>
+          <button id="lmsOpenPdfBtn" class="btn btn-ghost" type="button" style="width:100%;font-size:.78rem">&#128218; ملزمة الدورة (PDF)</button>
           <button id="lmsOpenExamBtn" class="btn btn-gold" type="button" style="width:100%;font-size:.78rem">&#128221; الاختبار النهائي للشهادة</button>
         </div>
       </aside>
+
       <div class="lms-main">
-        <div class="lms-player-wrap" id="lmsPlayerFsTarget">
-          <div class="lms-stage">
-            <canvas id="lmsCanvas" width="960" height="540"></canvas>
-            <div id="lmsSub" class="lms-sub"></div>
+        <div class="lms-view-tabs">
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="lmsTabVideo" class="btn btn-primary" type="button" style="padding:7px 16px;font-size:.82rem">&#127916; 1. مشاهدة فيديو الدرس</button>
+            <button id="lmsTabQuiz" class="btn btn-ghost" type="button" style="padding:7px 16px;font-size:.82rem">&#128221; 2. اختبار اجتياز الدرس</button>
           </div>
-          <div style="padding:12px 14px;background:#040916;display:flex;flex-direction:column;gap:10px">
-            <div class="svm-seek" id="lmsSeek"><div class="svm-seek-fill" id="lmsSeekFill"></div></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-              <div style="display:flex;gap:8px;align-items:center">
-                <button id="lmsPlayBtn" class="btn btn-primary" type="button" style="padding:7px 16px;font-size:.82rem">&#9654; تشغيل الدرس</button>
-                <button id="lmsSpeedBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">1.0x</button>
-              </div>
-              <span id="lmsTimeTxt" style="font-family:monospace;font-size:.8rem;color:#94a3b8">Part 1/2</span>
+          <span id="lmsLessonLabel" style="font-size:.84rem;font-weight:800;color:#fbbf24"></span>
+        </div>
+
+        <!-- VIEW 1: DEDICATED 16:9 VIDEO PLAYER ONLY -->
+        <div id="lmsVideoView">
+          <div class="lms-player-wrap" id="lmsPlayerFsTarget">
+            <div class="lms-stage">
+              <canvas id="lmsCanvas" width="1280" height="720"></canvas>
             </div>
+            <div id="lmsSub" class="lms-sub"></div>
+            <div style="padding:12px 16px;background:#040916;display:flex;flex-direction:column;gap:10px">
+              <div class="svm-seek" id="lmsSeek"><div class="svm-seek-fill" id="lmsSeekFill"></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <button id="lmsPlayBtn" class="btn btn-primary" type="button" style="padding:7px 16px;font-size:.82rem">&#9654; تشغيل الدرس</button>
+                  <button id="lmsPartPrevBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">المشهد السابق</button>
+                  <button id="lmsPartNextBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">المشهد التالي</button>
+                  <button id="lmsSpeedBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">1.0x</button>
+                </div>
+                <span id="lmsTimeTxt" style="font-family:monospace;font-size:.82rem;color:#94a3b8">المشهد 1 / 2</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="lmsAfterVideoBar" class="lms-after-bar">
+            <div>
+              <strong style="color:#34d399;font-size:.92rem">&#9989; أنهيت مشاهدة فيديو هذا الدرس!</strong>
+              <p style="font-size:.8rem;color:#cbd5e1;margin-top:2px">الخطوة التالية: أجب على سؤالي الاختبار القصير لتثبيت المعلومة وفتح الدرس التالي.</p>
+            </div>
+            <button id="lmsGoQuizBtn" class="btn btn-gold" type="button">ابدأ اختبار الدرس الآن &#8592;</button>
           </div>
         </div>
 
-        <div class="lms-quiz-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-            <span class="track-badge badge-gold">LESSON CHECKPOINT QUIZ • اختبار اجتياز الدرس</span>
-            <span id="lmsQuizState" style="font-size:.8rem;font-weight:800;color:#00e5ff"></span>
-          </div>
-          <p style="font-size:.84rem;color:var(--muted);margin-bottom:12px">أجب على سؤالي هذا الدرس بنجاح لإتمامه والانتقال تلقائياً للفيديو التالي:</p>
-          <div id="lmsQuizQuestions"></div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-            <button id="lmsCheckQuizBtn" class="btn btn-gold" type="button">&#9989; تصحيح اختبار الدرس وفتح التالي</button>
-            <button id="lmsNextLessonBtn" class="btn btn-primary" type="button" style="display:none">&#8592; الانتقال للفيديو التالي</button>
+        <!-- VIEW 2: DEDICATED LESSON QUIZ ONLY -->
+        <div id="lmsQuizView" style="display:none">
+          <div class="lms-quiz-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+              <span class="track-badge badge-gold">اختبار اجتياز الدرس (Checkpoint Quiz)</span>
+              <span id="lmsQuizState" style="font-size:.82rem;font-weight:800;color:#00e5ff"></span>
+            </div>
+            <p style="font-size:.86rem;color:var(--muted);margin-bottom:14px">أجب على السؤالين التاليين بشكل صحيح لإتمام الدرس وفتح الفيديو التالي تلقائياً:</p>
+            <div id="lmsQuizQuestions"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+              <button id="lmsCheckQuizBtn" class="btn btn-gold" type="button">&#9989; تصحيح الاختبار</button>
+              <button id="lmsBackToVideoBtn" class="btn btn-ghost" type="button">&#127916; العودة للفيديو</button>
+              <button id="lmsNextLessonBtn" class="btn btn-primary" type="button" style="display:none">الانتقال للدرس التالي &#8592;</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2327,7 +2387,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
   <div id="siyajStudyModal" class="pro-modal" role="dialog" aria-modal="true">
     <div class="pro-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <span class="track-badge badge-gold">SIYAJ CURRICULUM • WRITTEN PLAYBOOKS &amp; PDF</span>
+        <span class="track-badge badge-gold">SIYAJ CURRICULUM • PLAYBOOKS &amp; PDF</span>
         <button id="studyCloseBtn" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
       </div>
       <h3 style="margin:10px 0 4px">المادة العلمية الموثّقة وملازم الـ PDF</h3>
@@ -2340,7 +2400,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       <div id="studyBody" class="study-content"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px">
         <button id="studyPdfBtn" class="btn btn-gold" type="button">&#128196; تحميل هذه الملزمة كـ PDF</button>
-        <button id="studyAllPdfBtn" class="btn btn-primary" type="button">&#128218; تحميل الكتاب الكامل (كل المسارات PDF)</button>
+        <button id="studyAllPdfBtn" class="btn btn-primary" type="button">&#128218; تحميل الكتاب الشامل (PDF)</button>
       </div>
     </div>
   </div>
@@ -2349,210 +2409,258 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
   <div id="siyajExamModal" class="pro-modal" role="dialog" aria-modal="true">
     <div class="pro-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="track-badge badge-gold">PROCTORED EXAM • 15 SCENARIOS • PASS: 80% (12/15)</span>
+        <span class="track-badge badge-gold">الاختبار النهائي المعتمد • 15 سيناريو • النجاح من 80%</span>
         <div style="display:flex;gap:10px;align-items:center">
           <span id="examTimerBadge" style="font-family:monospace;font-size:.9rem;font-weight:900;color:#fbbf24;background:rgba(251,191,36,.12);padding:4px 10px;border-radius:8px;border:1px solid rgba(251,191,36,.4)">15:00</span>
           <button id="examCloseBtn" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
         </div>
       </div>
-      <h3 style="margin:10px 0 4px">الاختبار النهائي المعتمد لأكاديمية سياج</h3>
-      <p style="font-size:.84rem;color:var(--muted);margin-bottom:12px">اختبار سيناريوهات حقيقية بمؤقّت 15 دقيقة. اجتز 12 سؤالاً على الأقل من 15 لفتح الشهادة الرسمية.</p>
+      <h3 style="margin:10px 0 4px">الاختبار النهائي المعتمد لاستخراج شهادة سياج</h3>
+      <p style="font-size:.84rem;color:var(--muted);margin-bottom:12px">اجتز 12 سؤالاً على الأقل من أصل 15 سؤال سيناريو عملي خلال 15 دقيقة لفتح شهادتك الرسمية.</p>
       <div id="examResultBanner" style="display:none;padding:12px 14px;border-radius:12px;margin-bottom:12px;font-weight:800"></div>
       <div id="examQuestionsBox"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:14px">
         <span id="examStatusNote" style="font-size:.8rem;color:var(--cyan)"></span>
         <div style="display:flex;gap:8px">
-          <button id="examSubmitBtn" class="btn btn-gold" type="button">&#9989; تسليم الاختبار وتصحيحه الآن</button>
+          <button id="examSubmitBtn" class="btn btn-gold" type="button">&#9989; تسليم الاختبار وتصحيحه</button>
           <button id="examResetBtn" class="btn btn-ghost" type="button">محاولة جديدة</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- 4) Real Fullscreen Linux x86 VM Console -->
+  <!-- 4) Fullscreen Siyaj Kali Linux Desktop Workspace -->
   <div id="siyajVmModal" class="pro-modal" role="dialog" aria-modal="true">
-    <div class="pro-card" id="vmFullscreenShell" style="max-width:1080px;padding:16px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap">
-        <div>
-          <span class="track-badge" style="color:#34d399;border-color:rgba(52,211,153,.45)">SIYAJ LINUX VIRTUAL MACHINE • REAL x86 KERNEL</span>
-          <h3 style="margin:6px 0 2px;font-size:1.1rem">جهاز Linux الحقيقي (Virtual Machine) — قابل للتكبير لشاشة كاملة</h3>
+    <div id="vmFullscreenShell">
+      <div class="kali-top">
+        <div class="kali-top-grp">
+          <strong style="color:#00e5ff">&#128009; Kali Linux • Siyaj Lab OS</strong>
+          <button class="kali-chip active" data-kapp="term" type="button">Terminal</button>
+          <button class="kali-chip" data-kapp="files" type="button">File Manager</button>
+          <button class="kali-chip" data-kapp="kernel" type="button">Real x86 Kernel</button>
+          <button class="kali-chip" data-kapp="cloud" type="button">Oracle Cloud VNC</button>
         </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button id="vmTrueFsBtn" class="btn btn-primary" type="button" style="padding:6px 12px;font-size:.78rem">&#9974; شاشة كاملة (Fullscreen)</button>
-          <button id="vmReloadBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.78rem">&#8635; إعادة الإقلاع</button>
-          <button id="vmCloseBtn" class="btn btn-ghost" type="button" style="padding:6px 11px">&times;</button>
+        <div class="kali-top-grp">
+          <span style="color:#34d399">eth0: 10.10.14.99</span>
+          <span id="kaliClock">00:00</span>
+          <button id="vmTrueFsBtn" class="kali-chip" type="button">&#9974; Fullscreen</button>
+          <button id="vmCloseBtn" class="kali-chip" style="border-color:#ef4444;color:#fca5a5" type="button">&#10005; Exit</button>
         </div>
       </div>
-      <div class="vm-console-bar">
-        <span style="font-family:monospace;font-size:.78rem;color:#34d399">&#9679; root@siyaj-linux-vm:~# [WebAssembly x86_64 Engine]</span>
-        <span style="font-size:.74rem;color:#94a3b8">اضغط داخل الشاشة السوداء واكتب أوامر Linux الحقيقية (ls, uname -a, cat /etc/passwd, vi, sh)</span>
+      <div class="kali-desktop">
+        <div class="kali-dock">
+          <button class="kali-app-icon active" data-kapp="term" type="button"><span class="ico">&#128187;</span><span>Terminal</span></button>
+          <button class="kali-app-icon" data-kapp="files" type="button"><span class="ico">&#128193;</span><span>Files</span></button>
+          <button class="kali-app-icon" data-kapp="kernel" type="button"><span class="ico">&#128039;</span><span>Real VM</span></button>
+          <button class="kali-app-icon" data-kapp="cloud" type="button"><span class="ico">&#9729;</span><span>Oracle VNC</span></button>
+        </div>
+        <div class="kali-canvas-area">
+          <div id="kWin-term" class="kali-win open">
+            <div class="kali-win-bar">
+              <span>root@siyaj-kali: ~ (zsh)</span>
+              <div class="kali-dots"><i style="background:#ef4444"></i><i style="background:#fbbf24"></i><i style="background:#10b981"></i></div>
+            </div>
+            <div id="kaliDesktopTermOut" class="kali-term-body"></div>
+            <div class="kali-term-input-row">
+              <span id="kaliPromptLbl" style="color:#34d399;font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:800">┌──(root㉿siyaj-kali)-[~]─$</span>
+              <input id="kaliDesktopTermIn" type="text" autocomplete="off" spellcheck="false" placeholder="Type Linux / Kali command (help, nmap, gobuster, ls -la, cat /etc/passwd, ss -tulpn)..." />
+            </div>
+          </div>
+          <div id="kWin-files" class="kali-win">
+            <div class="kali-win-bar">
+              <span>Thunar File Manager — /</span>
+              <div class="kali-dots"><i style="background:#ef4444"></i><i style="background:#fbbf24"></i><i style="background:#10b981"></i></div>
+            </div>
+            <div class="kali-fm-grid">
+              <div id="kaliFmTree" style="background:#040915;border-right:1px solid rgba(255,255,255,.08);padding:12px;overflow-y:auto;font-family:monospace;font-size:.8rem"></div>
+              <pre id="kaliFmPreview" style="margin:0;padding:16px;overflow:auto;color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.82rem;background:#02050c">Select any system file on the left to inspect its contents.</pre>
+            </div>
+          </div>
+          <div id="kWin-kernel" class="kali-win">
+            <div class="kali-win-bar">
+              <span>Real x86 Linux Kernel (WebAssembly — Click Inside to Type)</span>
+              <button id="vmReloadBtn" class="kali-chip" type="button">&#8635; Reboot</button>
+            </div>
+            <div id="vmFrameContainer" style="flex:1;background:#000"></div>
+          </div>
+          <div id="kWin-cloud" class="kali-win">
+            <div class="kali-win-bar">
+              <span>Connect Remote Oracle Cloud Kali Desktop (noVNC / Kasm HTTPS)</span>
+            </div>
+            <div style="padding:20px;display:flex;flex-direction:column;gap:12px;flex:1;background:#040814;direction:rtl">
+              <p style="font-size:.9rem;color:#cbd5e1;line-height:1.7">عند جاهزية سيرفر <strong>Oracle Cloud</strong> الخاص بك (بتشغيل Kali noVNC أو Kasm)، الصق رابط الجلسة هنا ليُفتح سطح مكتب Kali الحقيقي بكامل أدواته مباشرةً داخل هذه الشاشة الكاملة:</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;direction:ltr">
+                <input id="oracleVncUrl" class="spl-input" type="url" placeholder="https://kali.siyaj.cloud/vnc.html" style="flex:1;min-width:240px" />
+                <button id="oracleVncConnectBtn" class="btn btn-primary" type="button">Connect Live Desktop</button>
+              </div>
+              <div id="oracleVncFrame" style="flex:1;border:1px dashed rgba(0,229,255,.35);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:.86rem">بانتظار رابط سيرفر Oracle Cloud... وحتى ذلك الحين استخدم نافذة Terminal و File Manager و Real VM المجاورة.</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="vmFrameContainer" class="vm-frame-wrap" style="height:68vh;border-radius:0 0 14px 14px"></div>
     </div>
   </div>
 
   <script id="siyaj-pro-academy-suite">
   (function () {
-    // =========================================================================
-    // A. WORLD-CLASS LMS (4 Courses x 3 Video Lessons x 2-Q Checkpoint Quiz)
-    // =========================================================================
+    // A. PURE ARABIC LMS WITH AUTHENTIC ENGLISH CYBERSECURITY TERMS
     const LMS_COURSES = [
       {
-        id: "c1", badge: "COURSE 01 • NETWORK DEFENSE", accent: "#00e5ff",
-        title: "أساسيات الجدار الناري (Firewalls) وجدار التطبيقات WAF",
-        desc: "3 دروس فيديو عملية + اختبارات اجتياز لفهم الحماية من Layer 3 حتى WAF.",
+        id: "c1", badge: "الدورة 01 • Firewall & WAF", accent: "#00e5ff",
+        title: "هندسة جدران الحماية Firewall و WAF",
+        desc: "3 دروس مرئية بعربي نقي ومصطلحات الأمن السيبراني + اختبار اجتياز بعد كل درس.",
         lessons: [
           {
-            id: "c1_l1", title: "الدرس 01: Packet Filter وقواعد حظر المنافذ ACL",
+            id: "c1_l1", title: "الدرس 01: Packet Filter وقواعد ACL لحظر Port 22",
             parts: [
-              { audio: "assets/audio/ep1_s1.mp3", src: "CLIENT :443", fw: "PACKET FILTER", dst: "SERVER OK", color: "#00e5ff", sub: "مستخدم عادي يرسل طلب HTTPS على Port 443 — الجدار الناري يسمح بالمرور لأن المنفذ مفتوح في قواعد ACL." },
-              { audio: "assets/audio/ep1_s2.mp3", src: "ATTACKER :22", fw: "ACL DROP :22", dst: "PROTECTED", color: "#ef4444", sub: "مهاجم يحاول تخمين SSH على Port 22 — قواعد ACL تسقط الحزمة فوراً قبل وصولها للسيرفر." }
+              { audio: "assets/audio/ep1_s1.mp3", head: "فحص Packet Filter على Port 443", src: "HTTPS :443", mid: "Packet Filter", dst: "مرور آمن ✓", color: "#00e5ff", bullets: ["فحص عنوان IP ورقم Port في Layer 3/4", "السماح بحركة HTTPS المشفّرة فقط", "وصول الطلب للخادم بأمان تام"], sub: "يرسل المستخدم طلباً مشفراً عبر HTTPS على Port 443؛ يتحقق جدار Packet Filter من قواعد ACL ويسمح بمروره بأمان." },
+              { audio: "assets/audio/ep1_s2.mp3", head: "إسقاط هجمات SSH على Port 22", src: "SSH Scan :22", mid: "قواعد ACL", dst: "DROP فوري ✗", color: "#ef4444", bullets: ["رصد محاولة فحص وتخمين على Port 22", "تطبيق إجراء DROP عبر ACL فوراً", "حماية الخادم قبل وصول الهجوم"], sub: "عند محاولة مهاجم خارجي استطلاع Port 22 الخاص بـ SSH، تسقط قواعد ACL الحزمة فوراً قبل أن تلامس الخادم." }
             ],
             quiz: [
-              { q: "ما المعلومات التي يفحصها جدار Packet Filter الأساسي؟", opts: ["عنوان IP ورقم المنفذ (Layer 3/4)", "محتوى كود SQL بالكامل", "كلمة مرور حساب البريد"], ans: 0 },
-              { q: "ما الإجراء الصحيح لحماية Port 22 من هجمات الإنترنت العشوائية؟", opts: ["فتحه للجميع", "إسقاطه (DROP) بقاعدة ACL وحصره على IP الإدارة", "إيقاف الجدار الناري"], ans: 1 }
+              { q: "ما البيانات التي يفحصها جدار Packet Filter التقليدي؟", opts: ["عنوان IP ورقم Port (Layer 3/4)", "محتوى كود SQL بالكامل", "كلمة مرور البريد الإلكتروني"], ans: 0 },
+              { q: "ما الإجراء الأمني الصحيح لحماية Port 22 (SSH) من الإنترنت؟", opts: ["فتحه للجميع", "تطبيق DROP بقواعد ACL وحصره على IP الإدارة", "إيقاف الـ Firewall"], ans: 1 }
             ]
           },
           {
-            id: "c1_l2", title: "الدرس 02: Stateful Firewall وثغرة الطبقة السابعة L7",
+            id: "c1_l2", title: "الدرس 02: Stateful Firewall وثغرة Layer 7",
             parts: [
-              { audio: "assets/audio/ep1_s3.mp3", src: "FAKE ACK", fw: "STATE TABLE", dst: "SESSION SAFE", color: "#f97316", sub: "جدار Stateful يتتبع مصافحة TCP ويرفض أي حزمة ACK مزيفة بدون جلسة نشطة." },
-              { audio: "assets/audio/ep1_s4.mp3", src: "HTTPS + SQLi", fw: "L3/L4 BLIND", dst: "BREACHED!", color: "#fbbf24", sub: "ثغرة خطيرة: المهاجم يخبّئ SQL Injection داخل Port 443 المفتوح فيمر عبر الجدار التقليدي!" }
+              { audio: "assets/audio/ep1_s3.mp3", head: "جدول الجلسات في Stateful Firewall", src: "Fake ACK", mid: "State Table", dst: "رفض تلقائي ✗", color: "#f97316", bullets: ["تتبع مصافحات TCP في State Table", "كشف حزم ACK المزيفة بلا جلسة قائمة", "طرد الطلبات الخادعة تلقائياً"], sub: "يحتفظ Stateful Firewall بجدول الجلسات State Table، ويرفض تلقائياً أي حزمة ACK مزيفة دون اتصال TCP حقيقي." },
+              { audio: "assets/audio/ep1_s4.mp3", head: "ثغرة SQL Injection داخل Layer 7", src: "HTTPS + SQLi", mid: "L3/L4 Blind", dst: "اختراق محتمل !", color: "#fbbf24", bullets: ["إخفاء SQL Injection داخل Port 443 المفتوح", "جدران L3/L4 لا تقرأ محتوى HTTP", "ضرورة الفحص العميق للطبقة السابعة"], sub: "إذا أخفى المهاجم هجوم SQL Injection داخل Port 443 المفتوح، يتجاوز الجدار التقليدي ويصل لقاعدة البيانات." }
             ],
             quiz: [
-              { q: "كيف يكتشف جدار Stateful حزم ACK المزيفة؟", opts: ["عبر جدول الجلسات النشطة (State Table)", "بحجم الملف", "بتغيير البورت"], ans: 0 },
-              { q: "لماذا يمر هجوم SQL Injection عبر جدار Packet/Stateful؟", opts: ["لأنه لا يفحص محتوى الطبقة السابعة (Layer 7)", "لأنه سريع جداً", "لأنه يستخدم UDP"], ans: 0 }
+              { q: "كيف يكتشف Stateful Firewall حزم TCP ACK المزيفة؟", opts: ["بالرجوع إلى جدول الجلسات State Table", "بحجم الملف", "بتغيير اسم الخادم"], ans: 0 },
+              { q: "لماذا يتجاوز هجوم SQL Injection جدار Packet و Stateful؟", opts: ["لأنهما لا يفحصان محتوى Layer 7 (HTTP Payload)", "لأن الإنترنت سريع", "لأن المنفذ مغلق"], ans: 0 }
             ]
           },
           {
-            id: "c1_l3", title: "الدرس 03: جدار التطبيقات WAF والدفاع المتعمق",
+            id: "c1_l3", title: "الدرس 03: جدار تطبيقات الويب WAF والدفاع المتعمق",
             parts: [
-              { audio: "assets/audio/ep1_s5.mp3", src: "SQLi PAYLOAD", fw: "WAF L7 BLOCK", dst: "SIEM ALERT", color: "#00e5ff", sub: "جدار التطبيقات WAF يفحص محتوى HTTP في Layer 7، يحظر الهجوم لحظياً وينبّه SIEM." },
-              { audio: "assets/audio/ep1_s6.mp3", src: "FULL STACK", fw: "FW + WAF + SIEM", dst: "100% SECURED", color: "#34d399", sub: "الدفاع المتعمق يجمع بين جدار الشبكة وجدار التطبيقات ومراقبة SIEM المستمرة." }
+              { audio: "assets/audio/ep1_s5.mp3", head: "فحص Layer 7 عبر WAF وتنبيه SIEM", src: "SQLi Payload", mid: "WAF (Layer 7)", dst: "BLOCK + SIEM ✓", color: "#00e5ff", bullets: ["فحص محتوى طلبات HTTP في Layer 7", "حظر هجمات SQLi و XSS لحظياً", "إرسال تنبيه فوري إلى منصة SIEM"], sub: "يفحص WAF محتوى طلبات HTTP في Layer 7، فيحظر شيفرات SQL Injection لحظياً ويرسل تنبيهاً فورياً لمنصة SIEM." },
+              { audio: "assets/audio/ep1_s6.mp3", head: "الدفاع المتعمق: Firewall + WAF + SIEM", src: "Defense in Depth", mid: "FW + WAF + SIEM", dst: "شبكة محصّنة ✓", color: "#34d399", bullets: ["تأمين المنافذ بـ Firewall", "فحص التطبيقات بـ WAF", "المراقبة المستمرة عبر SIEM"], sub: "الحماية القوية تُبنى على الدفاع المتعمق: Firewall للمنافذ، WAF للتطبيقات، و SIEM لمراقبة التنبيهات." }
             ],
             quiz: [
-              { q: "في أي طبقة يعمل جدار حماية تطبيقات الويب (WAF)؟", opts: ["الطبقة السابعة (Layer 7 - Application)", "الطبقة الأولى (Physical)", "الطبقة الثانية فقط"], ans: 0 },
-              { q: "ما أفضل استراتيجية لحماية خادم ويب إنتاجي؟", opts: ["تغيير البورت فقط", "الدفاع المتعمق: Firewall + WAF + SIEM", "إيقاف الـ HTTPS"], ans: 1 }
+              { q: "في أي طبقة يعمل جدار تطبيقات الويب WAF؟", opts: ["الطبقة السابعة (Layer 7 - Application)", "الطبقة الفيزيائية Layer 1", "Layer 2 فقط"], ans: 0 },
+              { q: "ما أفضل هندسة أمنية لحماية خادم ويب إنتاجي؟", opts: ["تغيير البورت فقط", "الدفاع المتعمق: Firewall + WAF + SIEM", "إيقاف HTTPS"], ans: 1 }
             ]
           }
         ]
       },
       {
-        id: "c2", badge: "COURSE 02 • LINUX & SSH", accent: "#34d399",
-        title: "تأمين سيرفرات Linux وصد اختراقات SSH",
-        desc: "3 دروس فيديو عملية: مفاتيح Ed25519، Fail2Ban، Zero-Trust و auditd.",
+        id: "c2", badge: "الدورة 02 • Linux & SSH", accent: "#34d399",
+        title: "تأمين خوادم Linux وصد هجمات SSH",
+        desc: "3 دروس مرئية بعربي نقي: Ed25519 Keys، Fail2Ban، UFW، Zero Trust و auditd.",
         lessons: [
           {
-            id: "c2_l1", title: "الدرس 01: هجمات Hydra وخرافة تغيير البورت 2222",
+            id: "c2_l1", title: "الدرس 01: هجمات Hydra وخرافة Port 2222",
             parts: [
-              { audio: "assets/audio/ep2_s1.mp3", src: "HYDRA BOT", fw: "DEFAULT SSHD", dst: "PWNED!", color: "#ef4444", sub: "الإعدادات الافتراضية لـ SSH تجعل السيرفر هدفاً فورياً لبوتات تخمين كلمات مرور root." },
-              { audio: "assets/audio/ep2_s2.mp3", src: "NMAP -p-", fw: "PORT 2222", dst: "FOUND!", color: "#fbbf24", sub: "تغيير المنفذ إلى 2222 وحده لا يكفي لأن فحص Nmap يكشفه خلال ثوانٍ." }
+              { audio: "assets/audio/ep2_s1.mp3", head: "هجمات Hydra على الإعدادات الافتراضية", src: "Hydra Bot", mid: "SSH Port 22", dst: "خطر اختراق !", color: "#ef4444", bullets: ["استهداف حساب root فور تشغيل السيرفر", "آلاف محاولات التخمين في الدقيقة", "خطورة تفعيل كلمات المرور في SSH"], sub: "الإعدادات الافتراضية لـ SSH تجعل خادم Linux هدفاً فورياً لأدوات مثل Hydra لتخمين كلمة مرور root." },
+              { audio: "assets/audio/ep2_s2.mp3", head: "لماذا لا يكفي تغيير البورت إلى 2222؟", src: "Nmap -p-", mid: "Port 2222 Only", dst: "تم اكتشافه !", color: "#fbbf24", bullets: ["أمر Nmap -p- يكشف البورت خلال ثوانٍ", "التمويه وحده ليس حماية حقيقية", "الحل في إلغاء PasswordAuthentication"], sub: "تغيير منفذ SSH إلى Port 2222 وحده لا يكفي لأن فحص Nmap سريع يكشفه في ثوانٍ." }
             ],
             quiz: [
-              { q: "هل تغيير منفذ SSH إلى 2222 وحده يحمي السيرفر من الاختراق؟", opts: ["نعم يكفي تماماً", "لا، فحص Nmap يكتشف المنفذ الجديد في ثوانٍ", "يمنع مفاتيح SSH"], ans: 1 },
-              { q: "ما الحساب الأكثر استهدافاً في هجمات SSH العشوائية؟", opts: ["root", "guest", "printer"], ans: 0 }
+              { q: "هل تغيير منفذ SSH إلى Port 2222 وحده يحمي خادم Linux؟", opts: ["نعم يكفي تماماً", "لا، لأن فحص Nmap يكتشف المنفذ الجديد في ثوانٍ", "يمنع التحديثات"], ans: 1 },
+              { q: "ما الحساب الأكثر استهدافاً في هجمات Hydra على SSH؟", opts: ["root", "printer", "guest"], ans: 0 }
             ]
           },
           {
-            id: "c2_l2", title: "الدرس 02: مفاتيح Ed25519 والحظر التلقائي بـ Fail2Ban",
+            id: "c2_l2", title: "الدرس 02: مفاتيح Ed25519 وخدمة Fail2Ban",
             parts: [
-              { audio: "assets/audio/ep2_s3.mp3", src: "PASS GUESS", fw: "ED25519 ONLY", dst: "DENIED", color: "#34d399", sub: "تعطيل PermitRootLogin وكلمات المرور في sshd_config يفرض مفاتيح Ed25519 فقط." },
-              { audio: "assets/audio/ep2_s4.mp3", src: "3 FAILS", fw: "FAIL2BAN JAIL", dst: "IP BANNED 24H", color: "#00e5ff", sub: "خدمة Fail2Ban تراقب auth.log وتحظر الـ IP المهاجم تلقائياً في UFW بعد 3 محاولات." }
+              { audio: "assets/audio/ep2_s3.mp3", head: "تحصين ملف /etc/ssh/sshd_config", src: "Pass Guess", mid: "Ed25519 Keys", dst: "رفض تام ✓", color: "#34d399", bullets: ["ضبط PermitRootLogin no", "ضبط PasswordAuthentication no", "فرض مفاتيح Ed25519 SSH Keys فقط"], sub: "إيقاف دخول root وكلمات المرور في sshd_config وفرض مفاتيح Ed25519 يوقف هجمات التخمين نهائياً." },
+              { audio: "assets/audio/ep2_s4.mp3", head: "الحظر التلقائي عبر Fail2Ban و UFW", src: "3 Fails", mid: "Fail2Ban + UFW", dst: "حظر 24h ✓", color: "#00e5ff", bullets: ["مراقبة ملف /var/log/auth.log لحظياً", "حظر تلقائي بعد 3 محاولات فاشلة", "تحديث قواعد UFW تلقائياً لمدة 24 ساعة"], sub: "تراقب خدمة Fail2Ban ملف auth.log وتحظر الـ IP المهاجم تلقائياً في جدار UFW لمدة 24 ساعة." }
             ],
             quiz: [
-              { q: "ما الإعدادان الأساسيان في sshd_config لوقف تخمين الباسورد؟", opts: ["PermitRootLogin no و PasswordAuthentication no", "Port 80", "AllowAll yes"], ans: 0 },
-              { q: "أي ملف سجلات تراقبه خدمة Fail2Ban لاكتشاف فشل SSH؟", opts: ["/var/log/auth.log", "/tmp/readme.txt", "/etc/hosts"], ans: 0 }
+              { q: "ما الإعدادان الأهم في sshd_config لوقف تخمين كلمات المرور؟", opts: ["PermitRootLogin no و PasswordAuthentication no", "إيقاف UFW", "تغيير اسم المضيف"], ans: 0 },
+              { q: "أي ملف سجلات تراقبه خدمة Fail2Ban لرصد فشل SSH؟", opts: ["/var/log/auth.log", "/etc/hosts", "/tmp/test.txt"], ans: 0 }
             ]
           },
           {
-            id: "c2_l3", title: "الدرس 03: الوصول عبر VPN ومراقبة auditd",
+            id: "c2_l3", title: "الدرس 03: مبدأ Zero Trust ومراقبة auditd",
             parts: [
-              { audio: "assets/audio/ep2_s5.mp3", src: "ADMIN VPN", fw: "ZERO-TRUST", dst: "AUDITD LOG", color: "#00e5ff", sub: "قفل SSH عن الإنترنت وحصره على IP الـ VPN مع تسجيل كل أمر sudo عبر auditd." },
-              { audio: "assets/audio/ep2_s6.mp3", src: "CIS HARDENED", fw: "FULL SHIELD", dst: "PRODUCTION OK", color: "#34d399", sub: "تطبيق معايير CIS Benchmark يحوّل السيرفر إلى قلعة محصّنة وجاهزة للإنتاج." }
+              { audio: "assets/audio/ep2_s5.mp3", head: "الوصول عبر VPN وتدقيق auditd", src: "Admin VPN", mid: "Zero Trust", dst: "auditd Log ✓", color: "#00e5ff", bullets: ["إغلاق SSH عن الإنترنت العام", "حصر الوصول على عنوان VPN الإدارة", "تسجيل كل أمر sudo عبر auditd"], sub: "تطبيق Zero Trust بقفل SSH على VPN الإدارة وتشغيل auditd لتسجيل أوامر sudo يرفع الأمان للمستوى المؤسسي." },
+              { audio: "assets/audio/ep2_s6.mp3", head: "تحصين CIS Benchmark الكامل", src: "CIS Benchmark", mid: "Hardened Linux", dst: "جاهز للإنتاج ✓", color: "#34d399", bullets: ["مفاتيح Ed25519 بدون كلمات مرور", "حظر Fail2Ban ووصول VPN فقط", "تدقيق كامل للسجلات الأمنية"], sub: "بذلك يصبح خادم Linux محصّناً وفق معايير CIS Benchmark وجاهزاً للتطبيق داخل Kali Linux." }
             ],
             quiz: [
-              { q: "ما فائدة خدمة auditd على سيرفرات Linux الإنتاجية؟", opts: ["تسجيل ومراقبة كل أوامر sudo الحساسة", "زيادة سرعة الإنترنت", "تغيير الخلفية"], ans: 0 },
-              { q: "أفضل طريقة للوصول إلى SSH في الشركات هي:", opts: ["فتحه للعالم كله", "حصره على IP الـ VPN الخاص بالإدارة بمفاتيح Ed25519", "استخدام كلمة مرور 123456"], ans: 1 }
+              { q: "ما وظيفة خدمة auditd على خوادم Linux الإنتاجية؟", opts: ["توثيق ومراقبة أوامر sudo الحساسة للتدقيق الأمني", "زيادة سرعة Wi-Fi", "تغيير الخلفية"], ans: 0 },
+              { q: "أفضل طريقة لتأمين الوصول الإداري SSH في الشركات هي:", opts: ["فتحه للإنترنت", "حصره على VPN الإدارة مع مفاتيح Ed25519", "كلمة مرور بسيطة"], ans: 1 }
             ]
           }
         ]
       },
       {
-        id: "c3", badge: "COURSE 03 • SOC & SPLUNK", accent: "#fbbf24",
-        title: "احترف عمليات SOC Tier 1 واستعلامات Splunk SPL",
-        desc: "3 دروس فيديو عملية: رصد 4625/4624/4688، صيد C2، والاستجابة للحوادث.",
+        id: "c3", badge: "الدورة 03 • SOC & Splunk SPL", accent: "#fbbf24",
+        title: "عمليات SOC Tier 1 واستعلامات Splunk SPL",
+        desc: "3 دروس مرئية بعربي نقي: أحداث 4625/4624/4688، صيد C2، والاستجابة عبر EDR.",
         lessons: [
           {
-            id: "c3_l1", title: "الدرس 01: كشف موجة 4625 ولحظة الاختراق 4624",
+            id: "c3_l1", title: "الدرس 01: كشف Event ID 4625 ولحظة الاختراق 4624",
             parts: [
-              { audio: "assets/audio/ep3_s1.mp3", src: "ID 4625 x8", fw: "SPLUNK STATS", dst: "ANOMALY", color: "#f97316", sub: "استعلام stats count by src_ip في Splunk يكشف مصدر هجوم تخمين الدخول (Event ID 4625)." },
-              { audio: "assets/audio/ep3_s2.mp3", src: "ID 4624 OK", fw: "CORRELATION", dst: "CRITICAL!", color: "#ef4444", sub: "نجاح الدخول (4624) من نفس الـ IP بعد موجة الفشل يؤكد اختراق الحساب." }
+              { audio: "assets/audio/ep3_s1.mp3", head: "رصد Event ID 4625 عبر Splunk SPL", src: "ID 4625 x8", mid: "Splunk stats", dst: "كشف المهاجم !", color: "#f97316", bullets: ["رصد ارتفاع محاولات الفشل Event ID 4625", "تجميعها بأمر stats count by src_ip", "عزل الـ IP المهاجم خلال ثوانٍ"], sub: "باستعلام stats في Splunk SPL على أحداث Event ID 4625 نعزل عنوان IP المهاجم خلال ثوانٍ." },
+              { audio: "assets/audio/ep3_s2.mp3", head: "الربط بين 4625 ونجاح الدخول 4624", src: "ID 4624 OK", mid: "Correlation", dst: "تنبيه Critical !", color: "#ef4444", bullets: ["دخول ناجح 4624 من نفس IP المهاجم", "تأكيد نجاح هجوم Brute Force", "رفع الأولوية إلى Critical فوراً"], sub: "رصد Event ID 4624 من نفس IP المهاجم بعد موجة 4625 يؤكد اختراق الحساب ويرفع التنبيه إلى Critical." }
             ],
             quiz: [
-              { q: "ما دلالة Event ID 4625 في سجلات أمان Windows؟", opts: ["فشل تسجيل دخول", "إطفاء الجهاز", "تحديث متصفح"], ans: 0 },
-              { q: "ماذا يعني ظهور 4624 من نفس الـ IP بعد 4625 متكررة؟", opts: ["المهاجم نجح في اختراق الحساب", "لا شيء مهم", "انقطاع الكهرباء"], ans: 0 }
+              { q: "ماذا يعني ظهور Event ID 4624 مباشرة بعد عشرات 4625 من نفس IP؟", opts: ["نجاح Brute Force واختراق الحساب فعلياً", "تحديث نظام عادي", "انقطاع مؤقت"], ans: 0 },
+              { q: "أي أمر Splunk SPL يُستخدم لتجميع محاولات الفشل حسب الـ IP؟", opts: ["stats count by src_ip", "delete all", "ping ip"], ans: 0 }
             ]
           },
           {
-            id: "c3_l2", title: "الدرس 02: صيد PowerShell المشفّر ونبضات DNS C2",
+            id: "c3_l2", title: "الدرس 02: صيد PowerShell (4688) ونبضات C2 عبر DNS",
             parts: [
-              { audio: "assets/audio/ep3_s3.mp3", src: "PS -ENC", fw: "EVENT 4688", dst: "MITRE T1059", color: "#fbbf24", sub: "حدث 4688 يكشف تشغيل أوامر PowerShell مشفّرة (-enc) لتحميل برمجية خبيثة." },
-              { audio: "assets/audio/ep3_s4.mp3", src: "DNS / 30s", fw: "DNS LOGS", dst: "C2 BEACON", color: "#ef4444", sub: "إرسال نبضات DNS منتظمة كل 30 ثانية لدومين مشبوه يكشف اتصال C2." }
+              { audio: "assets/audio/ep3_s3.mp3", head: "تحليل Event ID 4688 و MITRE T1059", src: "PS -enc", mid: "Event ID 4688", dst: "MITRE T1059 !", color: "#fbbf24", bullets: ["كشف تشغيل PowerShell مشفّر (-enc)", "تحميل برمجية خبيثة في الخلفية", "مطابقة التكتيك في MITRE ATT&CK"], sub: "يكشف Event ID 4688 تشغيل أوامر PowerShell مشفّرة ومخفية لتحميل برمجية خبيثة (MITRE ATT&CK)." },
+              { audio: "assets/audio/ep3_s4.mp3", head: "صيد نبضات خادم القيادة والسيطرة C2", src: "DNS / 30s", mid: "DNS Logs", dst: "C2 Server !", color: "#ef4444", bullets: ["إشارات DNS منتظمة كل 30 ثانية", "الاتصال بنطاق .xyz حديث التسجيل", "دليل قاطع على C2 Beaconing"], sub: "إرسال إشارات DNS دورية منتظمة كل ثلاثين ثانية لنطاق مشبوه دليل قاطع على وجود خادم C2 Server." }
             ],
             quiz: [
-              { q: "أي Event ID يوثّق إنشاء عملية جديدة مثل PowerShell؟", opts: ["4688", "4625", "1001"], ans: 0 },
-              { q: "إشارات DNS منتظمة كل 30 ثانية لنطاق غريب تدل على:", opts: ["خادم تحكم وسيطرة (C2 Beaconing)", "نسخ احتياطي طبيعي", "تحديث طابعة"], ans: 0 }
+              { q: "إشارات DNS منتظمة كل 30 ثانية لنطاق غريب تدل على:", opts: ["اتصال بخادم قيادة وسيطرة C2 Beaconing", "فتح موقع أخبار", "تحديث طابعة"], ans: 0 },
+              { q: "أي Event ID يكشف تشغيل أوامر PowerShell مشفّرة؟", opts: ["4688 (Process Creation)", "4625", "1001"], ans: 0 }
             ]
           },
           {
             id: "c3_l3", title: "الدرس 03: الاحتواء عبر EDR وتقرير التصعيد",
             parts: [
-              { audio: "assets/audio/ep3_s5.mp3", src: "SOC IR", fw: "EDR ISOLATE", dst: "CONTAINED ✓", color: "#00e5ff", sub: "عزل الجهاز عبر EDR وتصفير كلمة المرور وحظر الـ IOCs يوقف التسريب فوراً." },
-              { audio: "assets/audio/ep3_s6.mp3", src: "TIMELINE", fw: "TIER 2 REPORT", dst: "RESOLVED ✓", color: "#34d399", sub: "توثيق الخط الزمني والأدلة في تقرير احترافي يُغلق الحادثة وفق معايير SOC العالمية." }
+              { audio: "assets/audio/ep3_s5.mp3", head: "الاحتواء الفوري عبر EDR وحظر IOCs", src: "SOC IR", mid: "EDR Isolate", dst: "تم الاحتواء ✓", color: "#00e5ff", bullets: ["عزل الجهاز المصاب عبر EDR", "إبطال الجلسات وتغيير كلمة المرور", "حظر الـ IOCs في جدار Firewall"], sub: "العزل السريع عبر EDR وتغيير كلمة المرور وحظر مؤشرات الاختراق IOCs يوقف تسريب البيانات فوراً." },
+              { audio: "assets/audio/ep3_s6.mp3", head: "تقرير تصعيد SOC Tier 1 الاحترافي", src: "Timeline + IOCs", mid: "Tier 2 Report", dst: "إغلاق آمن ✓", color: "#34d399", bullets: ["توثيق الخط الزمني الكامل للهجوم", "إرفاق جميع مؤشرات الاختراق IOCs", "تصعيد التقرير لـ SOC Tier 2"], sub: "ربط الأدلة الزمنية وكتابة تقرير تصعيد دقيق هو أهم مهارة لمحلل SOC Tier 1." }
             ],
             quiz: [
-              { q: "ما الخطوة الأسرع لمنع انتشار الاختراق من جهاز مصاب؟", opts: ["عزل الجهاز عبر EDR وحظر IOCs", "الانتظار لليوم التالي", "مسح اللوجات"], ans: 0 },
-              { q: "ماذا يجب أن يتضمن تقرير تصعيد SOC Tier 1؟", opts: ["الخط الزمني والـ IOCs وإجراءات الاحتواء", "اسم المتصفح فقط", "رسالة فارغة"], ans: 0 }
+              { q: "ما الخطوة الأولى لاحتواء جهاز مصاب بـ C2 Beacon؟", opts: ["عزل الجهاز عبر EDR وحظر IOCs وإبطال الجلسات", "الانتظار للغد", "مسح اللوجات"], ans: 0 },
+              { q: "ما العناصر الأساسية في تقرير تصعيد SOC Tier 1؟", opts: ["الخط الزمني والـ IOCs وإجراءات الاحتواء", "اسم الشاشة فقط", "رسالة فارغة"], ans: 0 }
             ]
           }
         ]
       },
       {
-        id: "c4", badge: "COURSE 04 • OWASP PENTEST", accent: "#a855f7",
+        id: "c4", badge: "الدورة 04 • OWASP Top 10", accent: "#a855f7",
         title: "اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT)",
-        desc: "3 دروس فيديو عملية: استغلال الثغرات الحرجة وإغلاقها برمجياً.",
+        desc: "3 دروس مرئية بعربي نقي: الاستغلال والإغلاق البرمجي لثغرات OWASP.",
         lessons: [
           {
-            id: "c4_l1", title: "الدرس 01: ثغرة SQL Injection وإغلاقها بـ Prepared Statements",
+            id: "c4_l1", title: "الدرس 01: SQL Injection والإغلاق بـ Prepared Statements",
             parts: [
-              { audio: "assets/audio/ep4_s1.mp3", src: "' OR 1=1--", fw: "STRING CONCAT", dst: "ADMIN IN!", color: "#ef4444", sub: "دمج مدخلات المستخدم مباشرة في SQL يسمح بتجاوز المصادقة والدخول كمدير." },
-              { audio: "assets/audio/ep4_s2.mp3", src: "LITERAL DATA", fw: "PREPARED ?", dst: "PATCHED ✓", color: "#34d399", sub: "الاستعلامات المُجهّزة تفصل الكود عن البيانات وتغلق ثغرة SQLi نهائياً." }
+              { audio: "assets/audio/ep4_s1.mp3", head: "ثغرة SQL Injection في المصادقة", src: "' OR 1=1--", mid: "String Concat", dst: "تجاوز Admin !", color: "#ef4444", bullets: ["دمج مدخلات المستخدم نصياً داخل SQL", "تعطيل التحقق من كلمة المرور", "الوصول غير المشروع بحساب Admin"], sub: "دمج مدخلات المستخدم مباشرة في استعلام SQL يسمح بتجاوز كلمة المرور والدخول بصلاحية Admin." },
+              { audio: "assets/audio/ep4_s2.mp3", head: "الإغلاق الجذري بـ Prepared Statements", src: "Literal Data", mid: "Prepared Stmt", dst: "إغلاق كامل ✓", color: "#34d399", bullets: ["فصل بنية SQL عن البيانات المدخلة", "معاملة المدخلات كنص عادي فقط", "حماية جذرية لا يمكن تجاوزها"], sub: "الاستعلامات المُجهّزة Prepared Statements تفصل الكود عن البيانات وتغلق ثغرة SQLi نهائياً." }
             ],
             quiz: [
-              { q: "ما السبب الجذري لثغرة SQL Injection؟", opts: ["دمج مدخلات المستخدم نصياً داخل استعلام SQL", "استخدام HTTPS", "سرعة السيرفر"], ans: 0 },
-              { q: "ما الحل البرمجي المعتمد عالمياً لمنع SQLi؟", opts: ["Prepared Statements / Parameterized Queries", "تغيير لون الزر", "إخفاء الرابط"], ans: 0 }
+              { q: "ما السبب الرئيسي لثغرة SQL Injection؟", opts: ["دمج مدخلات المستخدم مباشرة داخل نص استعلام SQL", "استخدام HTTPS", "كبر الصفحة"], ans: 0 },
+              { q: "ما الحل البرمجي المعتمد عالمياً لمنع SQL Injection؟", opts: ["Prepared Statements / Parameterized Queries", "تغيير لون الزر", "إخفاء الحقل"], ans: 0 }
             ]
           },
           {
             id: "c4_l2", title: "الدرس 02: ثغرات IDOR وتزوير توكن JWT (alg:none)",
             parts: [
-              { audio: "assets/audio/ep4_s3.mp3", src: "?id=1001", fw: "NO OWNER CHK", dst: "IDOR LEAK", color: "#f97316", sub: "تعديل رقم الفاتورة يكشف بيانات الغير عند غياب فحص الملكية على السيرفر." },
-              { audio: "assets/audio/ep4_s4.mp3", src: "JWT alg:none", fw: "SKIP SIG!", dst: "ADMIN FORGED", color: "#ef4444", sub: "قبول السيرفر لخوارزمية alg:none يسمح بتزوير دور Admin بدون توقيع." }
+              { audio: "assets/audio/ep4_s3.mp3", head: "ثغرة IDOR (كسر صلاحيات الوصول)", src: "?id=1001", mid: "No Owner Check", dst: "تسريب IDOR !", color: "#f97316", bullets: ["تعديل رقم الفاتورة في الرابط", "عرض بيانات مستخدمين آخرين", "إهمال التحقق من owner_uid في الخادم"], sub: "تعديل رقم الفاتورة في الرابط يكشف بيانات الغير (IDOR) عندما يهمل الخادم التحقق من ملكية السجل." },
+              { audio: "assets/audio/ep4_s4.mp3", head: "تزوير رموز JWT عبر alg:none", src: "JWT alg:none", mid: "Skip Signature", dst: "صلاحية Admin !", color: "#ef4444", bullets: ["قبول الخادم لخوارزمية alg:none", "تعديل role من guest إلى admin", "السيطرة الكاملة على لوحة التحكم"], sub: "قبول الخادم لرموز JWT بخوارزمية none دون توقيع يسمح بتزوير الصلاحية إلى Admin." }
             ],
             quiz: [
-              { q: "كيف تُغلق ثغرة IDOR على مستوى قاعدة البيانات؟", opts: ["التحقق دائماً من AND owner_uid = ? في السيرفر", "إخفاء الرقم في CSS", "منع النقر باليمين"], ans: 0 },
-              { q: "ما خطورة قبول alg:none في التحقق من JWT؟", opts: ["يمكن للمهاجم تزوير الصلاحيات بدون توقيع سري", "يطيل عمر البطارية", "لا يوجد خطر"], ans: 0 }
+              { q: "كيف تُغلق ثغرة IDOR على مستوى الخادم؟", opts: ["التحقق دائماً من AND owner_uid = ? في الخادم", "إخفاء الرقم في CSS", "منع النسخ"], ans: 0 },
+              { q: "ما خطورة قبول alg:none في التحقق من JWT؟", opts: ["يسمح بتزوير الصلاحيات دون توقيع سري", "يسرّع التصفح", "لا توجد خطورة"], ans: 0 }
             ]
           },
           {
             id: "c4_l3", title: "الدرس 03: تحصين APIs ومعايير OWASP الشاملة",
             parts: [
-              { audio: "assets/audio/ep4_s5.mp3", src: "FORGED JWT", fw: "STRICT RS256", dst: "401 DENIED", color: "#00e5ff", sub: "تثبيت خوارزمية RS256 وفحص الملكية والاستعلامات المُجهّزة يحصّن الـ API بالكامل." },
-              { audio: "assets/audio/ep4_s6.mp3", src: "RED + BLUE", fw: "ROOM 4 BANK", dst: "READY ✓", color: "#34d399", sub: "طبّق ما تعلمته الآن في غرفة 4 ثم ادخل الاختبار النهائي للحصول على الشهادة." }
+              { audio: "assets/audio/ep4_s5.mp3", head: "القواعد الذهبية لتحصين OWASP APIs", src: "Forged JWT", mid: "Strict RS256", dst: "401 رفض آمن ✓", color: "#00e5ff", bullets: ["Prepared Statements لكل استعلام SQL", "فحص ملكية السجل في Backend", "تثبيت RS256 في JWT ورفض none"], sub: "الالتزام بـ Prepared Statements وفحص الملكية وتثبيت RS256 في JWT يغلق ثغرات OWASP نهائياً." },
+              { audio: "assets/audio/ep4_s6.mp3", head: "الانتقال للمختبر والاختبار النهائي", src: "Red + Blue", mid: "Room 4 + Exam", dst: "شهادة سياج ✓", color: "#34d399", bullets: ["تطبيق عملي في الغرفة 4", "اجتياز الاختبار النهائي 80%+", "استخراج شهادة الإنجاز باسمك"], sub: "اجتز اختبار الدرس الآن، ثم طبّق في الغرفة الرابعة وتقدّم للاختبار النهائي للحصول على شهادتك." }
             ],
             quiz: [
-              { q: "كيف تمنع تزوير JWT في السيرفر؟", opts: ["تثبيت خوارزمية التوقيع المسموحة (RS256) ورفض none", "تخزين السر في HTML", "حذف التوقيع"], ans: 0 },
-              { q: "أين يجب تنفيذ التحقق من الصلاحيات دائماً؟", opts: ["في المتصفح فقط", "على السيرفر (Backend) لكل طلب", "في اسم الملف"], ans: 1 }
+              { q: "أين يجب تنفيذ التحقق من الصلاحيات والتوقيع دائماً؟", opts: ["على الخادم (Backend) لكل طلب", "في المتصفح فقط", "في اسم الملف"], ans: 0 },
+              { q: "كيف نمنع تزوير رموز JWT في الخادم؟", opts: ["تثبيت خوارزمية توقيع قوية مثل RS256 ورفض none", "حذف exp", "إزالة التوقيع"], ans: 0 }
             ]
           }
         ]
@@ -2579,12 +2687,12 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     function courseSvgCover(c) {
       return `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
         <rect width="480" height="270" fill="#050d1e"/>
-        <circle cx="380" cy="60" r="95" fill="${c.accent}" fill-opacity="0.12"/>
-        <rect x="34" y="34" width="412" height="202" rx="18" fill="rgba(9,20,42,0.85)" stroke="${c.accent}" stroke-opacity="0.5" stroke-width="1.5"/>
-        <text x="240" y="108" text-anchor="middle" fill="${c.accent}" font-size="14" font-weight="800" font-family="monospace">${c.badge}</text>
-        <text x="240" y="148" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900" font-family="system-ui">SIYAJ INTERACTIVE COURSE</text>
-        <rect x="175" y="172" width="130" height="34" rx="17" fill="${c.accent}"/>
-        <text x="240" y="194" text-anchor="middle" fill="#04101a" font-size="13" font-weight="900" font-family="system-ui">&#9654; OPEN LMS</text>
+        <circle cx="95" cy="55" r="85" fill="${c.accent}" fill-opacity="0.14"/>
+        <rect x="30" y="30" width="420" height="210" rx="18" fill="rgba(9,20,42,0.88)" stroke="${c.accent}" stroke-opacity="0.55" stroke-width="1.5"/>
+        <text x="240" y="96" text-anchor="middle" fill="${c.accent}" font-size="16" font-weight="800" font-family="Cairo, system-ui">${c.badge}</text>
+        <text x="240" y="138" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900" font-family="Cairo, system-ui">${c.title.slice(0, 34)}</text>
+        <rect x="160" y="168" width="160" height="38" rx="19" fill="${c.accent}"/>
+        <text x="240" y="193" text-anchor="middle" fill="#04101a" font-size="15" font-weight="900" font-family="Cairo, system-ui">&#9654; افتح الدورة</text>
       </svg>`;
     }
 
@@ -2596,60 +2704,102 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           <div class="lms-cover">${courseSvgCover(c)}</div>
           <div class="lms-body">
             <span class="track-badge" style="color:${c.accent};border-color:${c.accent}55">${c.badge}</span>
-            <h3 style="font-size:.98rem;line-height:1.45">${c.title}</h3>
-            <p style="font-size:.8rem;color:var(--muted);flex:1">${c.desc}</p>
-            <div style="display:flex;justify-content:space-between;font-size:.76rem;color:#cbd5e1">
-              <span>${p.done} / ${p.total} دروس مكتملة</span>
+            <h3 style="font-size:1rem;line-height:1.45">${c.title}</h3>
+            <p style="font-size:.82rem;color:var(--muted);flex:1">${c.desc}</p>
+            <div style="display:flex;justify-content:space-between;font-size:.78rem;color:#cbd5e1">
+              <span>${p.done} من ${p.total} دروس مكتملة</span>
               <strong style="color:${c.accent}">${p.pct}%</strong>
             </div>
             <div class="lms-prog-track"><div class="lms-prog-fill" style="width:${p.pct}%"></div></div>
-            <button class="btn btn-primary" type="button" style="width:100%;margin-top:4px;font-size:.8rem">${p.done > 0 ? "متابعة الكورس" : "ابدأ الكورس الآن"}</button>
+            <button class="btn btn-primary" type="button" style="width:100%;margin-top:4px;font-size:.82rem">${p.done > 0 ? "متابعة التعلم" : "ابدأ الدورة الآن"}</button>
           </div>
         </article>`;
       }).join("");
     }
 
+    function switchLmsView(view) {
+      const vVid = document.getElementById("lmsVideoView");
+      const vQuiz = document.getElementById("lmsQuizView");
+      const bVid = document.getElementById("lmsTabVideo");
+      const bQuiz = document.getElementById("lmsTabQuiz");
+      if (view === "quiz") {
+        lmsAudio.pause();
+        document.getElementById("lmsPlayBtn").innerHTML = "&#9654; تشغيل الدرس";
+        vVid.style.display = "none";
+        vQuiz.style.display = "block";
+        bVid.className = "btn btn-ghost";
+        bQuiz.className = "btn btn-gold";
+      } else {
+        vVid.style.display = "block";
+        vQuiz.style.display = "none";
+        bVid.className = "btn btn-primary";
+        bQuiz.className = "btn btn-ghost";
+      }
+    }
+
     function drawLmsVideo(now) {
       if (!lmsCtx || !lmsModal.classList.contains("open")) return;
-      const W = 960, H = 540, t = now * 0.001;
+      const W = 1280, H = 720, t = now * 0.001;
       const lesson = activeCourse.lessons[activeLessonIdx];
       const part = lesson.parts[activePartIdx] || lesson.parts[0];
 
       const bg = lmsCtx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, "#050d1e"); bg.addColorStop(1, "#02050c");
+      bg.addColorStop(0, "#050e24"); bg.addColorStop(0.55, "#091836"); bg.addColorStop(1, "#030712");
       lmsCtx.fillStyle = bg; lmsCtx.fillRect(0, 0, W, H);
 
-      lmsCtx.strokeStyle = "rgba(0,229,255,0.06)"; lmsCtx.lineWidth = 1;
-      const off = (t * 22) % 48;
-      for (let x = off; x < W; x += 48) { lmsCtx.beginPath(); lmsCtx.moveTo(x, 0); lmsCtx.lineTo(x, H); lmsCtx.stroke(); }
-      for (let y = off; y < H; y += 48) { lmsCtx.beginPath(); lmsCtx.moveTo(0, y); lmsCtx.lineTo(W, y); lmsCtx.stroke(); }
+      lmsCtx.strokeStyle = "rgba(0,229,255,0.05)"; lmsCtx.lineWidth = 1;
+      const off = (t * 24) % 56;
+      for (let x = off; x < W; x += 56) { lmsCtx.beginPath(); lmsCtx.moveTo(x, 0); lmsCtx.lineTo(x, H); lmsCtx.stroke(); }
+      for (let y = off; y < H; y += 56) { lmsCtx.beginPath(); lmsCtx.moveTo(0, y); lmsCtx.lineTo(W, y); lmsCtx.stroke(); }
 
-      lmsCtx.fillStyle = activeCourse.accent; lmsCtx.font = "800 17px system-ui"; lmsCtx.textAlign = "left";
-      lmsCtx.fillText(activeCourse.badge + "  •  PART " + (activePartIdx + 1) + "/2", 34, 42);
+      lmsCtx.fillStyle = "rgba(2,6,23,0.75)"; lmsCtx.fillRect(0, 0, W, 68);
+      lmsCtx.fillStyle = activeCourse.accent; lmsCtx.font = "900 22px Cairo, system-ui"; lmsCtx.textAlign = "right";
+      lmsCtx.fillText(activeCourse.badge + "  •  " + part.head, W - 36, 43);
+      lmsCtx.fillStyle = "#fbbf24"; lmsCtx.textAlign = "left"; lmsCtx.font = "800 19px Cairo, system-ui";
+      lmsCtx.fillText("المشهد " + (activePartIdx + 1) + " من " + lesson.parts.length, 36, 43);
 
-      // Animated Flow Diagram
-      const cy = 240;
-      lmsCtx.strokeStyle = "rgba(148,163,184,0.35)"; lmsCtx.lineWidth = 5;
-      lmsCtx.beginPath(); lmsCtx.moveTo(190, cy); lmsCtx.lineTo(770, cy); lmsCtx.stroke();
+      const cy = 220;
+      lmsCtx.strokeStyle = "rgba(148,163,184,0.35)"; lmsCtx.lineWidth = 6;
+      lmsCtx.beginPath(); lmsCtx.moveTo(220, cy); lmsCtx.lineTo(1060, cy); lmsCtx.stroke();
 
-      const px = 210 + ((t * 170) % 540);
+      const px = 1040 - ((t * 220) % 800);
       lmsCtx.fillStyle = part.color;
-      lmsCtx.beginPath(); lmsCtx.arc(px, cy, 11, 0, Math.PI * 2); lmsCtx.fill();
+      lmsCtx.beginPath(); lmsCtx.arc(px, cy, 13 + Math.sin(t * 6) * 3, 0, Math.PI * 2); lmsCtx.fill();
 
-      const boxes = [[190, part.src, "#38bdf8"], [480, part.fw, part.color], [770, part.dst, "#34d399"]];
+      const boxes = [
+        [1040, part.src, "#38bdf8", "المصدر (Source)"],
+        [640, part.mid, part.color, "آلية الحماية (Engine)"],
+        [240, part.dst, "#34d399", "النتيجة (Verdict)"]
+      ];
       boxes.forEach((b) => {
-        lmsCtx.fillStyle = "#08142a"; lmsCtx.strokeStyle = b[2]; lmsCtx.lineWidth = 3;
-        lmsCtx.beginPath(); lmsCtx.roundRect(b[0] - 105, cy - 60, 210, 120, 18); lmsCtx.fill(); lmsCtx.stroke();
-        lmsCtx.fillStyle = "#ffffff"; lmsCtx.font = "900 17px monospace"; lmsCtx.textAlign = "center";
-        lmsCtx.fillText(b[1], b[0], cy + 6);
+        lmsCtx.fillStyle = "#08142a"; lmsCtx.strokeStyle = b[2]; lmsCtx.lineWidth = 3.5;
+        lmsCtx.beginPath(); lmsCtx.roundRect(b[0] - 135, cy - 68, 270, 136, 20); lmsCtx.fill(); lmsCtx.stroke();
+        lmsCtx.fillStyle = b[2]; lmsCtx.font = "700 15px Cairo, system-ui"; lmsCtx.textAlign = "center";
+        lmsCtx.fillText(b[3], b[0], cy - 26);
+        lmsCtx.fillStyle = "#ffffff"; lmsCtx.font = "900 23px Cairo, system-ui";
+        lmsCtx.fillText(b[1], b[0], cy + 20);
       });
 
-      // Audio Bars
-      for (let i = 0; i < 24; i++) {
-        const bh = lmsAudio.paused ? 5 : (7 + Math.abs(Math.sin(t * 7 + i * 0.6)) * 22);
-        lmsCtx.fillStyle = part.color;
-        lmsCtx.fillRect(360 + i * 10, 408 - bh, 6, bh);
+      const bullets = part.bullets || [];
+      bullets.forEach((txt, i) => {
+        const bx = 90 + i * 380;
+        const activeCard = i === (Math.floor(t * 0.9) % bullets.length);
+        lmsCtx.fillStyle = activeCard ? "rgba(0,229,255,0.14)" : "rgba(8,18,38,0.9)";
+        lmsCtx.strokeStyle = activeCard ? "#fbbf24" : "rgba(255,255,255,0.14)";
+        lmsCtx.lineWidth = 2.5;
+        lmsCtx.beginPath(); lmsCtx.roundRect(bx, 385, 345, 165, 18); lmsCtx.fill(); lmsCtx.stroke();
+        lmsCtx.fillStyle = "#fbbf24"; lmsCtx.font = "900 23px Cairo, system-ui"; lmsCtx.textAlign = "center";
+        lmsCtx.fillText("نقطة " + (i + 1), bx + 172, 435);
+        lmsCtx.fillStyle = "#f8fafc"; lmsCtx.font = "800 19px Cairo, system-ui";
+        lmsCtx.fillText(txt, bx + 172, 492, 315);
+      });
+
+      for (let i = 0; i < 32; i++) {
+        const bh = lmsAudio.paused ? 6 : (8 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 28);
+        lmsCtx.fillStyle = i % 2 === 0 ? part.color : "#fbbf24";
+        lmsCtx.fillRect(464 + i * 11, 660 - bh, 6, bh);
       }
+
       lmsRaf = requestAnimationFrame(drawLmsVideo);
     }
 
@@ -2660,14 +2810,13 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       document.getElementById("lmsSidePct").textContent = p.pct + "%";
       document.getElementById("lmsSideFill").style.width = p.pct + "%";
 
-      const listEl = document.getElementById("lmsLessonList");
-      listEl.innerHTML = activeCourse.lessons.map((l, idx) => {
+      document.getElementById("lmsLessonList").innerHTML = activeCourse.lessons.map((l, idx) => {
         const done = Boolean(lmsDone[l.id]);
         const unlocked = idx === 0 || Boolean(lmsDone[activeCourse.lessons[idx - 1].id]);
         const cls = "lms-lesson-item" + (idx === activeLessonIdx ? " active" : "") + (done ? " done" : "") + (!unlocked ? " locked" : "");
         const icon = done ? "&#9989;" : (unlocked ? "&#9654;" : "&#128274;");
         return `<div class="${cls}" data-pick-lesson="${idx}">
-          <span style="font-size:.82rem;font-weight:700;line-height:1.4">${l.title}</span>
+          <span style="font-size:.82rem;font-weight:700;line-height:1.45">${l.title}</span>
           <span>${icon}</span>
         </div>`;
       }).join("");
@@ -2677,28 +2826,29 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       activeLessonIdx = idx;
       activePartIdx = 0;
       const lesson = activeCourse.lessons[idx];
+      document.getElementById("lmsLessonLabel").textContent = lesson.title;
+      document.getElementById("lmsAfterVideoBar").classList.remove("show");
+      switchLmsView("video");
       renderLmsSidebar();
       loadPart(0, autoPlay);
 
-      // Render Mini-Quiz Under Video
-      const qBox = document.getElementById("lmsQuizQuestions");
-      qBox.innerHTML = lesson.quiz.map((q, qi) => `
+      document.getElementById("lmsQuizQuestions").innerHTML = lesson.quiz.map((q, qi) => `
         <div class="exam-q">
-          <div style="font-weight:800;margin-bottom:6px;font-size:.88rem">${qi + 1}) ${q.q}</div>
+          <div style="font-weight:800;margin-bottom:8px;font-size:.92rem">${qi + 1}) ${q.q}</div>
           ${q.opts.map((o, oi) => `<label class="exam-opt"><input type="radio" name="lq_${qi}" value="${oi}"/><span>${o}</span></label>`).join("")}
         </div>
       `).join("");
       const isDone = Boolean(lmsDone[lesson.id]);
-      document.getElementById("lmsQuizState").textContent = isDone ? "تم اجتياز هذا الدرس ✓" : "مطلوب إجابة صحيحة للانتقال للتالي";
+      document.getElementById("lmsQuizState").textContent = isDone ? "تم اجتياز هذا الدرس بنجاح ✓" : "أجب بشكل صحيح لفتح الدرس التالي";
       document.getElementById("lmsNextLessonBtn").style.display = (isDone && idx < activeCourse.lessons.length - 1) ? "inline-flex" : "none";
     }
 
     function loadPart(pIdx, autoPlay) {
-      activePartIdx = pIdx;
       const lesson = activeCourse.lessons[activeLessonIdx];
-      const part = lesson.parts[pIdx];
+      activePartIdx = Math.max(0, Math.min(lesson.parts.length - 1, pIdx));
+      const part = lesson.parts[activePartIdx];
       document.getElementById("lmsSub").textContent = part.sub;
-      document.getElementById("lmsTimeTxt").textContent = "المشهد " + (pIdx + 1) + " / " + lesson.parts.length;
+      document.getElementById("lmsTimeTxt").textContent = "المشهد " + (activePartIdx + 1) + " / " + lesson.parts.length;
       lmsAudio.src = part.audio;
       lmsAudio.playbackRate = LMS_SPEEDS[lmsSpeedIdx];
       if (autoPlay) {
@@ -2713,8 +2863,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     lmsAudio.addEventListener("timeupdate", () => {
       if (!isFinite(lmsAudio.duration) || lmsAudio.duration <= 0) return;
       const lesson = activeCourse.lessons[activeLessonIdx];
-      const partPct = lmsAudio.currentTime / lmsAudio.duration;
-      const totalPct = ((activePartIdx + partPct) / lesson.parts.length) * 100;
+      const totalPct = ((activePartIdx + (lmsAudio.currentTime / lmsAudio.duration)) / lesson.parts.length) * 100;
       document.getElementById("lmsSeekFill").style.width = totalPct.toFixed(1) + "%";
     });
 
@@ -2724,6 +2873,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         loadPart(activePartIdx + 1, true);
       } else {
         document.getElementById("lmsPlayBtn").innerHTML = "&#8635; إعادة الدرس";
+        document.getElementById("lmsAfterVideoBar").classList.add("show");
       }
     });
 
@@ -2735,46 +2885,38 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       lmsRaf = requestAnimationFrame(drawLmsVideo);
     }
 
-    catEl?.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-open-course]");
-      if (card) openCourse(Number(card.getAttribute("data-open-course")));
-    });
-
+    catEl?.addEventListener("click", (e) => { const card = e.target.closest("[data-open-course]"); if (card) openCourse(Number(card.getAttribute("data-open-course"))); });
     document.getElementById("lmsLessonList")?.addEventListener("click", (e) => {
       const row = e.target.closest("[data-pick-lesson]");
       if (!row || row.classList.contains("locked")) return;
       loadLesson(Number(row.getAttribute("data-pick-lesson")), true);
     });
-
+    document.getElementById("lmsTabVideo")?.addEventListener("click", () => switchLmsView("video"));
+    document.getElementById("lmsTabQuiz")?.addEventListener("click", () => switchLmsView("quiz"));
+    document.getElementById("lmsGoQuizBtn")?.addEventListener("click", () => switchLmsView("quiz"));
+    document.getElementById("lmsBackToVideoBtn")?.addEventListener("click", () => switchLmsView("video"));
+    document.getElementById("lmsPartPrevBtn")?.addEventListener("click", () => loadPart(activePartIdx - 1, true));
+    document.getElementById("lmsPartNextBtn")?.addEventListener("click", () => loadPart(activePartIdx + 1, true));
     document.getElementById("lmsPlayBtn")?.addEventListener("click", () => {
-      if (lmsAudio.paused) {
-        lmsAudio.play().catch(() => {});
-        document.getElementById("lmsPlayBtn").innerHTML = "&#10074;&#10074; إيقاف مؤقت";
-      } else {
-        lmsAudio.pause();
-        document.getElementById("lmsPlayBtn").innerHTML = "&#9654; تشغيل الدرس";
-      }
+      if (lmsAudio.paused) { lmsAudio.play().catch(() => {}); document.getElementById("lmsPlayBtn").innerHTML = "&#10074;&#10074; إيقاف مؤقت"; }
+      else { lmsAudio.pause(); document.getElementById("lmsPlayBtn").innerHTML = "&#9654; تشغيل الدرس"; }
     });
-
     document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       lmsSpeedIdx = (lmsSpeedIdx + 1) % LMS_SPEEDS.length;
       lmsAudio.playbackRate = LMS_SPEEDS[lmsSpeedIdx];
       e.target.textContent = LMS_SPEEDS[lmsSpeedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
     });
-
     document.getElementById("lmsFsBtn")?.addEventListener("click", () => {
       const el = document.getElementById("lmsPlayerFsTarget");
       if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});
     });
-
     document.getElementById("lmsCloseBtn")?.addEventListener("click", () => {
       lmsModal.classList.remove("open");
       lmsAudio.pause();
       cancelAnimationFrame(lmsRaf);
       if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
     });
-
     document.getElementById("lmsCheckQuizBtn")?.addEventListener("click", () => {
       const lesson = activeCourse.lessons[activeLessonIdx];
       let ok = 0;
@@ -2788,37 +2930,31 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         saveLmsDone();
         renderLmsSidebar();
         st.style.color = "#34d399";
-        st.textContent = "ممتاز! اجتزت اختبار الدرس (" + ok + "/" + lesson.quiz.length + ") ✓";
+        st.textContent = "أحسنت! اجتزت اختبار الدرس (" + ok + "/" + lesson.quiz.length + ") ✓";
         if (activeLessonIdx < activeCourse.lessons.length - 1) {
           document.getElementById("lmsNextLessonBtn").style.display = "inline-flex";
         }
       } else {
         st.style.color = "#fca5a5";
-        st.textContent = "إجابتك " + ok + "/" + lesson.quiz.length + " — راجع الفيديو وحاول مرة تانية!";
+        st.textContent = "نتيجتك " + ok + "/" + lesson.quiz.length + " — راجع الفيديو وحاول مجدداً.";
       }
     });
-
     document.getElementById("lmsNextLessonBtn")?.addEventListener("click", () => {
       if (activeLessonIdx < activeCourse.lessons.length - 1) loadLesson(activeLessonIdx + 1, true);
     });
-
-    // ربط رابط الكورسات العلوي وكروت المكتبة القديمة
     document.getElementById("navCoursesBtn")?.addEventListener("click", (e) => {
       e.preventDefault();
       document.querySelector('[data-room="room6"]')?.click();
       document.getElementById("siyajLmsCatalog")?.scrollIntoView({ behavior: "smooth" });
     });
-
     renderCatalog();
 
-    // =========================================================================
     // B. STUDY GUIDES + PDF EXPORT
-    // =========================================================================
     const GUIDES = [
-      { title: "01 — هندسة الجدران النارية (Firewalls) وجدار التطبيقات WAF", html: `<h4>1. المقارنة المعمارية</h4><p><strong>Packet Filter (L3/L4):</strong> يفحص IP وPort فقط.<br><strong>Stateful Firewall:</strong> يتتبع جدول جلسات TCP ويرفض ACK المزيف.<br><strong>WAF (L7):</strong> يفحص محتوى HTTP/HTTPS ويحظر SQLi وXSS.</p><h4>2. أوامر UFW / iptables العملية</h4><pre>sudo ufw default deny incoming\nsudo ufw allow 443/tcp\nsudo ufw allow from 41.44.12.90 to any port 2222 proto tcp\nsudo ufw enable &amp;&amp; sudo ufw status numbered</pre>` },
-      { title: "02 — تأمين سيرفرات Linux وصد اختراقات SSH", html: `<h4>1. إعدادات /etc/ssh/sshd_config الموصى بها</h4><pre>Port 2222\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\nMaxAuthTries 3</pre><h4>2. تفعيل Fail2Ban و auditd</h4><pre>sudo apt install -y fail2ban auditd\nsudo systemctl enable --now fail2ban auditd</pre>` },
-      { title: "03 — عمليات SOC Tier 1 واستعلامات Splunk SPL", html: `<h4>1. أهم أحداث Windows Security</h4><p><strong>4625:</strong> دخول فاشل · <strong>4624:</strong> دخول ناجح · <strong>4688:</strong> تشغيل عملية جديدة · <strong>4720:</strong> إنشاء حساب.</p><h4>2. استعلامات Splunk SPL الجاهزة</h4><pre>index=auth action=failure | stats count by src_ip, user | where count &gt; 5\nindex=windows EventCode=4688 CommandLine="*-enc*" | table _time, host, user, CommandLine</pre>` },
-      { title: "04 — اختبار اختراق الويب وإغلاق ثغرات OWASP Top 10", html: `<h4>1. إغلاق SQL Injection بـ Prepared Statements</h4><pre>const stmt = db.prepare("SELECT * FROM users WHERE user = ?").bind(user);</pre><h4>2. إغلاق IDOR و JWT alg:none</h4><pre>SELECT * FROM invoices WHERE id = ? AND owner_uid = ?;\njwt.verify(token, pubKey, { algorithms: ["RS256"] });</pre>` }
+      { title: "01 — هندسة Firewalls و WAF", html: `<h4>1. المقارنة المعمارية بين أجيال الجدران النارية</h4><p><strong>Packet Filter (L3/L4):</strong> يفحص IP و Port فقط.<br><strong>Stateful Firewall:</strong> يتتبع State Table ويرفض ACK المزيف.<br><strong>WAF (Layer 7):</strong> يفحص HTTP Payload ويحظر SQLi و XSS.</p><h4>2. أوامر UFW العملية</h4><pre>sudo ufw default deny incoming\nsudo ufw allow 443/tcp\nsudo ufw allow from 41.44.12.90 to any port 2222 proto tcp\nsudo ufw enable &amp;&amp; sudo ufw status numbered</pre>` },
+      { title: "02 — تأمين Linux و SSH Hardening", html: `<h4>1. الإعدادات القياسية لملف /etc/ssh/sshd_config</h4><pre>Port 2222\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\nMaxAuthTries 3</pre><h4>2. تفعيل Fail2Ban و auditd</h4><pre>sudo apt install -y fail2ban auditd\nsudo systemctl enable --now fail2ban auditd</pre>` },
+      { title: "03 — عمليات SOC Tier 1 و Splunk SPL", html: `<h4>1. أهم Windows Security Event IDs</h4><p><strong>4625:</strong> دخول فاشل · <strong>4624:</strong> دخول ناجح · <strong>4688:</strong> Process Creation.</p><h4>2. استعلامات Splunk SPL الجاهزة</h4><pre>index=auth action=failure | stats count by src_ip, user | where count &gt; 5\nindex=windows EventCode=4688 CommandLine="*-enc*" | table _time, host, user, CommandLine</pre>` },
+      { title: "04 — اختبار اختراق OWASP Top 10", html: `<h4>1. إغلاق SQL Injection بـ Prepared Statements</h4><pre>const stmt = db.prepare("SELECT * FROM users WHERE user = ?").bind(user);</pre><h4>2. إغلاق IDOR و JWT alg:none</h4><pre>SELECT * FROM invoices WHERE id = ? AND owner_uid = ?;\njwt.verify(token, pubKey, { algorithms: ["RS256"] });</pre>` }
     ];
     let curGuide = 0;
     const studyModal = document.getElementById("siyajStudyModal");
@@ -2829,7 +2965,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     }
     function exportPdf(title, inner) {
       const w = window.open("", "_blank", "width=920,height=760");
-      if (!w) { alert("يرجى السماح بالنوافذ المنبثقة لحفظ PDF."); return; }
+      if (!w) { alert("يرجى السماح بالنوافذ المنبثقة لحفظ ملف PDF."); return; }
       w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:'Segoe UI',Tahoma,sans-serif;color:#0f172a;padding:32px;line-height:1.8;max-width:820px;margin:auto}h2{border-right:4px solid #d97706;padding-right:10px}pre{direction:ltr;text-align:left;background:#f1f5f9;border:1px solid #cbd5e1;padding:12px;border-radius:8px}@media print{.np{display:none}}</style></head><body><button class="np" onclick="window.print()" style="background:#0284c7;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;margin-bottom:14px">حفظ كـ PDF</button>${inner}<script>setTimeout(()=>window.print(),300)<\/script></body></html>`);
       w.document.close();
     }
@@ -2838,29 +2974,26 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     document.getElementById("studyCloseBtn")?.addEventListener("click", () => studyModal.classList.remove("open"));
     document.getElementById("studyTabs")?.addEventListener("click", (e) => { const b = e.target.closest("[data-st]"); if (b) renderGuide(Number(b.getAttribute("data-st"))); });
     document.getElementById("studyPdfBtn")?.addEventListener("click", () => exportPdf(GUIDES[curGuide].title, "<h2>" + GUIDES[curGuide].title + "</h2>" + GUIDES[curGuide].html));
-    document.getElementById("studyAllPdfBtn")?.addEventListener("click", () => exportPdf("Siyaj Complete Handbook", GUIDES.map((g) => "<h2>" + g.title + "</h2>" + g.html).join("<hr>")));
+    document.getElementById("studyAllPdfBtn")?.addEventListener("click", () => exportPdf("كتاب أكاديمية سياج الشامل", GUIDES.map((g) => "<h2>" + g.title + "</h2>" + g.html).join("<hr>")));
 
-    // =========================================================================
     // C. PROCTORED 15-QUESTION TIMED FINAL EXAM (15:00 Timer + 80% Pass)
-    // =========================================================================
     const QUESTIONS = [
-      { q: "1) أي جدار ناري يكتشف ويحظر هجوم SQL Injection داخل طلب HTTPS على Port 443؟", opts: ["Packet Filter (L3/L4)", "Stateful Firewall", "WAF / Layer 7 Proxy", "تغيير البورت"], ans: 2, exp: "الـ WAF يفك فحص Layer 7 ويكتشف حمولات SQLi/XSS." },
-      { q: "2) لماذا يرفض الـ Stateful Firewall حزمة TCP ACK مفردة بدون مصافحة؟", opts: ["غير مسجّلة في State Table", "حجمها صغير", "تستخدم IPv4", "لأنه يحظر TCP"], ans: 0, exp: "جدول الجلسات يرفض أي حزمة لا تنتمي لجلسة TCP قائمة." },
-      { q: "3) ما الإعدادان الأهم في sshd_config لإيقاف تخمين كلمات مرور SSH نهائياً؟", opts: ["تغيير Port إلى 2222", "PermitRootLogin no و PasswordAuthentication no", "إيقاف UFW", "تشغيل Telnet"], ans: 1, exp: "إلغاء دخول root وكلمات المرور وفرض مفاتيح Ed25519 يوقف التخمين جذرياً." },
-      { q: "4) ما وظيفة Fail2Ban على سيرفرات Linux؟", opts: ["تشفير القرص", "مراقبة auth.log وحظر الـ IP المهاجم تلقائياً", "فحص XSS", "إدارة DNS"], ans: 1, exp: "Fail2Ban يحظر أي IP يتجاوز maxretry تلقائياً في UFW/iptables." },
-      { q: "5) في سجلات Windows Security، ظهور 4625 بكثرة يتبعه 4624 من نفس الـ IP يعني:", opts: ["تحديث طبيعي", "نجاح هجوم Brute-Force واختراق الحساب", "إعادة تشغيل", "خطأ طابعة"], ans: 1, exp: "4625 = فشل دخول، 4624 = نجاح دخول بعده مباشرة يؤكد الاختراق." },
-      { q: "6) أي Windows Event ID يراقبه محلل SOC لرصد تشغيل PowerShell المشفّر (-enc)؟", opts: ["4625", "4688 (Process Creation)", "1102", "4740"], ans: 1, exp: "Event ID 4688 يسجّل تفاصيل الأوامر عند تشغيل كل عملية جديدة." },
-      { q: "7) جهاز يرسل استعلامات DNS TXT كل 30 ثانية بالضبط لنطاق .xyz مشبوه؛ هذا يدل على:", opts: ["تحديث النظام", "نبضات C2 Beaconing", "فحص شبكة داخلي", "نسخ احتياطي"], ans: 1, exp: "الإشارات الدورية المنتظمة لنطاق مشبوه علامة كلاسيكية لـ C2." },
-      { q: "8) ما الإجراء الفوري الأول عند تأكد محلل SOC من إصابة جهاز بـ C2 Beacon؟", opts: ["عزل الجهاز عبر EDR وحظر الـ IOCs وإبطال الجلسات", "تجاهل التنبيه", "مسح السجلات", "تغيير خلفية الشاشة"], ans: 0, exp: "الاحتواء السريع (Containment) يمنع الانتشار الجانبي وتسريب البيانات." },
-      { q: "9) ما الحل البرمجي الجذري لثغرة SQL Injection؟", opts: ["Prepared Statements / Parameterized Queries", "إخفاء الأخطاء فقط", "تشفير اسم الجدول", "فلترة JavaScript فقط"], ans: 0, exp: "Prepared Statements تفصل بنية SQL عن قيم المدخلات تماماً." },
-      { q: "10) تغيير /invoice?id=1042 إلى 1001 كشف فاتورة المدير؛ ما اسم الثغرة؟", opts: ["CSRF", "IDOR / Broken Access Control", "Buffer Overflow", "DoS"], ans: 1, exp: "IDOR يحدث عند غياب التحقق من ملكية المستخدم للسجل على السيرفر." },
-      { q: "11) كيف يمنع السيرفر هجوم تزوير JWT عبر alg:none؟", opts: ["تثبيت خوارزمية RS256 على السيرفر ورفض none", "تخزين التوكن في Cookie فقط", "إزالة exp", "استخدام MD5"], ans: 0, exp: "يجب فرض قائمة خوارزميات موقّعة ثابتة في كود التحقق بالسيرفر." },
-      { q: "12) أي أداة Linux تُستخدم لتوثيق أوامر sudo الحساسة وإرسالها للـ SIEM؟", opts: ["ping", "auditd / journalctl", "nano", "zip"], ans: 1, exp: "auditd يراقب مكالمات النظام والأوامر الإدارية بدقة عالية." },
-      { q: "13) أي استعلام Splunk SPL يعزل عناوين الـ IP التي تجاوزت 5 محاولات دخول فاشلة؟", opts: ["index=auth action=failure | stats count by src_ip | where count > 5", "index=auth | delete", "ping src_ip", "SELECT * FROM auth"], ans: 0, exp: "أمر stats count by مع where count > 5 يعزل مصادر الـ Brute-Force." },
-      { q: "14) في تحليل رسائل التصيد، ما السجل الذي يحدد سياسة رفض الرسائل المزوّرة (p=reject)؟", opts: ["DMARC", "A Record", "CNAME", "PTR"], ans: 0, exp: "سجل DMARC يربط SPF وDKIM ويحدد سياسة p=reject ضد انتحال النطاق." },
-      { q: "15) ما المقصود بتقنية MITRE ATT&CK T1059.001 في تقارير SOC؟", opts: ["تنفيذ أوامر خبيثة عبر PowerShell", "هجوم DDoS", "فحص منافذ Nmap", "تشفير HTTPS"], ans: 0, exp: "T1059.001 تشير تحديداً إلى Command and Scripting Interpreter: PowerShell." }
+      { q: "1) أي جدار ناري يكتشف ويحظر هجوم SQL Injection داخل طلب HTTPS على Port 443؟", opts: ["Packet Filter (L3/L4)", "Stateful Firewall", "WAF (Layer 7)", "تغيير رقم البورت"], ans: 2, exp: "الـ WAF يفحص محتوى HTTP في Layer 7." },
+      { q: "2) لماذا يرفض Stateful Firewall حزمة TCP ACK مفردة دون مصافحة سابقة؟", opts: ["لأنها غير مسجّلة في State Table", "لأن حجمها صغير", "لأنها IPv4", "لأنه يحظر كل الاتصالات"], ans: 0, exp: "جدول الجلسات يرفض أي حزمة لا تنتمي لجلسة TCP قائمة." },
+      { q: "3) ما الإعدادان الأهم في sshd_config لإيقاف تخمين كلمات مرور SSH نهائياً؟", opts: ["تغيير Port فقط", "PermitRootLogin no و PasswordAuthentication no", "إيقاف UFW", "تشغيل Telnet"], ans: 1, exp: "منع root وكلمات المرور وفرض مفاتيح Ed25519 يوقف التخمين." },
+      { q: "4) ما وظيفة خدمة Fail2Ban على خوادم Linux؟", opts: ["تشفير القرص", "مراقبة auth.log وحظر الـ IP المهاجم تلقائياً", "تصميم الواجهات", "تغيير DNS"], ans: 1, exp: "Fail2Ban يحظر أي IP يتجاوز عدد المحاولات في UFW/iptables." },
+      { q: "5) في سجلات Windows، تكرار Event ID 4625 ثم ظهور 4624 من نفس الـ IP يدل على:", opts: ["تحديث طبيعي", "نجاح هجوم Brute Force واختراق الحساب", "إعادة تشغيل", "خطأ طابعة"], ans: 1, exp: "4625 فشل دخول و4624 نجاح دخول بعده يؤكد الاختراق." },
+      { q: "6) أي Event ID يراقبه محلل SOC لرصد تشغيل أوامر PowerShell مشفّرة (-enc)؟", opts: ["4625", "4688 (Process Creation)", "1102", "4740"], ans: 1, exp: "Event ID 4688 يسجّل تفاصيل سطر الأوامر لكل عملية جديدة." },
+      { q: "7) إرسال جهاز لإشارات DNS TXT كل 30 ثانية لنطاق مشبوه يدل على:", opts: ["تحديث المتصفح", "اتصال بخادم C2 Beaconing", "نسخ احتياطي", "فحص طابعة"], ans: 1, exp: "الإشارات الدورية المنتظمة لنطاق مشبوه علامة كلاسيكية لـ C2." },
+      { q: "8) ما الإجراء الفوري الأول عند تأكيد إصابة جهاز بـ C2 Beacon؟", opts: ["عزل الجهاز عبر EDR وحظر الـ IOCs وإبطال الجلسات", "تجاهل التنبيه", "مسح السجلات", "إطفاء الشاشة"], ans: 0, exp: "الاحتواء السريع يمنع الانتشار الجانبي وتسريب البيانات." },
+      { q: "9) ما الحل البرمجي الجذري لإغلاق ثغرة SQL Injection؟", opts: ["Prepared Statements / Parameterized Queries", "إخفاء رسائل الخطأ فقط", "تغيير اسم الجدول", "فلترة JavaScript فقط"], ans: 0, exp: "Prepared Statements تفصل الكود عن البيانات تماماً." },
+      { q: "10) تعديل رقم الفاتورة في الرابط كشف بيانات مستخدم آخر؛ ما اسم الثغرة؟", opts: ["CSRF", "IDOR / Broken Access Control", "Buffer Overflow", "DoS"], ans: 1, exp: "تحدث IDOR عند غياب التحقق من ملكية السجل في الخادم." },
+      { q: "11) كيف يمنع الخادم تزوير توكن JWT عبر alg:none؟", opts: ["تثبيت خوارزمية RS256 على الخادم ورفض none", "تخزين التوكن في المتصفح", "حذف exp", "استخدام MD5"], ans: 0, exp: "تثبيت الخوارزمية الموقّعة على الخادم يغلق الثغرة تماماً." },
+      { q: "12) أي أداة Linux تُستخدم لتدقيق ومراقبة أوامر sudo الحساسة؟", opts: ["ping", "auditd / journalctl", "nano", "zip"], ans: 1, exp: "auditd يسجّل الأوامر الإدارية الحساسة للتحقيق الأمني." },
+      { q: "13) أي استعلام Splunk SPL يعزل العناوين التي تجاوزت 5 محاولات دخول فاشلة؟", opts: ["index=auth action=failure | stats count by src_ip | where count > 5", "index=auth | delete", "ping src_ip", "SELECT * FROM auth"], ans: 0, exp: "استخدام stats count by مع where يعزل مصادر التخمين." },
+      { q: "14) في تحليل التصيد، ما السجل الذي يحدد سياسة رفض الرسائل المنتحلة (p=reject)؟", opts: ["DMARC", "A Record", "CNAME", "PTR"], ans: 0, exp: "سجل DMARC يربط SPF و DKIM ويحدد سياسة الرفض." },
+      { q: "15) إلى ماذا تشير التقنية MITRE ATT&CK T1059.001؟", opts: ["تنفيذ أوامر خبيثة عبر PowerShell", "هجوم DDoS", "فحص Nmap", "تشفير HTTPS"], ans: 0, exp: "T1059.001 تشير إلى تنفيذ أوامر عبر PowerShell." }
     ];
-
     const examModal = document.getElementById("siyajExamModal");
     const examBox = document.getElementById("examQuestionsBox");
     const examBanner = document.getElementById("examResultBanner");
@@ -2868,39 +3001,28 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     let examSec = 900, examInt = null;
 
     function startExamTimer() {
-      clearInterval(examInt);
-      examSec = 900;
+      clearInterval(examInt); examSec = 900;
       const tick = () => {
-        const m = Math.floor(examSec / 60), s = examSec % 60;
-        examTimerEl.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        examTimerEl.textContent = String(Math.floor(examSec / 60)).padStart(2, "0") + ":" + String(examSec % 60).padStart(2, "0");
         if (examSec <= 0) { clearInterval(examInt); document.getElementById("examSubmitBtn")?.click(); }
         examSec--;
       };
-      tick();
-      examInt = setInterval(tick, 1000);
+      tick(); examInt = setInterval(tick, 1000);
     }
-
     function renderExam() {
       examBox.innerHTML = QUESTIONS.map((item, qi) =>
-        '<div class="exam-q" id="exCard_' + qi + '"><div style="font-weight:800;margin-bottom:6px">' + item.q + '</div>' +
+        '<div class="exam-q"><div style="font-weight:800;margin-bottom:6px">' + item.q + '</div>' +
         item.opts.map((opt, oi) => '<label class="exam-opt"><input type="radio" name="exq_' + qi + '" value="' + oi + '" /><span>' + opt + '</span></label>').join("") +
         '<div id="exExp_' + qi + '" style="display:none;margin-top:8px;font-size:.8rem;padding:7px 10px;border-radius:8px"></div></div>'
       ).join("");
       const saved = JSON.parse(localStorage.getItem("siyaj_exam_result") || "null");
-      document.getElementById("examStatusNote").textContent = saved ? ("آخر نتيجة: " + saved.score + "/15 (" + saved.pct + "%) — " + (saved.passed ? "ناجح ✓" : "أعد المحاولة")) : "الاختبار يتطلب 12/15 (80%) للنجاح";
+      document.getElementById("examStatusNote").textContent = saved ? ("آخر نتيجة: " + saved.score + "/15 (" + saved.pct + "%) — " + (saved.passed ? "ناجح ✓" : "أعد المحاولة")) : "يتطلب 12/15 (80%) للنجاح";
     }
-
-    function openExam() {
-      examBanner.style.display = "none";
-      renderExam();
-      examModal.classList.add("open");
-      startExamTimer();
-    }
+    function openExam() { examBanner.style.display = "none"; renderExam(); examModal.classList.add("open"); startExamTimer(); }
     document.getElementById("siyajExamBtn")?.addEventListener("click", openExam);
     document.getElementById("lmsOpenExamBtn")?.addEventListener("click", () => { lmsModal.classList.remove("open"); lmsAudio.pause(); openExam(); });
     document.getElementById("examCloseBtn")?.addEventListener("click", () => { clearInterval(examInt); examModal.classList.remove("open"); });
     document.getElementById("examResetBtn")?.addEventListener("click", openExam);
-
     document.getElementById("examSubmitBtn")?.addEventListener("click", () => {
       clearInterval(examInt);
       let score = 0;
@@ -2913,7 +3035,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           expEl.style.display = "block";
           expEl.style.background = ok ? "rgba(16,185,129,.14)" : "rgba(239,68,68,.14)";
           expEl.style.color = ok ? "#34d399" : "#fca5a5";
-          expEl.textContent = (ok ? "✓ إجابة صحيحة — " : "✗ الإجابة الصحيحة: " + item.opts[item.ans] + " — ") + item.exp;
+          expEl.textContent = (ok ? "✓ صحيح — " : "✗ الصحيح: " + item.opts[item.ans] + " — ") + item.exp;
         }
       });
       const pct = Math.round((score / QUESTIONS.length) * 100);
@@ -2922,28 +3044,113 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       examBanner.style.display = "block";
       examBanner.style.background = passed ? "rgba(16,185,129,.18)" : "rgba(239,68,68,.18)";
       examBanner.style.color = passed ? "#34d399" : "#fca5a5";
-      examBanner.textContent = passed
-        ? ("مبروك! نجحت في الاختبار المعتمد بنتيجة " + score + "/15 (" + pct + "%). الشهادة مفتوحة لك الآن بمجرد جمع 400 XP في المعامل!")
-        : ("نتيجتك: " + score + "/15 (" + pct + "%). تحتاج 12/15 (80%) للنجاح — راجع الشرح تحت كل سؤال وأعد المحاولة.");
-      document.getElementById("examStatusNote").textContent = "النتيجة: " + score + "/15 (" + pct + "%) — " + (passed ? "ناجح ✓" : "أعد المحاولة");
+      examBanner.textContent = passed ? ("مبروك! نجحت بنسبة " + pct + "% (" + score + "/15). الشهادة مفتوحة لك الآن!") : ("نتيجتك " + pct + "% (" + score + "/15) — تحتاج 80% للنجاح.");
     });
 
-    // =========================================================================
-    // D. REAL FULLSCREEN LINUX VM (x86 WebAssembly Kernel)
-    // =========================================================================
+    // D. FULLSCREEN KALI LINUX DESKTOP OS
     const vmModal = document.getElementById("siyajVmModal");
-    const vmWrap = document.getElementById("vmFrameContainer");
     const vmShell = document.getElementById("vmFullscreenShell");
-    let vmLoaded = false;
+    const termOut = document.getElementById("kaliDesktopTermOut");
+    const termIn  = document.getElementById("kaliDesktopTermIn");
+    const fmTree  = document.getElementById("kaliFmTree");
+    const fmPrev  = document.getElementById("kaliFmPreview");
+    const vmWrap  = document.getElementById("vmFrameContainer");
+    let kernelLoaded = false, kCwd = "/root";
+    const kHist = []; let kHPos = 0;
 
-    function bootVm(force) {
-      if (!vmLoaded || force) {
-        vmWrap.innerHTML = '<iframe src="https://copy.sh/v86/?profile=linux26" title="Siyaj Real Linux VM" allow="clipboard-read; clipboard-write; fullscreen"></iframe>';
-        vmLoaded = true;
-      }
+    const KFILES = {
+      "/root/README.txt": "=== SIYAJ KALI LINUX DESKTOP ===\nTarget Lab Host: 10.10.99.50\nTry: nmap -sV 10.10.99.50 | gobuster dir -u http://10.10.99.50 | cat /var/log/auth.log",
+      "/root/targets.txt": "10.10.99.50  siyaj-prod-web\n10.10.5.22   win11-soc-01\n10.0.2.50    api-gateway",
+      "/etc/passwd": "root:x:0:0:root:/root:/usr/bin/zsh\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nsiyaj-admin:x:1000:1000:Siyaj SOC:/home/siyaj-admin:/bin/bash",
+      "/etc/ssh/sshd_config": "Port 2222\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\nAllowUsers siyaj-admin",
+      "/var/log/auth.log": "Dec 11 04:12:01 sshd[4412]: Failed password for root from 185.220.101.44\nDec 11 04:12:03 sshd[4412]: Failed password for root from 185.220.101.44\nDec 11 04:12:05 fail2ban[901]: [sshd] Ban 185.220.101.44",
+      "/var/www/html/robots.txt": "User-agent: *\nDisallow: /admin-backup/\nDisallow: /api/internal-debug"
+    };
+
+    function kPrint(txt, col) {
+      const d = document.createElement("div");
+      d.style.whiteSpace = "pre-wrap";
+      if (col) d.style.color = col;
+      d.textContent = txt;
+      termOut.appendChild(d);
+      termOut.scrollTop = termOut.scrollHeight;
     }
-    document.getElementById("siyajLinuxVmBtn")?.addEventListener("click", () => { bootVm(false); vmModal.classList.add("open"); });
-    document.getElementById("vmReloadBtn")?.addEventListener("click", () => bootVm(true));
+
+    function initKaliDesktop() {
+      if (termOut.childElementCount === 0) {
+        kPrint("Kali GNU/Linux Rolling — Siyaj Cybersecurity Desktop (x86_64)", "#00e5ff");
+        kPrint("Type 'help' for available Kali & Linux commands. Use the left dock to open File Manager, Real Linux Kernel VM, or Oracle VNC.\n", "#94a3b8");
+      }
+      fmTree.innerHTML = Object.keys(KFILES).map((p) =>
+        '<div style="padding:7px 9px;border-radius:7px;cursor:pointer;color:#e2e8f0;margin-bottom:4px;background:rgba(255,255,255,.04)" data-kfile="' + p + '">&#128196; ' + p + '</div>'
+      ).join("");
+    }
+
+    fmTree?.addEventListener("click", (e) => {
+      const el = e.target.closest("[data-kfile]");
+      if (el) fmPrev.textContent = "=== " + el.getAttribute("data-kfile") + " ===\n\n" + KFILES[el.getAttribute("data-kfile")];
+    });
+
+    function switchKaliApp(app) {
+      document.querySelectorAll("[data-kapp]").forEach((b) => b.classList.toggle("active", b.getAttribute("data-kapp") === app));
+      document.querySelectorAll(".kali-win").forEach((w) => w.classList.toggle("open", w.id === "kWin-" + app));
+      if (app === "kernel" && !kernelLoaded) {
+        vmWrap.innerHTML = '<iframe src="https://copy.sh/v86/?profile=linux26" style="width:100%;height:100%;border:0" title="Real Linux Kernel"></iframe>';
+        kernelLoaded = true;
+      }
+      if (app === "term") setTimeout(() => termIn?.focus(), 60);
+    }
+    document.querySelectorAll("[data-kapp]").forEach((b) => b.addEventListener("click", () => switchKaliApp(b.getAttribute("data-kapp"))));
+
+    termIn?.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" && kHist.length) { kHPos = Math.max(0, kHPos - 1); termIn.value = kHist[kHPos] || ""; e.preventDefault(); return; }
+      if (e.key === "ArrowDown" && kHist.length) { kHPos = Math.min(kHist.length, kHPos + 1); termIn.value = kHist[kHPos] || ""; e.preventDefault(); return; }
+      if (e.key !== "Enter") return;
+      const raw = termIn.value.trim(); if (!raw) return;
+      termIn.value = ""; kHist.push(raw); kHPos = kHist.length;
+      kPrint("┌──(root㉿siyaj-kali)-[" + kCwd + "]─$ " + raw, "#34d399");
+      const low = raw.toLowerCase();
+      if (low === "clear") { termOut.innerHTML = ""; return; }
+      if (low === "help") kPrint("Commands: ls, pwd, cd, cat <file>, whoami, id, uname -a, ifconfig, ip a, ps aux, ss -tulpn, df -h, free -m, nmap, gobuster, hydra, sqlmap, sudo -l, history, clear", "#00e5ff");
+      else if (low === "whoami") kPrint("root");
+      else if (low === "id") kPrint("uid=0(root) gid=0(root) groups=0(root)");
+      else if (low === "pwd") kPrint(kCwd);
+      else if (low.startsWith("ls")) kPrint(Object.keys(KFILES).join("\n"));
+      else if (low.startsWith("cd ")) { kCwd = raw.slice(3).trim() || "/root"; document.getElementById("kaliPromptLbl").textContent = "┌──(root㉿siyaj-kali)-[" + kCwd + "]─$"; }
+      else if (low.startsWith("cat ")) kPrint(KFILES[raw.slice(4).trim()] || "cat: No such file or directory");
+      else if (low.startsWith("uname")) kPrint("Linux siyaj-kali 6.8.11-kali-amd64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux");
+      else if (low === "ifconfig" || low === "ip a") kPrint("eth0: inet 10.10.14.99/24 UP\ntun0 (WireGuard): inet 10.66.66.2/32 UP");
+      else if (low.startsWith("ps")) kPrint("PID  USER      COMMAND\n1    root      /sbin/init\n412  root      /usr/sbin/sshd -D\n884  www-data  nginx: worker\n901  root      fail2ban-server");
+      else if (low.startsWith("ss")) kPrint("LISTEN 0.0.0.0:80 (nginx)\nLISTEN 0.0.0.0:443 (nginx)\nLISTEN 10.10.99.50:2222 (sshd)");
+      else if (low.startsWith("nmap")) kPrint("Starting Nmap 7.95 ( https://nmap.org )\nPORT     STATE SERVICE VERSION\n80/tcp   open  http    nginx 1.24\n443/tcp  open  https   nginx 1.24\n2222/tcp open  ssh     OpenSSH 9.6p1 (Key-Only)");
+      else if (low.startsWith("gobuster")) kPrint("/index.php (200)\n/robots.txt (200)\n/admin-backup/ (301) [FOUND]\n/api/v1/login (200)");
+      else if (low.startsWith("hydra")) kPrint("[STATUS] Port 2222 enforces Ed25519 SSH Keys & Fail2Ban — Brute-force blocked!");
+      else if (low.startsWith("sqlmap")) kPrint("[INFO] Target parameter 'user' tested — Open Room 4 Live Bank to exploit & patch.");
+      else if (low.startsWith("sudo")) kPrint("User root may run ALL commands on siyaj-kali.");
+      else if (low === "history") kPrint(kHist.map((x, i) => (i + 1) + "  " + x).join("\n"));
+      else kPrint("zsh: command not found: " + raw + " (type 'help')", "#fca5a5");
+    });
+
+    document.getElementById("oracleVncConnectBtn")?.addEventListener("click", () => {
+      const u = (document.getElementById("oracleVncUrl")?.value || "").trim();
+      if (!u.startsWith("https://")) { alert("أدخل رابط HTTPS صحيح لسيرفر Oracle noVNC."); return; }
+      document.getElementById("oracleVncFrame").innerHTML = '<iframe src="' + u + '" style="width:100%;height:100%;border:0" allow="clipboard-read; clipboard-write; fullscreen"></iframe>';
+    });
+
+    setInterval(() => {
+      const el = document.getElementById("kaliClock");
+      if (el) el.textContent = new Date().toTimeString().slice(0, 5);
+    }, 1000);
+
+    document.getElementById("siyajLinuxVmBtn")?.addEventListener("click", () => {
+      initKaliDesktop();
+      vmModal.classList.add("open");
+      switchKaliApp("term");
+      vmShell.requestFullscreen?.().catch(() => {});
+    });
+    document.getElementById("vmReloadBtn")?.addEventListener("click", () => {
+      vmWrap.innerHTML = '<iframe src="https://copy.sh/v86/?profile=linux26" style="width:100%;height:100%;border:0" title="Real Linux Kernel"></iframe>';
+    });
     document.getElementById("vmTrueFsBtn")?.addEventListener("click", () => {
       if (!document.fullscreenElement) vmShell.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});

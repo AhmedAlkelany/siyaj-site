@@ -436,7 +436,7 @@
         </div>
       </div>
       <div class="svm-stage">
-        <canvas id="svmCanvas" width="960" height="540"></canvas>
+        <canvas id="svmCanvas" width="1280" height="720" style="width:100%;height:100%;display:block"></canvas>
         <div id="svmSub" class="svm-sub"></div>
       </div>
       <div class="svm-controls">
@@ -465,71 +465,71 @@
         arTag: "فيديو 01 • شرح التطبيق", enTag: "VIDEO 01 • APP TOUR",
         arTitle: "جولة مرئية داخل تطبيق سياج ودروع الحماية",
         enTitle: "Visual Tour of Siyaj App & Security Shields",
-        arDesc: "شاهد كيف يعمل درع الملفات الفوري ودرع المتصفح الشامل لحماية هاتفك لحظياً من الفيروسات والتصيد.",
-        enDesc: "Watch how Real-Time File Defender and Universal Browser Guard protect your phone from malware & phishing.",
-        arSubs: [
-          "منظومة سياج للأمن السيبراني: حماية لحظية متكاملة لهاتفك وبياناتك",
-          "درع فحص الملفات يكشف البصمة الحقيقية (Magic-Bytes) وتوقيع EICAR قبل الفتح",
-          "درع المتصفح الشامل يحجب روابط التصيد والاحتيال في كل المتصفحات تلقائياً"
+        arDesc: "شاهد عملياً كيف يحمي درع File Defender ودرع Browser Guard هاتفك لحظياً من الفيروسات والتصيد.",
+        enDesc: "Watch how Real-Time File Defender and Browser Guard protect your phone from malware & phishing.",
+        arSlides: [
+          { h: "منظومة سياج للأمن السيبراني", s: "6 دروع حماية تعمل معاً لحماية هاتفك وبياناتك لحظة بلحظة", items: ["درع File Defender الفوري: مفعّل", "حارس المتصفحات Browser Guard: مفعّل", "حماية الشبكة والخصوصية: مفعّل"], badge: "حماية نشطة 100%" },
+          { h: "فحص Magic-Bytes وتوقيع EICAR", s: "يكشف الملفات المموّهة والبرمجيات الخبيثة قبل تشغيلها", items: ["تحليل البصمة الداخلية Magic-Bytes", "كشف صلاحيات تطبيقات APK الخطيرة", "حذف وعزل التهديد بضغطة واحدة"], badge: "تم رصد التهديد وعزله" },
+          { h: "حارس المتصفحات Browser Guard", s: "يحجب روابط Phishing والاحتيال تلقائياً عبر كل المتصفحات", items: ["فحص النطاق لحظياً قبل الفتح", "شاشة تحذير فورية للروابط الخبيثة", "حماية شاملة لجميع المتصفحات"], badge: "تصفح آمن 24/7" }
         ],
-        enSubs: [
-          "Siyaj Cybersecurity Suite: Real-time unified mobile & web protection",
-          "File Defender inspects true Magic-Bytes & EICAR signatures before execution",
-          "Universal Browser Guard blocks phishing domains across all browsers"
+        enSlides: [
+          { h: "Siyaj Cybersecurity Suite", s: "6 unified real-time shields protecting your device", items: ["File Defender: ACTIVE", "Browser Guard: ACTIVE", "Privacy & Network: ACTIVE"], badge: "100% PROTECTED" },
+          { h: "Magic-Bytes & EICAR Inspection", s: "Detects disguised payloads & malware signatures before launch", items: ["Deep Binary Header Analysis", "Malicious APK Permission Audit", "Instant Threat Neutralization"], badge: "THREAT NEUTRALIZED" },
+          { h: "Universal Browser Guard", s: "Blocks phishing & scam domains automatically across browsers", items: ["Real-Time Domain Verification", "Instant Red Warning Interception", "Works Across All Browsers"], badge: "SAFE BROWSING 24/7" }
         ]
       },
       {
-        id: "vid2", theme: "ai", audio: "assets/audio/vid2_ai_safeview.mp3", dur: "0:21",
-        arTag: "فيديو 02 • Safe View و AI", enTag: "VIDEO 02 • SAFE VIEW & AI",
-        arTitle: "غرفة العزل السحابية ومساعد سياج الذكي",
+        id: "vid2", theme: "ai", audio: "assets/audio/vid2_ai_safeview.mp3", dur: "0:22",
+        arTag: "فيديو 02 • Safe View و Siyaj AI", enTag: "VIDEO 02 • SAFE VIEW & AI",
+        arTitle: "غرفة العزل السحابية Safe View ومساعد Siyaj AI",
         enTitle: "Cloud Safe View Sandbox & Siyaj AI",
-        arDesc: "فيديو شرح عملي لتفجير الروابط المشبوهة في السحابة وتحليل الصور والملفات بالذكاء الاصطناعي.",
-        enDesc: "Visual demo of zero-click link detonation in the cloud and AI-powered file/image forensics.",
-        arSubs: [
-          "غرفة العزل السحابية Safe View تفحص الروابط المشبوهة بأمان قبل فتحها",
-          "كشف التحويلات المخفية وشهادات TLS ونتائج urlscan.io و VirusTotal",
-          "مساعد سياج AI يحلل الصور والملفات والرسائل ويعطيك قرار أمان فوري"
+        arDesc: "فيديو توضيحي لتفجير الروابط المشبوهة في السحابة وتحليل الصور والملفات عبر Siyaj AI.",
+        enDesc: "See how Cloud Safe View detonates suspicious URLs and how Siyaj AI inspects uploaded files.",
+        arSlides: [
+          { h: "غرفة العزل السحابية Safe View", s: "افحص أي رابط مشبوه في السحابة دون فتحه على هاتفك", items: ["معاينة معزولة بلا أي مخاطرة", "كشف التحويلات المخفية Redirects", "فحص شهادة TLS وهوية الخادم"], badge: "عزل سحابي كامل" },
+          { h: "محركات VirusTotal و urlscan.io", s: "دمج نتائج الفحص العالمي لإصدار قرار أمان موثّق", items: ["تحليل سمعة النطاق و IP الخادم", "كشف صفحات انتحال البنوك", "تقرير أمني فوري واضح"], badge: "دقة فحص عالية" },
+          { h: "مساعد Siyaj AI للتحليل الأمني", s: "ارفع صورة أو ملفاً أو رسالة واحصل على تحليل فوري", items: ["تحليل رسائل التصيد Phishing", "فحص الصور والملفات بالذكاء الاصطناعي", "توصيات استجابة فورية بالعربية"], badge: "Siyaj AI جاهز" }
         ],
-        enSubs: [
-          "Cloud Safe View detonates suspicious URLs in an isolated sandbox",
-          "Inspects hidden redirects, TLS certificates, urlscan.io & VirusTotal intel",
-          "Siyaj AI analyzes uploaded files, screenshots & messages in seconds"
+        enSlides: [
+          { h: "Cloud Safe View Sandbox", s: "Inspect suspicious links in the cloud without touching your phone", items: ["Zero-Click Isolated Detonation", "Hidden Redirect Chain Tracing", "TLS Certificate & IP Verification"], badge: "ISOLATED SANDBOX" },
+          { h: "VirusTotal & urlscan.io Intel", s: "Combines global reputation checks for accurate verdicts", items: ["Domain & ASN Reputation Check", "Brand Impersonation Detection", "Instant Structured Security Report"], badge: "HIGH ACCURACY" },
+          { h: "Siyaj AI Forensics Assistant", s: "Upload screenshots, files, or texts for instant triage", items: ["Phishing Message Analysis", "Image & File Security Inspection", "Actionable Remediation Guidance"], badge: "AI READY" }
         ]
       },
       {
-        id: "vid3", theme: "vpn", audio: "assets/audio/vid3_vpn_caller.mp3", dur: "0:19",
-        arTag: "فيديو 03 • VPN والمكالمات", enTag: "VIDEO 03 • VPN & CALLER ID",
-        arTitle: "تشفير WireGuard VPN وكاشف مكالمات الاحتيال",
-        enTitle: "WireGuard VPN Tunnel & Scam Call Shield",
-        arDesc: "كيف تشفّر اتصالك على الشبكات العامة بضغطة واحدة وتكشف أرقام الاحتيال قبل الرد عليها.",
-        enDesc: "Encrypt your public Wi-Fi traffic with one tap and identify scam calls before answering.",
-        arSubs: [
-          "نفق WireGuard VPN المشفّر يحمي بياناتك على شبكات الواي فاي العامة",
-          "جدار DNS الذكي يحجب النطاقات الخبيثة ومواقع التتبع تلقائياً",
-          "درع المكالمات الذكي ينبّهك من أرقام النصب والاحتيال قبل الرد"
+        id: "vid3", theme: "vpn", audio: "assets/audio/vid3_vpn_caller.mp3", dur: "0:20",
+        arTag: "فيديو 03 • VPN و Caller ID", enTag: "VIDEO 03 • VPN & CALLER ID",
+        arTitle: "تشفير WireGuard VPN وكاشف المكالمات Caller ID",
+        enTitle: "WireGuard VPN Tunnel & Scam Caller ID",
+        arDesc: "كيف تشفّر اتصالك على شبكات Wi-Fi العامة بضغطة واحدة وتكشف أرقام الاحتيال قبل الرد.",
+        enDesc: "Encrypt your public Wi-Fi connection in one tap and spot scam callers before answering.",
+        arSlides: [
+          { h: "نفق WireGuard VPN المشفّر", s: "احمِ بياناتك وكلمات مرورك على شبكات Wi-Fi العامة", items: ["تشفير سريع ببروتوكول WireGuard", "منع التنصت وهجمات MITM", "تفعيل وإيقاف بنقرة واحدة"], badge: "اتصال مشفّر" },
+          { h: "جدار حماية DNS الذكي", s: "حجب المواقع الخبيثة ومتتبعات الإعلانات قبل تحميلها", items: ["تصفية فورية للنطاقات الضارة", "حماية خصوصية التصفح", "استهلاك منخفض للبطارية"], badge: "DNS Firewall نشط" },
+          { h: "كاشف المكالمات الذكي Caller ID", s: "اعرف هوية المتصل المجهول قبل الرد على المكالمة", items: ["تنبيه فوري لأرقام النصب والاحتيال", "قاعدة بيانات بلاغات مجتمعية", "خصوصية كاملة دون تسجيل مكالمات"], badge: "درع المكالمات" }
         ],
-        enSubs: [
-          "Encrypted WireGuard VPN tunnel secures your traffic on public Wi-Fi",
-          "Encrypted DNS Firewall blocks malware & tracking domains automatically",
-          "Smart Caller Shield alerts you to scam & fraud numbers before answering"
+        enSlides: [
+          { h: "Encrypted WireGuard VPN", s: "Protect your traffic and credentials on untrusted Wi-Fi", items: ["High-Speed WireGuard Tunnel", "Blocks MITM Sniffing Attacks", "One-Tap Instant Activation"], badge: "ENCRYPTED TUNNEL" },
+          { h: "Smart DNS Threat Filtering", s: "Blocks malicious domains and trackers before resolution", items: ["Malware & Phishing Domain Block", "Enhanced Browsing Privacy", "Zero Battery Drain"], badge: "DNS FIREWALL ON" },
+          { h: "Live Scam Caller ID", s: "Identify unknown fraud numbers before you pick up", items: ["Instant Scam Warning Overlay", "Community-Verified Threat List", "Privacy-First Processing"], badge: "CALL SHIELD" }
         ]
       },
       {
         id: "vid4", theme: "academy", audio: "assets/audio/vid4_academy.mp3", dur: "0:22",
         arTag: "فيديو 04 • الأكاديمية والشهادة", enTag: "VIDEO 04 • ACADEMY & CERT",
-        arTitle: "أكاديمية سياج: الكورسات، لينكس الحقيقي، والشهادة",
-        enTitle: "Siyaj Academy: Courses, Real Linux VM & Certificate",
-        arDesc: "تعرّف على نظام الكورسات بالاختبارات التفاعلية وجهاز لينكس الحقيقي واستخراج الشهادة المعتمدة.",
-        enDesc: "Explore structured video courses with quizzes, real Linux VM, PDF playbooks, and verified certificates.",
-        arSubs: [
-          "أكاديمية سياج التفاعلية مجاناً على المتصفح: كورسات ومعامل حية",
-          "جهاز Linux حقيقي + طرفية Kali + معامل Splunk SIEM و OWASP Pentest",
-          "اجتز اختبارات الدروس والاختبار النهائي واستخرج شهادة سياج الرسمية باسمك"
+        arTitle: "أكاديمية سياج: Splunk و Kali Linux والشهادة",
+        enTitle: "Siyaj Academy: Splunk, Kali Linux & Certificate",
+        arDesc: "استعرض الدورات المرئية بالاختبارات، معامل SOC و OWASP و Kali Linux، وملازم PDF والشهادة المعتمدة.",
+        enDesc: "Explore structured video courses, live SOC/OWASP/Kali labs, PDF playbooks, and certificates.",
+        arSlides: [
+          { h: "أكاديمية سياج التفاعلية مجاناً", s: "مسارات تدريبية متدرجة من الأساسيات حتى SOC Tier 1", items: ["دورات مرئية بشرح عربي نقي", "اختبار اجتياز بعد كل درس", "ملازم علمية قابلة للتحميل PDF"], badge: "منصة LMS متكاملة" },
+          { h: "معامل Splunk SIEM و Kali Linux", s: "طبّق الأوامر والاستعلامات عملياً داخل متصفحك", items: ["تحقيقات Splunk SPL و DFIR", "اختبار اختراق OWASP Top 10", "سطح مكتب Kali Linux بشاشة كاملة"], badge: "تطبيق عملي حقيقي" },
+          { h: "شهادة إنجاز رسمية موثّقة", s: "اجتز الاختبار النهائي واحصل على شهادة باسمك", items: ["اختبار 15 سيناريو عملي بمؤقّت", "رقم تسلسلي للتحقق على الشهادة", "تحميل PNG عالي الدقة لـ LinkedIn"], badge: "شهادة سياج المعتمدة" }
         ],
-        enSubs: [
-          "Siyaj Interactive Cyber Academy: structured courses & live browser labs",
-          "Real Linux VM + Kali Console + Splunk SIEM & OWASP Web Pentest rooms",
-          "Pass lesson quizzes & the proctored final exam to earn your verified certificate"
+        enSlides: [
+          { h: "Free Interactive Cyber Academy", s: "Structured learning tracks from fundamentals to SOC", items: ["Guided Visual Video Lessons", "Checkpoint Quiz After Each Lesson", "Downloadable PDF Study Playbooks"], badge: "FULL LMS PLATFORM" },
+          { h: "Live Splunk SIEM & Kali Labs", s: "Practice real investigations directly in your browser", items: ["Splunk SPL & DFIR Arenas", "OWASP Web Exploitation Labs", "Fullscreen Kali Desktop Workspace"], badge: "REAL PRACTICE" },
+          { h: "Verified Official Certificate", s: "Pass the proctored final exam and download your PNG", items: ["15-Scenario Timed Final Exam", "Unique Verification Serial ID", "Ready for LinkedIn & Portfolios"], badge: "VERIFIED CERT" }
         ]
       }
     ];
@@ -545,17 +545,17 @@
 
     function thumbSvg(v, ar) {
       const accent = v.theme === "tour" ? "#00e5ff" : v.theme === "ai" ? "#a855f7" : v.theme === "vpn" ? "#10b981" : "#fbbf24";
-      const lbl = v.theme === "tour" ? "FILE + BROWSER SHIELD" : v.theme === "ai" ? "SAFE VIEW + SIYAJ AI" : v.theme === "vpn" ? "WIREGUARD + CALLER ID" : "SOC + LINUX VM + CERT";
+      const lbl = ar ? v.arTitle.slice(0, 32) : v.enTitle.slice(0, 32);
       return `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="g_${v.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1730"/><stop offset="100%" stop-color="#030712"/></linearGradient></defs>
+        <defs><linearGradient id="g_${v.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1b36"/><stop offset="100%" stop-color="#030712"/></linearGradient></defs>
         <rect width="480" height="270" fill="url(#g_${v.id})"/>
-        <circle cx="240" cy="135" r="92" fill="${accent}" fill-opacity="0.09" stroke="${accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5"/>
-        <rect x="75" y="42" width="330" height="186" rx="16" fill="#060f22" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.5"/>
-        <rect x="95" y="62" width="110" height="12" rx="6" fill="${accent}" fill-opacity="0.5"/>
-        <rect x="95" y="88" width="290" height="72" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
-        <text x="240" y="130" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800" font-family="system-ui">${lbl}</text>
-        <rect x="95" y="176" width="290" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
-        <rect x="95" y="176" width="165" height="8" rx="4" fill="${accent}"/>
+        <circle cx="90" cy="60" r="85" fill="${accent}" fill-opacity="0.12"/>
+        <rect x="42" y="34" width="396" height="202" rx="18" fill="#060f22" stroke="${accent}" stroke-opacity="0.5" stroke-width="1.5"/>
+        <rect x="64" y="54" width="120" height="10" rx="5" fill="${accent}" fill-opacity="0.65"/>
+        <rect x="64" y="80" width="352" height="86" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.09)"/>
+        <text x="240" y="128" text-anchor="middle" fill="#f8fafc" font-size="15.5" font-weight="800" font-family="Cairo, system-ui">${lbl}</text>
+        <rect x="64" y="186" width="352" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <rect x="64" y="186" width="210" height="8" rx="4" fill="${accent}"/>
       </svg>`;
     }
 
@@ -573,14 +573,13 @@
             <h3 class="sv-title">${ar ? v.arTitle : v.enTitle}</h3>
             <p class="sv-desc">${ar ? v.arDesc : v.enDesc}</p>
             <div class="sv-ctrl">
-              <button class="btn btn-primary" type="button" style="width:100%;font-size:.82rem">&#9654; ${ar ? "مشاهدة الفيديو بالشرح" : "Watch Explainer Video"}</button>
+              <button class="btn btn-primary" type="button" style="width:100%;font-size:.82rem">&#9654; ${ar ? "تشغيل الفيديو المرئي" : "Watch Visual Video"}</button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    // 60fps Animated Video Canvas Renderer
     const audio = new Audio();
     const SPEEDS = [1.0, 1.25, 1.5];
     let curVid = null, speedIdx = 0, rafId = null;
@@ -592,92 +591,104 @@
 
     function drawFrame(now) {
       if (!curVid) return;
-      const W = 960, H = 540;
-      const t = now * 0.001;
-      const prog = (isFinite(audio.duration) && audio.duration > 0) ? (audio.currentTime / audio.duration) : ((t * 0.06) % 1);
+      const W = 1280, H = 720, t = now * 0.001;
+      const ar = isAr();
+      const prog = (isFinite(audio.duration) && audio.duration > 0) ? (audio.currentTime / audio.duration) : ((t * 0.05) % 1);
+      const slides = ar ? curVid.arSlides : curVid.enSlides;
+      const stage = prog < 0.34 ? 0 : (prog < 0.68 ? 1 : 2);
+      const slide = slides[stage];
+      const localP = Math.min(1, ((prog - stage * 0.333) / 0.333) * 2.5);
+      const accent = curVid.theme === "tour" ? "#00e5ff" : curVid.theme === "ai" ? "#a855f7" : curVid.theme === "vpn" ? "#10b981" : "#fbbf24";
 
-      // Background
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, "#050d1e"); bg.addColorStop(1, "#02050c");
+      bg.addColorStop(0, "#050e24"); bg.addColorStop(0.5, "#091836"); bg.addColorStop(1, "#030712");
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-      // Animated Tech Grid
-      ctx.strokeStyle = "rgba(0,229,255,0.06)"; ctx.lineWidth = 1;
-      const off = (t * 24) % 48;
-      for (let x = off; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = off; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      ctx.strokeStyle = "rgba(0,229,255,0.05)"; ctx.lineWidth = 1;
+      const off = (t * 28) % 56;
+      for (let x = off; x < W; x += 56) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = off; y < H; y += 56) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-      // Top HUD Header
-      ctx.fillStyle = "#00e5ff"; ctx.font = "800 18px system-ui"; ctx.textAlign = "left";
-      ctx.fillText("SIYAJ CYBERSECURITY SUITE • LIVE EXPLAINER", 36, 44);
-      ctx.fillStyle = "#fbbf24"; ctx.textAlign = "right";
-      ctx.fillText(Math.round(prog * 100) + "%", W - 36, 44);
+      const glow = ctx.createRadialGradient(280, 340, 20, 280, 340, 260);
+      glow.addColorStop(0, accent + "33"); glow.addColorStop(1, "transparent");
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
 
-      const stage = prog < 0.34 ? 0 : (prog < 0.68 ? 1 : 2);
-      const ar = isAr();
-      document.getElementById("svmSub").textContent = (ar ? curVid.arSubs : curVid.enSubs)[stage];
+      ctx.fillStyle = "rgba(2,6,23,0.72)"; ctx.fillRect(0, 0, W, 68);
+      ctx.strokeStyle = accent + "55"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(0, 68); ctx.lineTo(W, 68); ctx.stroke();
+      ctx.fillStyle = accent; ctx.font = "900 22px Cairo, system-ui"; ctx.textAlign = "left";
+      ctx.fillText(ar ? "منظومة سياج للأمن السيبراني • شرح مرئي" : "SIYAJ CYBERSECURITY SUITE • VISUAL EXPLAINER", 40, 43);
+      ctx.fillStyle = "#fbbf24"; ctx.textAlign = "right"; ctx.font = "800 20px monospace";
+      ctx.fillText("SCENE " + (stage + 1) + "/3  •  " + Math.round(prog * 100) + "%", W - 40, 43);
 
-      // Visual Animated Scene Content
-      const pulse = 0.5 + 0.5 * Math.sin(t * 4);
-      const cx = W / 2, cy = 245;
+      // Left: Animated Smartphone Radar Mockup
+      const px = 110, py = 110, pw = 310, ph = 520;
+      ctx.fillStyle = "#040a18"; ctx.strokeStyle = accent; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 34); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#0b162d"; ctx.beginPath(); ctx.roundRect(px + 95, py + 12, 120, 18, 9); ctx.fill();
 
-      // Central Device / Shield Mockup
-      ctx.strokeStyle = stage === 1 ? "#fbbf24" : "#00e5ff";
-      ctx.lineWidth = 3;
-      ctx.fillStyle = "rgba(9,20,42,0.92)";
-      ctx.beginPath(); ctx.roundRect(cx - 290, 95, 580, 290, 22); ctx.fill(); ctx.stroke();
+      const rcx = px + pw / 2, rcy = py + 185;
+      for (let r = 35; r <= 95; r += 30) {
+        ctx.strokeStyle = accent + "44"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rcx, rcy, r, 0, Math.PI * 2); ctx.stroke();
+      }
+      const ang = t * 2.4;
+      ctx.fillStyle = accent + "30";
+      ctx.beginPath(); ctx.moveTo(rcx, rcy); ctx.arc(rcx, rcy, 95, ang, ang + 0.85); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(rcx, rcy, 12 + Math.sin(t * 5) * 3, 0, Math.PI * 2); ctx.fill();
 
-      // Animated Scan Beam
-      const scanY = 115 + ((t * 110) % 250);
-      const beam = ctx.createLinearGradient(0, scanY - 16, 0, scanY + 16);
-      beam.addColorStop(0, "rgba(0,229,255,0)"); beam.addColorStop(0.5, "rgba(0,229,255,0.22)"); beam.addColorStop(1, "rgba(0,229,255,0)");
-      ctx.fillStyle = beam; ctx.fillRect(cx - 284, scanY - 16, 568, 32);
+      ctx.fillStyle = accent + "22"; ctx.strokeStyle = accent; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(px + 26, py + 310, pw - 52, 54, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 18px Cairo, system-ui"; ctx.textAlign = "center";
+      ctx.fillText(slide.badge, rcx, py + 344);
 
-      // Node Flow Inside Screen
-      const nodes = curVid.theme === "tour"
-        ? [["APK / FILE", "#38bdf8"], ["MAGIC-BYTES + EICAR", "#fbbf24"], ["NEUTRALIZED ✓", "#34d399"]]
-        : curVid.theme === "ai"
-        ? [["SUSPICIOUS URL", "#f97316"], ["CLOUD SAFE VIEW", "#a855f7"], ["SIYAJ AI VERDICT", "#00e5ff"]]
-        : curVid.theme === "vpn"
-        ? [["PUBLIC WI-FI", "#ef4444"], ["WIREGUARD + DNS", "#10b981"], ["SCAM BLOCKED ✓", "#00e5ff"]]
-        : [["SPLUNK + LINUX VM", "#00e5ff"], ["QUIZ & EXAM 80%+", "#fbbf24"], ["OFFICIAL CERT ✓", "#34d399"]];
+      ctx.fillStyle = "rgba(255,255,255,0.1)";
+      ctx.beginPath(); ctx.roundRect(px + 28, py + 390, pw - 56, 12, 6); ctx.fill();
+      ctx.fillStyle = accent;
+      const barW = ((t * 90) % (pw - 56));
+      ctx.beginPath(); ctx.roundRect(px + 28, py + 390, Math.max(40, barW), 12, 6); ctx.fill();
 
-      // Wire connecting 3 stages
-      ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(cx - 175, cy); ctx.lineTo(cx + 175, cy); ctx.stroke();
+      for (let i = 0; i < 16; i++) {
+        const bh = audio.paused ? 8 : (10 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 38);
+        ctx.fillStyle = i % 2 === 0 ? accent : "#fbbf24";
+        ctx.fillRect(px + 54 + i * 13, py + 485 - bh, 7, bh);
+      }
 
-      // Moving Glowing Packet
-      const pktX = (cx - 175) + ((t * 140) % 350);
-      ctx.fillStyle = "#00e5ff";
-      ctx.beginPath(); ctx.arc(pktX, cy, 9 + pulse * 3, 0, Math.PI * 2); ctx.fill();
+      // Right: Animated Storyboard Cards
+      const rx = 475, rw = 755;
+      ctx.textAlign = ar ? "right" : "left";
+      const textX = ar ? (rx + rw - 10) : (rx + 10);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 38px Cairo, system-ui";
+      ctx.fillText(slide.h, textX, 175);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "600 22px Cairo, system-ui";
+      ctx.fillText(slide.s, textX, 224);
 
-      nodes.forEach((n, idx) => {
-        const nx = cx + (idx - 1) * 185;
-        const active = idx === stage;
-        ctx.fillStyle = active ? "rgba(0,229,255,0.16)" : "#071022";
-        ctx.strokeStyle = active ? n[1] : "rgba(255,255,255,0.2)";
-        ctx.lineWidth = active ? 3.5 : 1.5;
-        ctx.beginPath(); ctx.roundRect(nx - 78, cy - 52, 156, 104, 16); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = active ? "#ffffff" : "#94a3b8";
-        ctx.font = "800 14px system-ui"; ctx.textAlign = "center";
-        ctx.fillText(n[0], nx, cy + 5);
-        if (active) {
-          ctx.fillStyle = n[1]; ctx.font = "700 12px monospace";
-          ctx.fillText("● ACTIVE", nx, cy + 32);
-        }
+      slide.items.forEach((item, i) => {
+        const itemDelay = Math.max(0, Math.min(1, (localP - i * 0.18) * 2.2));
+        const shift = (1 - itemDelay) * (ar ? -40 : 40);
+        const cy = 272 + i * 102;
+        ctx.save();
+        ctx.globalAlpha = 0.25 + itemDelay * 0.75;
+        ctx.fillStyle = "rgba(10, 22, 46, 0.92)";
+        ctx.strokeStyle = i === (Math.floor(t * 1.4) % 3) ? "#fbbf24" : (accent + "66");
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.roundRect(rx + shift, cy, rw, 80, 18); ctx.fill(); ctx.stroke();
+
+        const bx = ar ? (rx + rw - 44 + shift) : (rx + 44 + shift);
+        ctx.fillStyle = accent;
+        ctx.beginPath(); ctx.arc(bx, cy + 40, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#04101a"; ctx.font = "900 20px system-ui"; ctx.textAlign = "center";
+        ctx.fillText(String(i + 1), bx, cy + 47);
+
+        ctx.fillStyle = "#f8fafc"; ctx.font = "800 23px Cairo, system-ui";
+        ctx.textAlign = ar ? "right" : "left";
+        ctx.fillText(item, ar ? (rx + rw - 82 + shift) : (rx + 82 + shift), cy + 48);
+        ctx.restore();
       });
 
-      // Audio Visualizer Bars at bottom of canvas
-      const barCount = 28;
-      for (let i = 0; i < barCount; i++) {
-        const bh = audio.paused ? 6 : (8 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 22);
-        ctx.fillStyle = i % 2 === 0 ? "#00e5ff" : "#fbbf24";
-        ctx.fillRect(cx - 140 + i * 10, 424 - bh, 6, bh);
-      }
-
-      if (modal.classList.contains("open")) {
-        rafId = requestAnimationFrame(drawFrame);
-      }
+      document.getElementById("svmSub").textContent = slide.h + " — " + slide.s;
+      if (modal.classList.contains("open")) rafId = requestAnimationFrame(drawFrame);
     }
 
     function openVideo(id) {
@@ -703,55 +714,38 @@
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
 
-    grid.addEventListener("click", (e) => {
-      const card = e.target.closest("[data-open]");
-      if (card) openVideo(card.getAttribute("data-open"));
-    });
-
+    grid.addEventListener("click", (e) => { const card = e.target.closest("[data-open]"); if (card) openVideo(card.getAttribute("data-open")); });
     document.getElementById("svmCloseBtn").addEventListener("click", closeVideo);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeVideo(); });
-
     document.getElementById("svmPlayBtn").addEventListener("click", () => {
       const ar = isAr();
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        document.getElementById("svmPlayBtn").innerHTML = ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
-      } else {
-        audio.pause();
-        document.getElementById("svmPlayBtn").innerHTML = ar ? "&#9654; تشغيل" : "&#9654; Play";
-      }
+      if (audio.paused) { audio.play().catch(() => {}); document.getElementById("svmPlayBtn").innerHTML = ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause"; }
+      else { audio.pause(); document.getElementById("svmPlayBtn").innerHTML = ar ? "&#9654; تشغيل" : "&#9654; Play"; }
     });
-
     document.getElementById("svmSpeedBtn").addEventListener("click", (e) => {
       speedIdx = (speedIdx + 1) % SPEEDS.length;
       audio.playbackRate = SPEEDS[speedIdx];
       e.target.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
     });
-
     document.getElementById("svmFsBtn").addEventListener("click", () => {
       const box = document.getElementById("svmFullscreenBox");
-      if (!document.fullscreenElement) { box.requestFullscreen?.().catch(() => {}); }
-      else { document.exitFullscreen?.().catch(() => {}); }
+      if (!document.fullscreenElement) box.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
     });
-
     document.getElementById("svmSeek").addEventListener("click", (e) => {
       if (!isFinite(audio.duration) || audio.duration <= 0) return;
       const r = e.currentTarget.getBoundingClientRect();
       audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
     });
-
     audio.addEventListener("timeupdate", () => {
       if (!isFinite(audio.duration) || audio.duration <= 0) return;
       document.getElementById("svmSeekFill").style.width = ((audio.currentTime / audio.duration) * 100).toFixed(1) + "%";
       document.getElementById("svmTime").textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
     });
-
     audio.addEventListener("ended", () => {
-      const ar = isAr();
-      document.getElementById("svmPlayBtn").innerHTML = ar ? "&#8635; إعادة التشغيل" : "&#8635; Replay";
+      document.getElementById("svmPlayBtn").innerHTML = isAr() ? "&#8635; إعادة التشغيل" : "&#8635; Replay";
     });
 
-    // مزامنة فورية 100% مع أي تغيير للغة في الموقع
     const obs = new MutationObserver(() => renderGrid());
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
     document.getElementById("langBtn")?.addEventListener("click", () => setTimeout(renderGrid, 40));

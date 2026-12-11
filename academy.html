@@ -182,6 +182,7 @@
       <nav class="nav-links">
         <a href="/" data-ac="navHome">الرئيسية</a>
         <a href="#arena" class="active" data-ac="navArena">المعامل الحية (Live Labs)</a>
+        <a href="#room6" id="navCoursesBtn" data-ac="navCourses">&#127891; الكورسات (Courses)</a>
         <a href="portal.html" data-ac="navPortal">بوابة الويب</a>
         <a href="/#contact" data-ac="navContact">تواصل معنا</a>
       </nav>
@@ -466,7 +467,8 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           </div>
           <div class="cinema-ctrl-group">
             <span id="cinSceneTag" class="track-badge">Scene 1 / 5</span>
-            <button id="cinVoiceBtn" class="btn btn-ghost" type="button" style="padding:6px 11px;font-size:.76rem">&#128266; الصوت: إيقاف</button>
+            <button id="cinSpeedBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.75rem">1.0x</button>
+            <button id="cinVoiceBtn" class="btn btn-gold" type="button" style="padding:6px 11px;font-size:.76rem">&#128266; صوت مصري: مفعّل</button>
           </div>
         </div>
         <div id="cinEpTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
@@ -1352,269 +1354,278 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
   (function () {
     const EPISODES = [
       {
-        badge: "EPISODE 01 • NETWORK DEFENSE",
-        arTitle: "الحلقة 01: كيف يحمي الجدار الناري الشبكة من الهجمات؟ (شرح متحرك)",
-        enTitle: "Episode 01: How Firewalls & WAF Stop Network Attacks (Animated)",
+        badge: "EPISODE 01 • NETWORK DEFENSE (STUDIO AUDIO)",
+        arTitle: "الحلقة 01: إزاي الجدار الناري والـ WAF بيحموا الشبكة؟ (شرح مصري تفاعلي)",
+        enTitle: "Episode 01: How Firewalls & WAF Protect Networks (Studio Animated)",
         scenes: [
           {
+            audio: "assets/audio/ep1_s1.mp3",
             srcLabel: "USER / CLIENT", srcIp: "192.168.1.10", srcSub: "HTTPS :443",
             fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
             dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
             pktTxt: "HTTPS:443", pktColor: "#00e5ff", outcome: "pass", burstTxt: "DROP", dstStatus: "✓ 200 OK", dstColor: "#34d399",
-            ar: "المشهد 1: طلب HTTPS طبيعي على المنفذ 443. يفحص جدار Packet Filter عنوان الـ IP والمنفذ فقط، وبما أن المنفذ 443 مسموح به، تمر الحزمة بأمان إلى السيرفر.",
-            en: "Scene 1: Normal HTTPS traffic on Port 443. The Packet Filter checks Layer 3/4 IP & Port headers; since Port 443 is permitted, the packet reaches the server."
+            ar: "المشهد 1/6: مستخدم عادي بيبعت طلب HTTPS آمن على بورت 443. جدار Packet Filter بيبص على الـ IP والبورت بس، ولأن 443 مسموح بيه، الحزمة بتعدي للسيرفر بسلام.",
+            en: "Scene 1/6: Normal HTTPS traffic on Port 443. Packet Filter checks Layer 3/4 IP & Port; since 443 is permitted, the packet passes safely."
           },
           {
+            audio: "assets/audio/ep1_s2.mp3",
             srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "SSH Scan :22",
             fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
             dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
             pktTxt: "SSH :22", pktColor: "#ef4444", outcome: "drop", burstTxt: "DROP", dstStatus: "PROTECTED", dstColor: "#34d399",
-            ar: "المشهد 2: محاولة مسح أو تخمين SSH على المنفذ 22 من خارج الشبكة. قاعدة ACL في الجدار الناري تسقط الحزمة فوراً قبل وصولها للسيرفر.",
-            en: "Scene 2: External SSH brute-force attempt on Port 22. The Firewall ACL rule immediately drops the packet before it can touch the server."
+            ar: "المشهد 2/6: مهاجم من بره الشبكة بيحاول يعمل فحص وتخمين SSH على بورت 22. قواعد ACL في الجدار الناري بتعمل DROP للحزمة فوراً قبل ما تلمس السيرفر.",
+            en: "Scene 2/6: External SSH brute-force attempt on Port 22. Firewall ACL drops the packet immediately before reaching the server."
           },
           {
+            audio: "assets/audio/ep1_s3.mp3",
             srcLabel: "SPOOFED IP", srcIp: "91.44.8.12", srcSub: "Fake ACK",
             fwName: "STATEFUL FW", fwLayer: "Session Table", r1: "SYN->ACK OK", r2: "NO STATE=DROP",
             dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
             pktTxt: "FAKE ACK", pktColor: "#f97316", outcome: "drop", burstTxt: "DROP", dstStatus: "SESSION SAFE", dstColor: "#34d399",
-            ar: "المشهد 3: الجدار الناري Stateful يتتبع حالة كل جلسة TCP في جدول الجلسات. أي حزمة ACK مزيفة بدون مصافحة سابقة يتم رفضها تلقائياً.",
-            en: "Scene 3: A Stateful Firewall tracks active TCP handshakes in its state table. Unsolicited spoofed ACK packets with no active session are dropped."
+            ar: "المشهد 3/6: الـ Stateful Firewall بيحتفظ بجدول الجلسات المفتوحة؛ وأي حزمة ACK مزيفة مالهاش مصافحة TCP حقيقية قبليها بتتطرد في ساعتها.",
+            en: "Scene 3/6: Stateful Firewall tracks active TCP sessions and drops unsolicited spoofed ACK packets."
           },
           {
+            audio: "assets/audio/ep1_s4.mp3",
             srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
             fwName: "STATEFUL FW", fwLayer: "Layer 3 / 4 Only", r1: "ALLOW :443", r2: "BLIND TO L7",
             dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
             pktTxt: "' OR 1=1--", pktColor: "#fbbf24", outcome: "bypass", burstTxt: "DROP", dstStatus: "⚠ BREACHED!", dstColor: "#fbbf24",
-            ar: "المشهد 4 (نقطة الخطر): المهاجم يرسل حقن SQL داخل المنفذ 443 المسموح به! جدار Packet وStateful لا يقرآن محتوى الطبقة السابعة، فيمر الهجوم ويخترق السيرفر.",
-            en: "Scene 4 (The Gap): The attacker hides a SQL Injection payload inside allowed Port 443 traffic. Layer 3/4 firewalls cannot read L7 payloads, so the attack slips through!"
+            ar: "المشهد 4/6 (نقطة الضعف): المهاجم خبّى كود حقن SQL جوه طلب HTTPS على بورت 443 المفتوح. الجدار العادي مش بيقرأ الطبقة السابعة، فالهجوم بيعدي ويخترق السيرفر!",
+            en: "Scene 4/6 (The Gap): Attacker hides SQLi inside allowed Port 443 traffic. Layer 3/4 firewalls cannot inspect L7 payloads."
           },
           {
+            audio: "assets/audio/ep1_s5.mp3",
             srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
             fwName: "WAF / L7 PROXY", fwLayer: "Deep Inspection", r1: "INSPECT HTTP", r2: "BLOCK SQLi/XSS",
             dstLabel: "WEB SERVER", dstIp: "10.0.2.50:443",
             pktTxt: "' OR 1=1--", pktColor: "#ef4444", outcome: "drop", burstTxt: "BLOCK", dstStatus: "✓ SIEM ALERT", dstColor: "#00e5ff",
-            ar: "المشهد 5 (الحل الاحترافي): جدار التطبيقات WAF يفك فحص الطبقة السابعة (Layer 7)، يكتشف نمط SQLi لحظياً، يحظر المهاجم ويرسل تنبيهاً فورياً لمركز SIEM.",
-            en: "Scene 5 (The Fix): An Application Proxy / WAF inspects Layer 7 HTTP payloads, catches the SQLi pattern in real time, blocks the request, and alerts SIEM."
+            ar: "المشهد 5/6 (الحل الاحترافي): جدار التطبيقات WAF بيفتح الطلب ويفحص الطبقة السابعة، يمسك كود SQLi لحظياً، يعمل BLOCK للمهاجم ويبعت تنبيه لمركز SIEM.",
+            en: "Scene 5/6 (The Fix): WAF inspects Layer 7 HTTP payloads, catches SQLi in real time, blocks the attacker, and alerts SIEM."
+          },
+          {
+            audio: "assets/audio/ep1_s6.mp3",
+            srcLabel: "DEFENSE IN DEPTH", srcIp: "L3 + L4 + L7", srcSub: "Full Stack Shield",
+            fwName: "FW + WAF + SIEM", fwLayer: "Layered Security", r1: "ACL + STATEFUL", r2: "WAF + LOGS",
+            dstLabel: "ENTERPRISE NET", dstIp: "10.0.0.0/16",
+            pktTxt: "100% VERIFIED", pktColor: "#34d399", outcome: "pass", burstTxt: "DROP", dstStatus: "✓ SECURED", dstColor: "#34d399",
+            ar: "المشهد 6/6 (الخلاصة): الأمان الحقيقي طبقات: Packet Filter وStateful على البورتات + WAF على التطبيقات + SIEM يراقب التنبيهات. جرب المعمل التفاعلي تحت دلوقتي!",
+            en: "Scene 6/6 (Summary): Real defense is layered: L3/L4 Firewall + L7 WAF + SIEM monitoring."
           }
         ]
       },
       {
-        badge: "EPISODE 02 • LINUX & SSH HARDENING",
-        arTitle: "الحلقة 02: تأمين سيرفرات Linux وصد اختراقات SSH (شرح متحرك)",
-        enTitle: "Episode 02: Linux Server & SSH Hardening Against Brute-Force (Animated)",
+        badge: "EPISODE 02 • LINUX & SSH HARDENING (STUDIO AUDIO)",
+        arTitle: "الحلقة 02: تأمين سيرفرات Linux وصد اختراقات SSH (شرح مصري تفاعلي)",
+        enTitle: "Episode 02: Linux Server & SSH Hardening (Studio Animated)",
         scenes: [
           {
+            audio: "assets/audio/ep2_s1.mp3",
             srcLabel: "BOTNET / HYDRA", srcIp: "185.220.101.44", srcSub: "500 pwd/sec",
             fwName: "DEFAULT SSHD", fwLayer: "Port 22 Open", r1: "RootLogin: YES", r2: "PassAuth: YES",
             dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:22",
             pktTxt: "root:123456", pktColor: "#ef4444", outcome: "bypass", burstTxt: "BAN", dstStatus: "⚠ PWNED!", dstColor: "#fbbf24",
-            ar: "المشهد 1: سيرفر Linux بإعدادات SSH الافتراضية (دخول root وكلمات المرور مفتوحة). بوتات Hydra تخمّن آلاف كلمات المرور على المنفذ 22 حتى تخترق السيرفر.",
-            en: "Scene 1: A Linux server with default SSH settings (root login & password auth enabled). Automated Hydra bots brute-force Port 22 until they breach the host."
+            ar: "المشهد 1/6: أول ما ترفع سيرفر Linux جديد بإعدادات SSH الافتراضية، بوتات Hydra بتبدأ تخمّن آلاف كلمات المرور على حساب root وبورت 22.",
+            en: "Scene 1/6: Default Linux SSH hosts face instant Hydra brute-force bots targeting root on Port 22."
           },
           {
+            audio: "assets/audio/ep2_s2.mp3",
             srcLabel: "ATTACKER NMAP", srcIp: "185.220.101.44", srcSub: "nmap -p- -sV",
-            fwName: "PORT 2222 ONLY", fwLayer: "Security/Obscurity", r1: "Port: 2222", r2: "PassAuth: YES",
+            fwName: "PORT 2222 ONLY", fwLayer: "Obscurity Myth", r1: "Port: 2222", r2: "PassAuth: YES",
             dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
             pktTxt: "SSH :2222", pktColor: "#fbbf24", outcome: "bypass", burstTxt: "BAN", dstStatus: "⚠ FOUND!", dstColor: "#fbbf24",
-            ar: "المشهد 2 (خطأ شائع): تغيير منفذ SSH إلى 2222 وحده لا يحمي السيرفر! فحص سريع بأمر nmap -p- يكشف المنفذ الجديد في ثوانٍ ويعود هجوم التخمين فوراً.",
-            en: "Scene 2 (Common Myth): Moving SSH to Port 2222 alone is NOT security! A fast `nmap -p-` scan discovers the new port in seconds and brute-forcing resumes."
+            ar: "المشهد 2/6 (غلطة مشهورة): تغيير بورت SSH إلى 2222 لوحده مش حماية! أمر `nmap -p-` واحد بيكشف البورت الجديد في ثواني ويرجع الهجوم تاني.",
+            en: "Scene 2/6 (Common Myth): Moving SSH to Port 2222 alone isn't security; `nmap -p-` finds it in seconds."
           },
           {
+            audio: "assets/audio/ep2_s3.mp3",
             srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "Password Guess",
             fwName: "HARDENED SSHD", fwLayer: "Ed25519 Keys Only", r1: "RootLogin: NO", r2: "PassAuth: NO",
             dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
             pktTxt: "PASS AUTH", pktColor: "#ef4444", outcome: "drop", burstTxt: "DENY", dstStatus: "KEY REQUIRED", dstColor: "#34d399",
-            ar: "المشهد 3 (الحماية الحقيقية): نعدّل /etc/ssh/sshd_config لإيقاف PermitRootLogin no وPasswordAuthentication no؛ فتُرفض أي محاولة بكلمة مرور قبل أن تبدأ.",
-            en: "Scene 3 (Real Hardening): Setting `PermitRootLogin no` and `PasswordAuthentication no` in sshd_config forces Ed25519 SSH keys and kills password guessing instantly."
+            ar: "المشهد 3/6 (الحماية الحقيقية): في `/etc/ssh/sshd_config` بنقفل `PermitRootLogin no` و`PasswordAuthentication no` ونفرض مفاتيح Ed25519 فقط.",
+            en: "Scene 3/6 (Real Hardening): Disable root login & password auth in sshd_config and enforce Ed25519 SSH keys."
           },
           {
+            audio: "assets/audio/ep2_s4.mp3",
             srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "3 Failed Tries",
             fwName: "FAIL2BAN + UFW", fwLayer: "Dynamic IP Jail", r1: "maxretry = 3", r2: "bantime = 24h",
             dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
             pktTxt: "SYN FLOOD", pktColor: "#f97316", outcome: "drop", burstTxt: "BANNED", dstStatus: "IP JAILED", dstColor: "#34d399",
-            ar: "المشهد 4 (الردع التلقائي): خدمة Fail2Ban تراقب /var/log/auth.log، وبعد 3 محاولات فاشلة تضيف IP المهاجم تلقائياً لقائمة الحظر في UFW/iptables لمدة 24 ساعة.",
-            en: "Scene 4 (Active Defense): Fail2Ban watches `/var/log/auth.log`; after 3 failed attempts it automatically jails the attacker IP in UFW/iptables for 24 hours."
+            ar: "المشهد 4/6 (الردع التلقائي): خدمة Fail2Ban بتراقب `/var/log/auth.log` وأول ما أي IP يغلط 3 مرات، بتحظره أوتوماتيك في UFW لمدة 24 ساعة.",
+            en: "Scene 4/6 (Fail2Ban): Watches auth.log and auto-jails attacking IPs in UFW/iptables after 3 failures."
           },
           {
+            audio: "assets/audio/ep2_s5.mp3",
             srcLabel: "ADMIN (ED25519)", srcIp: "41.44.12.90", srcSub: "Signed Key + VPN",
-            fwName: "SSH + AUDITD", fwLayer: "Zero-Trust + Logs", r1: "ALLOW VPN IP", r2: "LOG -> SIEM",
+            fwName: "ZERO-TRUST VPN", fwLayer: "auditd + SIEM", r1: "ALLOW VPN ONLY", r2: "LOG ALL SUDO",
             dstLabel: "LINUX SERVER", dstIp: "10.10.99.50:2222",
             pktTxt: "ED25519 OK", pktColor: "#00e5ff", outcome: "pass", burstTxt: "DENY", dstStatus: "✓ SECURED", dstColor: "#00e5ff",
-            ar: "المشهد 5 (المستوى المؤسسي): المدير وحده يدخل بمفتاح Ed25519 عبر VPN، وكل أمر sudo يتم تسجيله عبر auditd وjournalctl وإرساله لحظياً لمركز العمليات SOC.",
-            en: "Scene 5 (Enterprise Posture): Only the admin connects with an Ed25519 key over VPN, while `auditd` & `journalctl` stream every sudo command to SOC SIEM."
+            ar: "المشهد 5/6 (الزيرو تراست): بورت SSH مقفول عن الإنترنت ومفتوح بس لـ IP الـ VPN بتاع الإدارة، مع خدمة `auditd` تسجل كل أمر `sudo` لحظياً.",
+            en: "Scene 5/6 (Zero-Trust): Restrict SSH to Admin VPN IP only and stream every sudo command via auditd."
+          },
+          {
+            audio: "assets/audio/ep2_s6.mp3",
+            srcLabel: "HARDENED HOST", srcIp: "CIS BENCHMARK", srcSub: "Production Ready",
+            fwName: "KEYS + FAIL2BAN", fwLayer: "UFW + AUDITD", r1: "0 PASSWORDS", r2: "FULL AUDIT",
+            dstLabel: "LINUX SERVER", dstIp: "ENTERPRISE",
+            pktTxt: "HARDENED ✓", pktColor: "#34d399", outcome: "pass", burstTxt: "DENY", dstStatus: "✓ 100% SAFE", dstColor: "#34d399",
+            ar: "المشهد 6/6 (الخلاصة): كده سيرفر Linux متحصن بمواصفات عالمية: مفاتيح Ed25519، حظر Fail2Ban، وصول VPN، ومراقبة auditd. جربها في طرفية كالي دلوقتي!",
+            en: "Scene 6/6 (Summary): Production-grade Linux hardening with Ed25519, Fail2Ban, VPN, and auditd."
           }
         ]
       },
       {
-        badge: "EPISODE 03 • SOC TIER 1 & SPLUNK SPL",
-        arTitle: "الحلقة 03: كيف يكتشف محلل SOC هجوم C2 باستعلامات Splunk SPL؟",
-        enTitle: "Episode 03: Hunting Brute-Force & C2 Beacons in Splunk SIEM (Animated)",
+        badge: "EPISODE 03 • SOC TIER 1 & SPLUNK SPL (STUDIO AUDIO)",
+        arTitle: "الحلقة 03: إزاي محلل SOC بيكتشف هجوم C2 في Splunk؟ (شرح مصري تفاعلي)",
+        enTitle: "Episode 03: Hunting Brute-Force & C2 in Splunk SIEM (Studio Animated)",
         scenes: [
           {
+            audio: "assets/audio/ep3_s1.mp3",
             srcLabel: "BRUTE FORCE IP", srcIp: "185.220.101.44", srcSub: "Event ID 4625 x8",
             fwName: "SPLUNK SIEM", fwLayer: "index=auth", r1: "stats count by", r2: "src_ip > 5",
             dstLabel: "SOC ANALYST", dstIp: "SIEM Dashboard",
             pktTxt: "ID: 4625 x8", pktColor: "#f97316", outcome: "pass", burstTxt: "ALERT", dstStatus: "⚠ ANOMALY", dstColor: "#fbbf24",
-            ar: "المشهد 1: رصد موجة فشل تسجيل دخول متكررة (Windows Event ID 4625). يكتب محلل SOC استعلام `index=auth action=failure | stats count by src_ip` لعزل الـ IP المهاجم فوراً.",
-            en: "Scene 1: Repeated login failures trigger Event ID 4625. The SOC analyst runs `index=auth action=failure | stats count by src_ip` to spot the brute-force source immediately."
+            ar: "المشهد 1/6: موجة فشل دخول (Event ID 4625). بأمر `index=auth action=failure | stats count by src_ip` في Splunk بنعزل الـ IP المهاجم فوراً.",
+            en: "Scene 1/6: Event ID 4625 failure spike. Run Splunk `stats count by src_ip` to isolate the attacker."
           },
           {
+            audio: "assets/audio/ep3_s2.mp3",
             srcLabel: "COMPROMISED", srcIp: "185.220.101.44", srcSub: "Event ID 4624",
             fwName: "CORRELATION", fwLayer: "Brute -> Success", r1: "4625 Burst +", r2: "4624 = CRITICAL",
             dstLabel: "WORKSTATION", dstIp: "10.10.5.22",
             pktTxt: "4624 OK!", pktColor: "#ef4444", outcome: "bypass", burstTxt: "ALERT", dstStatus: "⚠ BREACHED!", dstColor: "#ef4444",
-            ar: "المشهد 2 (لحظة الاختراق): ظهور حدث نجاح (Event ID 4624) من نفس الـ IP بعد موجة الفشل يعني نجاح تخمين كلمة المرور لحساب ahmed.soc — الأولوية ترتفع إلى Critical.",
-            en: "Scene 2 (Initial Access): A successful login (Event ID 4624) from the exact same attacker IP right after a failure burst confirms credential compromise."
+            ar: "المشهد 2/6 (لحظة الاختراق): ظهور حدث نجاح (4624) من نفس الـ IP بعد موجة الفشل معناه إن المهاجم كسر كلمة المرور ودخل فعلياً على الجهاز!",
+            en: "Scene 2/6 (Compromise): Event ID 4624 success right after 4625 failures confirms account takeover."
           },
           {
+            audio: "assets/audio/ep3_s3.mp3",
             srcLabel: "HOST 10.10.5.22", srcIp: "ahmed.soc", srcSub: "Event ID 4688",
             fwName: "EDR / SYSMON", fwLayer: "index=windows", r1: "powershell -enc", r2: "-w hidden = HIT",
-            dstLabel: "SOC SIEM", dstIp: "T1059.001",
+            dstLabel: "SOC SIEM", dstIp: "MITRE T1059.001",
             pktTxt: "PS -ENC IEX", pktColor: "#fbbf24", outcome: "pass", burstTxt: "ALERT", dstStatus: "MITRE T1059", dstColor: "#fbbf24",
-            ar: "المشهد 3 (التنفيذ الخبيث): يسجّل Sysmon/4688 تشغيل `powershell.exe -nop -w hidden -enc` لتحميل حمولة المرحلة الثانية — مؤشر واضح على تقنية MITRE ATT&CK T1059.001.",
-            en: "Scene 3 (Execution): Event ID 4688 logs an obfuscated `powershell.exe -nop -w hidden -enc` downloader — a classic MITRE ATT&CK T1059.001 indicator."
+            ar: "المشهد 3/6 (التنفيذ الخبيث): حدث 4688 كشف تشغيل PowerShell مخفي بكود Base64 لتحميل برمجية خبيثة — تقنية MITRE ATT&CK T1059.001.",
+            en: "Scene 3/6 (Execution): Event ID 4688 exposes obfuscated PowerShell `-enc` downloader (MITRE T1059.001)."
           },
           {
+            audio: "assets/audio/ep3_s4.mp3",
             srcLabel: "INFECTED HOST", srcIp: "10.10.5.22", srcSub: "DNS Beacon /30s",
             fwName: "DNS / PROXY", fwLayer: "index=dns", r1: "sync-update.xyz", r2: "TXT Beacon",
             dstLabel: "C2 SERVER", dstIp: "evil-cdn.xyz",
             pktTxt: "DNS C2 TXT", pktColor: "#ef4444", outcome: "bypass", burstTxt: "BLOCK", dstStatus: "⚠ EXFIL!", dstColor: "#ef4444",
-            ar: "المشهد 4 (القيادة والسيطرة C2): الجهاز المخترق يرسل نبضات DNS منتظمة كل 30 ثانية لنطاق .xyz حديث التسجيل ثم يسرّب البيانات عبر HTTP POST.",
-            en: "Scene 4 (C2 Beaconing): The compromised endpoint sends periodic 30-second DNS TXT beacons to a suspicious `.xyz` domain and begins HTTP POST data exfiltration."
+            ar: "المشهد 4/6 (الـ C2): في سجلات DNS بنلاقي الجهاز بيبعت نبضات كل 30 ثانية لدومين `.xyz` مشبوه — سلوك كلاسيكي لخادم القيادة والسيطرة C2.",
+            en: "Scene 4/6 (C2 Beaconing): Periodic 30-second DNS queries to a `.xyz` domain reveal C2 communication."
           },
           {
-            srcLabel: "SOC TIER 1", srcIp: "PLAYBOOK IR", srcSub: "Contain & Block",
+            audio: "assets/audio/ep3_s5.mp3",
+            srcLabel: "SOC TIER 1", srcIp: "IR PLAYBOOK", srcSub: "Contain & Block",
             fwName: "SOAR / EDR", fwLayer: "Auto-Containment", r1: "ISOLATE HOST", r2: "BLOCK C2 + IP",
             dstLabel: "C2 SERVER", dstIp: "evil-cdn.xyz",
             pktTxt: "C2 BLOCKED", pktColor: "#00e5ff", outcome: "drop", burstTxt: "ISOLATED", dstStatus: "✓ CONTAINED", dstColor: "#00e5ff",
-            ar: "المشهد 5 (الاحتواء والاستجابة): يعزل محلل SOC الجهاز عبر EDR، يفرض إعادة تعيين كلمة مرور الحساب، يحظر IP ونطاق C2 في الفايروول، ويصعّد تقرير الحادثة لـ Tier 2.",
-            en: "Scene 5 (Containment): The SOC analyst isolates the host via EDR, revokes active sessions/passwords, blocks the C2 IOCs at the firewall, and escalates to Tier 2."
+            ar: "المشهد 5/6 (الاستجابة): محلل SOC بيعزل الجهاز فوراً عبر EDR، يصفّر باسورد الحساب، ويحظر الدومين والآي بي في الفايروول لوقف التسريب.",
+            en: "Scene 5/6 (Containment): Isolate host via EDR, reset credentials, and block C2 IOCs at the firewall."
+          },
+          {
+            audio: "assets/audio/ep3_s6.mp3",
+            srcLabel: "SOC REPORT", srcIp: "TIER 1 -> TIER 2", srcSub: "Escalation Ready",
+            fwName: "IOC SUMMARY", fwLayer: "MITRE Mapped", r1: "TIMELINE OK", r2: "EVIDENCE SAVED",
+            dstLabel: "SOC MANAGER", dstIp: "CASE CLOSED",
+            pktTxt: "REPORT SENT", pktColor: "#34d399", outcome: "pass", burstTxt: "ALERT", dstStatus: "✓ RESOLVED", dstColor: "#34d399",
+            ar: "المشهد 6/6 (الخلاصة): أهم مهارة لمحلل SOC هي ربط الأحداث وكتابة تقرير تصعيد واضح. افتح غرفة 1 وطبق استعلامات Splunk على اللوجات الحقيقية دلوقتي!",
+            en: "Scene 6/6 (Summary): Correlate events cleanly and write concise Tier-2 escalation reports."
           }
         ]
       },
       {
-        badge: "EPISODE 04 • OWASP WEB PENTEST (SQLi & JWT)",
-        arTitle: "الحلقة 04: استغلال وإغلاق ثغرات الويب (SQLi / IDOR / JWT)",
-        enTitle: "Episode 04: Exploiting & Fixing OWASP Top 10 (SQLi, IDOR & JWT)",
+        badge: "EPISODE 04 • OWASP WEB PENTEST (STUDIO AUDIO)",
+        arTitle: "الحلقة 04: استغلال وإغلاق ثغرات الويب SQLi وIDOR وJWT (شرح مصري)",
+        enTitle: "Episode 04: Exploiting & Fixing OWASP SQLi, IDOR & JWT (Studio)",
         scenes: [
           {
+            audio: "assets/audio/ep4_s1.mp3",
             srcLabel: "PENTESTER", srcIp: "HTTP POST", srcSub: "' OR '1'='1' --",
             fwName: "VULN SQL QUERY", fwLayer: "String Concat", r1: "WHERE u='$u'", r2: "ALWAYS TRUE!",
             dstLabel: "AUTH DB", dstIp: "users table",
             pktTxt: "' OR 1=1--", pktColor: "#ef4444", outcome: "bypass", burstTxt: "BLOCK", dstStatus: "⚠ ADMIN IN!", dstColor: "#fbbf24",
-            ar: "المشهد 1 (ثغرة SQLi): دمج مدخلات المستخدم مباشرةً داخل نص SQL يسمح لحمولة `' OR '1'='1' --` بتعطيل فحص كلمة المرور والدخول بحساب المدير فوراً.",
-            en: "Scene 1 (SQL Injection): Concatenating user input directly into SQL lets `' OR '1'='1' --` comment out the password check and bypass login as admin."
+            ar: "المشهد 1/6 (ثغرة SQLi): دمج كلام المستخدم مباشرة في استعلام SQL بيخلي `' OR '1'='1' --` تفتح حساب المدير من غير باسورد!",
+            en: "Scene 1/6 (SQLi): String-concatenated SQL allows `' OR '1'='1' --` to bypass login as admin."
           },
           {
+            audio: "assets/audio/ep4_s2.mp3",
             srcLabel: "PENTESTER", srcIp: "HTTP POST", srcSub: "' OR '1'='1' --",
             fwName: "PREPARED STMT", fwLayer: "Parameterized ?", r1: "WHERE u = ?", r2: "DATA != CODE",
             dstLabel: "AUTH DB", dstIp: "Safe Binding",
             pktTxt: "LITERAL TXT", pktColor: "#00e5ff", outcome: "drop", burstTxt: "401 SAFE", dstStatus: "✓ PATCHED", dstColor: "#34d399",
-            ar: "المشهد 2 (الإغلاق البرمجي لـ SQLi): استخدام Prepared Statements يفصل منطق الاستعلام عن البيانات، فتُعامل الحمولة كنص عادي غير قابل للتنفيذ ويُغلق الاختراق جذرياً.",
-            en: "Scene 2 (SQLi Fix): Parameterized Queries / Prepared Statements bind user input strictly as literal data, neutralizing SQL injection completely."
+            ar: "المشهد 2/6 (الحل الجذري لـ SQLi): استخدام Prepared Statements بيفصل الكود عن البيانات، فقاعدة البيانات تتعامل مع المدخلات كنص عادي جداً.",
+            en: "Scene 2/6 (SQLi Fix): Prepared Statements bind inputs strictly as literal data, killing SQL injection."
           },
           {
+            audio: "assets/audio/ep4_s3.mp3",
             srcLabel: "USER #1042", srcIp: "GET /invoice", srcSub: "Tamper id=1001",
             fwName: "NO OWNER CHECK", fwLayer: "Broken Access", r1: "SELECT * BY id", r2: "NO uid CHECK",
             dstLabel: "BILLING API", dstIp: "Admin Invoice",
             pktTxt: "?id=1001", pktColor: "#f97316", outcome: "bypass", burstTxt: "403", dstStatus: "⚠ IDOR LEAK", dstColor: "#fbbf24",
-            ar: "المشهد 3 (ثغرة IDOR): تعديل رقم الفاتورة في الرابط من 1042 إلى 1001 يكشف بيانات المدير لأن السيرفر لم يتحقق من ملكية المستخدم (`WHERE id=? AND owner_uid=?`).",
-            en: "Scene 3 (IDOR): Changing `?id=1042` to `?id=1001` leaks the Admin invoice because the backend forgot to verify resource ownership (`AND owner_uid = ?`)."
+            ar: "المشهد 3/6 (ثغرة IDOR): تغيير رقم الفاتورة من 1042 إلى 1001 فتح فاتورة المدير لأن السيرفر نسي يتأكد إن الفاتورة ملك للمستخدم الحالي.",
+            en: "Scene 3/6 (IDOR): Changing `?id=1042` to `1001` exposes Admin data due to missing ownership checks."
           },
           {
+            audio: "assets/audio/ep4_s4.mp3",
             srcLabel: "PENTESTER", srcIp: "Bearer Token", srcSub: "alg:none + admin",
             fwName: "WEAK JWT VERIFY", fwLayer: "Accepts alg:none", r1: "alg == 'none'", r2: "SKIP SIGNATURE!",
             dstLabel: "/api/admin", dstIp: "Admin Panel",
             pktTxt: "JWT alg:none", pktColor: "#ef4444", outcome: "bypass", burstTxt: "401", dstStatus: "⚠ FORGED!", dstColor: "#ef4444",
-            ar: "المشهد 4 (تزوير JWT): إذا قبل السيرفر خوارزمية `alg: none` بدون توقيع، يستطيع المهاجم تعديل `role` من `guest` إلى `admin` وتجاوز المصادقة بالكامل.",
-            en: "Scene 4 (JWT Forgery): If the server accepts `alg: none`, an attacker can modify the payload from `guest` to `admin`, strip the signature, and gain admin access."
+            ar: "المشهد 4/6 (تزوير JWT): لو السيرفر بيقبل `alg: none` من غير توقيع، المهاجم بيعدل `role` من `guest` إلى `admin` ويدخل لوحة التحكم!",
+            en: "Scene 4/6 (JWT Forgery): Accepting `alg: none` lets attackers forge `role: admin` without a signature."
           },
           {
+            audio: "assets/audio/ep4_s5.mp3",
             srcLabel: "PENTESTER", srcIp: "Forged JWT", srcSub: "alg:none + admin",
             fwName: "STRICT RS256", fwLayer: "Pinned Algorithm", r1: "ONLY RS256", r2: "VERIFY SIG+EXP",
             dstLabel: "/api/admin", dstIp: "Protected API",
             pktTxt: "BAD SIG!", pktColor: "#ef4444", outcome: "drop", burstTxt: "401 DENY", dstStatus: "✓ SECURED", dstColor: "#00e5ff",
-            ar: "المشهد 5 (التحصين الشامل): تثبيت خوارزمية التوقيع في السيرفر (RS256/HS256 فقط)، رفض `alg:none`، والتحقق من الصلاحية والملكية في كل طلب API يغلق ثغرات OWASP نهائياً.",
-            en: "Scene 5 (Full Remediation): Pinning allowed JWT algorithms server-side (RS256 only), rejecting `alg:none`, and enforcing object-level authorization closes the gaps."
+            ar: "المشهد 5/6 (التحصين الشامل): Prepared Statements + التحقق من ملكية كل سجل + تثبيت توقيع RS256 ورفض `alg:none` يقفل ثغرات OWASP نهائياً.",
+            en: "Scene 5/6 (Full Fix): Prepared Statements + owner checks + pinned RS256 JWT verification."
+          },
+          {
+            audio: "assets/audio/ep4_s6.mp3",
+            srcLabel: "WEB PENTESTER", srcIp: "OWASP TOP 10", srcSub: "Ready for Lab",
+            fwName: "RED + BLUE", fwLayer: "Attack & Patch", r1: "FIND BUG", r2: "FIX CODE",
+            dstLabel: "ROOM 4 BANK", dstIp: "LIVE TARGET",
+            pktTxt: "START LAB ✓", pktColor: "#34d399", outcome: "pass", burstTxt: "401", dstStatus: "✓ READY", dstColor: "#34d399",
+            ar: "المشهد 6/6 (الخلاصة): دلوقتي إنت فاهم الهجوم والدفاع البرمجي مع بعض. ادخل على غرفة 4 وجرب تخترق البنك التجريبي وتستخرج الفلاجات بنفسك!",
+            en: "Scene 6/6 (Summary): Head to Room 4 now and test SQLi, IDOR, and JWT live!"
           }
         ]
       }
     ];
 
     const SYLLABUS = [
-      {
-        badge: "COURSE 01 • NETWORK DEFENSE",
-        arT: "أساسيات الجدار الناري (Firewalls) والـ Packet Filtering",
-        enT: "Firewall Architecture & Packet Filtering",
-        arD: "شرح تفاعلي بالأنيميشن لفهم دفاعات الشبكة من Layer 3 حتى جدار التطبيقات WAF.",
-        enD: "Animated visual breakdown covering Layer 3/4 ACLs through Layer 7 WAF.",
-        eps: [
-          ["EP 01: Packet Filter vs Stateful vs WAF", "LIVE NOW"],
-          ["LAB: Interactive Firewall Traffic Simulator", "ROOM 6"],
-          ["LAB: Detecting Port Scans in SIEM Logs", "ROOM 1"]
-        ],
-        liveEpIndex: 0
-      },
-      {
-        badge: "COURSE 02 • LINUX & SSH",
-        arT: "تأمين سيرفرات Linux وصد اختراقات SSH",
-        enT: "Linux Server & SSH Hardening",
-        arD: "تأمين خوادم الإنتاج وصد هجمات القوة الغاشمة بمفاتيح Ed25519 وFail2Ban وauditd.",
-        enD: "Hardening production hosts with Ed25519 keys, Fail2Ban, UFW, and auditd.",
-        eps: [
-          ["EP 02: SSH Keys, Fail2Ban & Why Port Change Isn't Enough", "LIVE NOW"],
-          ["LAB: Auditing sudo -l & Privilege Escalation", "ROOM 5"],
-          ["LAB: Live Linux Forensics & Artifacts", "ROOM 2"]
-        ],
-        liveEpIndex: 1
-      },
-      {
-        badge: "COURSE 03 • SOC & SPLUNK",
-        arT: "احترف عمليات SOC Tier 1 وكتابة استعلامات Splunk SPL",
-        enT: "SOC Tier 1 & Splunk SPL Mastery",
-        arD: "من قراءة أحداث 4625/4624/4688 حتى كشف نبضات C2 واحتواء الحادثة عبر EDR.",
-        enD: "From Windows Event IDs 4625/4624/4688 to hunting DNS C2 beacons and IR containment.",
-        eps: [
-          ["EP 03: Hunting Brute-Force & C2 Beacons in Splunk SPL", "LIVE NOW"],
-          ["LAB: Live Splunk SIEM Investigation Arena", "ROOM 1"],
-          ["LAB: Phishing Headers & DMARC Policy Analysis", "ROOM 3"]
-        ],
-        liveEpIndex: 2
-      },
-      {
-        badge: "COURSE 04 • OWASP PENTEST",
-        arT: "اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT)",
-        enT: "Web Application Pentesting (OWASP Top 10)",
-        arD: "تطبيق عملي على استغلال ثغرات SQLi وIDOR وJWT وإغلاقها برمجياً بأعلى معايير الأمان.",
-        enD: "Hands-on exploitation and secure code remediation for SQLi, IDOR, and JWT.",
-        eps: [
-          ["EP 04: Exploiting & Fixing SQLi, IDOR & JWT alg:none", "LIVE NOW"],
-          ["LAB: Live Vulnerable Bank Web App & Repeater", "ROOM 4"],
-          ["LAB: Full Server Kill-Chain AttackBox", "ROOM 5"]
-        ],
-        liveEpIndex: 3
-      }
+      { badge: "COURSE 01 • NETWORK DEFENSE", arT: "أساسيات الجدار الناري (Firewalls) والـ WAF", enT: "Firewall Architecture & WAF", arD: "6 مشاهد مفصّلة بصوت مصري استوديو وأنيميشن حي لفهم دفاعات الشبكة من Layer 3 حتى WAF.", enD: "6 studio-narrated animated scenes from Layer 3 ACLs to Layer 7 WAF.", eps: [["EP 01: Packet Filter vs Stateful vs WAF (6 Scenes)", "STUDIO AUDIO"], ["LAB: Interactive Firewall Simulator", "ROOM 6"]], liveEpIndex: 0 },
+      { badge: "COURSE 02 • LINUX & SSH", arT: "تأمين سيرفرات Linux وصد اختراقات SSH", enT: "Linux Server & SSH Hardening", arD: "6 مشاهد مفصّلة بصوت مصري استوديو: مفاتيح Ed25519، Fail2Ban، UFW، وauditd.", enD: "6 studio-narrated scenes: Ed25519 keys, Fail2Ban, UFW & auditd.", eps: [["EP 02: SSH Keys, Fail2Ban & Zero-Trust (6 Scenes)", "STUDIO AUDIO"], ["LAB: Siyaj Kali OS v4.0 Live Terminal", "ROOM 5"]], liveEpIndex: 1 },
+      { badge: "COURSE 03 • SOC & SPLUNK", arT: "احترف عمليات SOC Tier 1 واستعلامات Splunk SPL", enT: "SOC Tier 1 & Splunk SPL Mastery", arD: "6 مشاهد مفصّلة بصوت مصري استوديو: تتبع 4625/4624/4688 ونبضات C2 واحتواء الحادثة.", enD: "6 studio-narrated scenes: Event IDs 4625/4624/4688, C2 hunting & IR.", eps: [["EP 03: Hunting Brute-Force & C2 in Splunk (6 Scenes)", "STUDIO AUDIO"], ["LAB: Live Splunk SIEM Investigation", "ROOM 1"]], liveEpIndex: 2 },
+      { badge: "COURSE 04 • OWASP PENTEST", arT: "اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT)", enT: "Web App Pentesting (OWASP Top 10)", arD: "6 مشاهد مفصّلة بصوت مصري استوديو: الاستغلال العملي والإغلاق البرمجي الصحيح.", enD: "6 studio-narrated scenes: live exploitation and secure coding fixes.", eps: [["EP 04: Exploiting & Fixing SQLi, IDOR & JWT (6 Scenes)", "STUDIO AUDIO"], ["LAB: Live Vulnerable Bank Web App", "ROOM 4"]], liveEpIndex: 3 }
     ];
 
-    let epIdx = 0, idx = 0, playing = false, voiceOn = false, animFrame = null, autoTimer = null;
+    let epIdx = 0, idx = 0, playing = false, voiceOn = true, speedIdx = 0, animFrame = null, fallbackTimer = null;
+    const SPEEDS = [1.0, 1.25, 1.5];
+    const audioEl = new Audio();
+    audioEl.preload = "auto";
+
     const pkt = document.getElementById("svgPacket");
     const burst = document.getElementById("svgBurst");
     const playBtn = document.getElementById("cinPlayBtn");
     const voiceBtn = document.getElementById("cinVoiceBtn");
+    const speedBtn = document.getElementById("cinSpeedBtn");
     if (!pkt || !playBtn) return;
 
     function isAr() { return document.documentElement.lang === "ar"; }
     function curEp() { return EPISODES[epIdx] || EPISODES[0]; }
 
-    function speakText(txt) {
-      if (!voiceOn || !("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = isAr() ? "ar-EG" : "en-US";
-        u.rate = 1.02;
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
+    function stopAudio() {
+      clearTimeout(fallbackTimer);
+      try { audioEl.pause(); audioEl.currentTime = 0; } catch (_) {}
+      audioEl.onended = null;
+      audioEl.onerror = null;
     }
 
     function animatePacket(outcome) {
@@ -1622,18 +1633,15 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       burst.setAttribute("opacity", "0");
       const startX = 175;
       const stopX = outcome === "drop" ? 295 : 585;
-      const duration = outcome === "drop" ? 1100 : 1850;
+      const duration = outcome === "drop" ? 1200 : 1950;
       const t0 = performance.now();
       function step(now) {
         const p = Math.min(1, (now - t0) / duration);
         const ease = 1 - Math.pow(1 - p, 3);
         const x = startX + (stopX - startX) * ease;
         pkt.setAttribute("transform", "translate(" + x.toFixed(1) + ",110)");
-        if (p < 1) {
-          animFrame = requestAnimationFrame(step);
-        } else if (outcome === "drop") {
-          burst.setAttribute("opacity", "1");
-        }
+        if (p < 1) { animFrame = requestAnimationFrame(step); }
+        else if (outcome === "drop") { burst.setAttribute("opacity", "1"); }
       }
       animFrame = requestAnimationFrame(step);
     }
@@ -1645,15 +1653,30 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       document.querySelectorAll(".cin-ep-btn").forEach((b) => {
         b.classList.toggle("active", Number(b.getAttribute("data-ep")) === epIdx);
       });
-      voiceBtn.innerHTML = voiceOn
-        ? (isAr() ? "&#128266; الصوت: مفعّل" : "&#128266; Voice: ON")
-        : (isAr() ? "&#128264; الصوت: إيقاف" : "&#128264; Voice: OFF");
+      if (voiceBtn) {
+        voiceBtn.innerHTML = voiceOn
+          ? (isAr() ? "&#128266; صوت مصري: مفعّل" : "&#128266; Studio Audio: ON")
+          : (isAr() ? "&#128264; الصوت: صامت" : "&#128264; Audio: Muted");
+        voiceBtn.className = voiceOn ? "btn btn-gold" : "btn btn-ghost";
+      }
+      if (speedBtn) speedBtn.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
       if (!playing) {
-        playBtn.innerHTML = isAr() ? "&#9654; تشغيل الحلقة" : "&#9654; Play Episode";
+        playBtn.innerHTML = isAr() ? "&#9654; تشغيل الحلقة بالصوت" : "&#9654; Play Episode";
       }
     }
 
-    function renderScene(i, doSpeak) {
+    function advanceAfterScene() {
+      if (!playing) return;
+      const scenes = curEp().scenes;
+      if (idx < scenes.length - 1) {
+        renderScene(idx + 1, true);
+      } else {
+        stopPlayback();
+      }
+    }
+
+    function renderScene(i, autoPlayAudio) {
+      stopAudio();
       const scenes = curEp().scenes;
       idx = (i + scenes.length) % scenes.length;
       const s = scenes[idx];
@@ -1664,12 +1687,9 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       document.getElementById("svgFwLayer").textContent = s.fwLayer;
       document.getElementById("svgFwRule1").textContent = s.r1;
       document.getElementById("svgFwRule2").textContent = s.r2;
-      const dstLbl = document.getElementById("svgDstLabel");
-      if (dstLbl && s.dstLabel) dstLbl.textContent = s.dstLabel;
-      const dstIpEl = document.getElementById("svgDstIp");
-      if (dstIpEl && s.dstIp) dstIpEl.textContent = s.dstIp;
-      const bTxt = document.getElementById("svgBurstTxt");
-      if (bTxt && s.burstTxt) bTxt.textContent = s.burstTxt;
+      const dstLbl = document.getElementById("svgDstLabel"); if (dstLbl) dstLbl.textContent = s.dstLabel;
+      const dstIpEl = document.getElementById("svgDstIp"); if (dstIpEl) dstIpEl.textContent = s.dstIp;
+      const bTxt = document.getElementById("svgBurstTxt"); if (bTxt) bTxt.textContent = s.burstTxt;
       document.getElementById("svgPktTxt").textContent = s.pktTxt;
       document.getElementById("svgPktRect").setAttribute("fill", s.pktColor);
       const dstSt = document.getElementById("svgDstStatus");
@@ -1677,32 +1697,32 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       dstSt.setAttribute("fill", s.dstColor);
       document.getElementById("cinSceneTag").textContent = "Scene " + (idx + 1) + " / " + scenes.length;
       document.getElementById("cinBarFill").style.width = (((idx + 1) / scenes.length) * 100) + "%";
-      const subText = isAr() ? s.ar : s.en;
-      document.getElementById("cinSub").textContent = subText;
+      document.getElementById("cinSub").textContent = isAr() ? s.ar : s.en;
       animatePacket(s.outcome);
-      if (doSpeak) speakText(subText);
+
+      if (autoPlayAudio) {
+        if (voiceOn && s.audio) {
+          audioEl.src = s.audio;
+          audioEl.playbackRate = SPEEDS[speedIdx];
+          audioEl.onended = () => {
+            if (playing) fallbackTimer = setTimeout(advanceAfterScene, 450);
+          };
+          audioEl.onerror = () => {
+            if (playing) fallbackTimer = setTimeout(advanceAfterScene, 6500);
+          };
+          audioEl.play().catch(() => {
+            if (playing) fallbackTimer = setTimeout(advanceAfterScene, 6500);
+          });
+        } else if (playing) {
+          fallbackTimer = setTimeout(advanceAfterScene, 6200);
+        }
+      }
     }
 
     function stopPlayback() {
       playing = false;
-      clearTimeout(autoTimer);
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      playBtn.innerHTML = isAr() ? "&#9654; تشغيل الحلقة" : "&#9654; Play Episode";
-    }
-
-    function scheduleNext() {
-      clearTimeout(autoTimer);
-      if (!playing) return;
-      const scenes = curEp().scenes;
-      autoTimer = setTimeout(() => {
-        if (!playing) return;
-        if (idx < scenes.length - 1) {
-          renderScene(idx + 1, true);
-          scheduleNext();
-        } else {
-          stopPlayback();
-        }
-      }, 5400);
+      stopAudio();
+      playBtn.innerHTML = isAr() ? "&#9654; تشغيل الحلقة بالصوت" : "&#9654; Play Episode";
     }
 
     function switchEpisode(newEpIdx, autoPlay) {
@@ -1710,16 +1730,15 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       epIdx = Math.max(0, Math.min(EPISODES.length - 1, Number(newEpIdx) || 0));
       idx = 0;
       updateEpisodeHeader();
-      renderScene(0, Boolean(autoPlay));
       if (autoPlay) {
         playing = true;
         playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
-        scheduleNext();
       }
+      renderScene(0, Boolean(autoPlay));
     }
 
     document.querySelectorAll(".cin-ep-btn").forEach((b) => {
-      b.addEventListener("click", () => switchEpisode(b.getAttribute("data-ep"), false));
+      b.addEventListener("click", () => switchEpisode(b.getAttribute("data-ep"), true));
     });
 
     playBtn.addEventListener("click", () => {
@@ -1730,7 +1749,6 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
         const scenes = curEp().scenes;
         renderScene(idx === scenes.length - 1 ? 0 : idx, true);
-        scheduleNext();
       }
     });
 
@@ -1738,16 +1756,29 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     document.getElementById("cinNextBtn").addEventListener("click", () => { stopPlayback(); renderScene(idx + 1, voiceOn); });
     document.getElementById("cinReplayBtn").addEventListener("click", () => switchEpisode(epIdx, true));
 
-    voiceBtn.addEventListener("click", () => {
-      voiceOn = !voiceOn;
-      updateEpisodeHeader();
-      if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
-    });
+    if (voiceBtn) {
+      voiceBtn.addEventListener("click", () => {
+        voiceOn = !voiceOn;
+        if (!voiceOn) stopAudio();
+        updateEpisodeHeader();
+      });
+    }
+    if (speedBtn) {
+      speedBtn.addEventListener("click", () => {
+        speedIdx = (speedIdx + 1) % SPEEDS.length;
+        audioEl.playbackRate = SPEEDS[speedIdx];
+        updateEpisodeHeader();
+      });
+    }
 
-    const langBtn = document.getElementById("acLangBtn");
-    if (langBtn) {
-      langBtn.addEventListener("click", () => {
-        setTimeout(() => { updateEpisodeHeader(); renderScene(idx, false); }, 30);
+    const navCourses = document.getElementById("navCoursesBtn");
+    if (navCourses) {
+      navCourses.addEventListener("click", (e) => {
+        e.preventDefault();
+        const tab6 = document.querySelector('[data-room="room6"]');
+        if (tab6) tab6.click();
+        const box = document.getElementById("siyajCinemaBox");
+        if (box) box.scrollIntoView({ behavior: "smooth" });
       });
     }
 
@@ -1757,9 +1788,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       grid.addEventListener("click", (e) => {
         const card = e.target.closest(".course-card");
         if (!card) return;
-        const cards = Array.from(grid.querySelectorAll(".course-card"));
-        const cIdx = cards.indexOf(card);
-        const c = SYLLABUS[cIdx] || SYLLABUS[0];
+        const c = SYLLABUS[Array.from(grid.querySelectorAll(".course-card")).indexOf(card)] || SYLLABUS[0];
         document.getElementById("scmBadge").textContent = c.badge;
         document.getElementById("scmTitle").textContent = isAr() ? c.arT : c.enT;
         document.getElementById("scmDesc").textContent = isAr() ? c.arD : c.enD;
@@ -1768,9 +1797,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         ).join("");
         const actBtn = document.getElementById("scmActionBtn");
         actBtn.style.display = "inline-flex";
-        actBtn.textContent = isAr()
-          ? ("تشغيل الحلقة التفاعلية 0" + (c.liveEpIndex + 1))
-          : ("Play Interactive Episode 0" + (c.liveEpIndex + 1));
+        actBtn.textContent = isAr() ? ("تشغيل الحلقة 0" + (c.liveEpIndex + 1) + " بالصوت المصري") : ("Play Episode 0" + (c.liveEpIndex + 1));
         actBtn.onclick = () => {
           modal.classList.remove("open");
           document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
@@ -2087,6 +2114,107 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     document.getElementById("certCloseBtn").addEventListener("click", () => modal.classList.remove("open"));
     document.getElementById("certDoneBtn").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  })();
+  </script>
+  <script id="siyaj-kali-v4">
+  (function () {
+    const VFS = {
+      "/root": ["notes.txt", "scan_targets.txt", "exploit.py"],
+      "/etc": ["passwd", "hosts", "ssh/sshd_config"],
+      "/var/log": ["auth.log", "syslog", "nginx_access.log"],
+      "/var/www/html": ["index.php", "config.php", "robots.txt"]
+    };
+    const FILES = {
+      "/root/notes.txt": "Target Lab: 10.10.99.50\nCheck open ports with: nmap -sV 10.10.99.50\nCheck web dirs with: gobuster dir -u http://10.10.99.50",
+      "/root/scan_targets.txt": "10.10.99.50  siyaj-prod-web\n10.10.5.22   workstation-soc\n10.0.2.50    internal-api",
+      "/etc/passwd": "root:x:0:0:root:/root:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nsiyaj-admin:x:1000:1000:Siyaj SOC:/home/siyaj-admin:/bin/bash",
+      "/etc/hosts": "127.0.0.1 localhost\n10.10.99.50 target.siyaj.local\n10.10.5.22 soc.siyaj.local",
+      "/etc/ssh/sshd_config": "Port 2222\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\nAllowUsers siyaj-admin",
+      "/var/log/auth.log": "Dec 11 04:12:01 sshd[4412]: Failed password for root from 185.220.101.44 port 55210\nDec 11 04:12:03 sshd[4412]: Failed password for root from 185.220.101.44 port 55212\nDec 11 04:12:05 fail2ban[901]: [sshd] Ban 185.220.101.44",
+      "/var/www/html/robots.txt": "User-agent: *\nDisallow: /admin-backup/\nDisallow: /api/internal-debug"
+    };
+    const KNOWN_CMDS = ["help","ls","ls -la","pwd","cd","cat","grep","find","uname -a","whoami","id","ps aux","ss -tulpn","ifconfig","ip a","df -h","free -m","history","nmap","gobuster","hydra","sqlmap","curl","ssh","sudo -l","clear"];
+
+    function attachKali(inputId, outId) {
+      const inp = document.getElementById(inputId);
+      const out = document.getElementById(outId);
+      if (!inp || !out) return;
+      let cwd = "/root";
+      const hist = [];
+      let hPos = -1;
+
+      function writeOut(text, cls) {
+        const div = document.createElement("div");
+        div.className = cls || "term-line-out";
+        div.style.whiteSpace = "pre-wrap";
+        div.textContent = text;
+        out.appendChild(div);
+        out.scrollTop = out.scrollHeight;
+      }
+
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp") {
+          if (hist.length > 0) { hPos = Math.max(0, hPos - 1); inp.value = hist[hPos] || ""; e.preventDefault(); }
+          return;
+        }
+        if (e.key === "ArrowDown") {
+          if (hist.length > 0) { hPos = Math.min(hist.length, hPos + 1); inp.value = hist[hPos] || ""; e.preventDefault(); }
+          return;
+        }
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const v = inp.value.trim();
+          const m = KNOWN_CMDS.find((c) => c.startsWith(v));
+          if (m) inp.value = m;
+          return;
+        }
+        if (e.key !== "Enter") return;
+
+        const raw = inp.value.trim();
+        if (!raw) return;
+        hist.push(raw); hPos = hist.length;
+
+        // تمرير الأوامر الإضافية لمحرك Kali v4 إذا لم تكن من أوامر الغرفة الخاصة
+        const lower = raw.toLowerCase();
+        const extraMatch = /^(pwd|uname|ps\b|ss\b|ifconfig|ip\s+a|df\b|free\b|history|gobuster|hydra|sqlmap|curl\b|cd\b|find\b|grep\b)/.test(lower) ||
+          (lower.startsWith("cat ") && FILES[raw.slice(4).trim()]);
+        if (!extraMatch) return;
+
+        e.stopImmediatePropagation();
+        inp.value = "";
+        writeOut("root@siyaj-kali:" + cwd + "# " + raw, "term-line-cmd");
+
+        const parts = raw.split("|").map((p) => p.trim());
+        const cmd = parts[0];
+        let res = "";
+        if (cmd === "pwd") res = cwd;
+        else if (cmd.startsWith("cd ")) { const d = cmd.slice(3).trim(); cwd = VFS[d] ? d : (d === "~" ? "/root" : cwd); res = "Changed directory to " + cwd; }
+        else if (cmd.startsWith("uname")) res = "Linux siyaj-kali 6.8.11-kali-amd64 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux";
+        else if (cmd.startsWith("ps")) res = "USER       PID %CPU %MEM COMMAND\nroot         1  0.0  0.2 /sbin/init\nroot       412  0.1  0.8 /usr/sbin/sshd -D\nwww-data   884  0.3  1.4 nginx: worker process\nroot       901  0.1  0.6 /usr/bin/python3 /usr/bin/fail2ban-server";
+        else if (cmd.startsWith("ss")) res = "Netid State  Local Address:Port\ntcp   LISTEN 0.0.0.0:80 (nginx)\ntcp   LISTEN 0.0.0.0:443 (nginx)\ntcp   LISTEN 10.10.99.50:2222 (sshd)";
+        else if (cmd === "ifconfig" || cmd === "ip a") res = "eth0: flags=4163<UP,BROADCAST,RUNNING> mtu 1500\n  inet 10.10.14.99  netmask 255.255.255.0\ntun0 (WireGuard): inet 10.66.66.2/32 UP";
+        else if (cmd.startsWith("df")) res = "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        40G   11G   27G  29% /\ntmpfs           2.0G   12M  2.0G   1% /tmp";
+        else if (cmd.startsWith("free")) res = "              total   used   free   available\nMem:          4096M   912M  2410M       3012M";
+        else if (cmd === "history") res = hist.map((h, i) => "  " + (i + 1) + "  " + h).join("\n");
+        else if (cmd.startsWith("gobuster")) res = "Gobuster v3.6 | Target: http://10.10.99.50\n/index.php        (Status: 200)\n/robots.txt       (Status: 200)\n/admin-backup/    (Status: 301) [FOUND]\n/api/v1/login     (Status: 200)";
+        else if (cmd.startsWith("hydra")) res = "[DATA] attacking ssh://10.10.99.50:2222/\n[STATUS] Connection blocked by Fail2Ban + Key-Only Auth enforced!";
+        else if (cmd.startsWith("sqlmap")) res = "[INFO] testing connection to target URL\n[INFO] heuristic test shows parameter 'user' might be injectable -> Try Room 4 Live Bank!";
+        else if (cmd.startsWith("curl")) res = "HTTP/1.1 200 OK\nServer: Siyaj-Nginx-Hardened\nX-Frame-Options: DENY\nStrict-Transport-Security: max-age=31536000";
+        else if (cmd.startsWith("find")) res = "/etc/ssh/sshd_config\n/var/log/auth.log\n/var/www/html/robots.txt\n/root/notes.txt";
+        else if (cmd.startsWith("cat ")) res = FILES[cmd.slice(4).trim()] || "cat: file not found";
+        else if (cmd.startsWith("grep ")) res = "Match in /var/log/auth.log: fail2ban[901]: [sshd] Ban 185.220.101.44";
+
+        // دعم Pipe مثل | grep
+        if (parts.length > 1 && parts[1].startsWith("grep ")) {
+          const term = parts[1].slice(5).trim().replace(/['"]/g, "").toLowerCase();
+          res = res.split("\n").filter((l) => l.toLowerCase().includes(term)).join("\n") || "(no matching lines)";
+        }
+        writeOut(res, "term-line-out");
+      }, true);
+    }
+
+    attachKali("dfirInput", "dfirScreen");
+    attachKali("atkInput", "atkScreen");
   })();
   </script>
 </body>

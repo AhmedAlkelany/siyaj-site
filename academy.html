@@ -147,6 +147,23 @@
 .sft-btn:active{transform:scale(.96);}
 .sft-copy{background:#00e5ff;color:#04101a;}
 .sft-fill{background:#fbbf24;color:#04101a;}
+/* Siyaj Animated Episode 01 Cinema Player */
+.cinema-box{background:linear-gradient(160deg,#081226,#040814);border:1px solid rgba(0,229,255,.32);border-radius:22px;padding:18px;margin-bottom:18px;box-shadow:0 16px 40px rgba(0,0,0,.45);}
+.cinema-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.cinema-stage{position:relative;background:radial-gradient(circle at 50% 35%,rgba(0,229,255,.09),#030712 72%);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px;overflow:hidden;}
+.cinema-svg{width:100%;height:auto;max-height:240px;display:block;}
+.cinema-sub{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(2,6,23,.88);border:1px solid rgba(230,184,76,.35);color:#f8fafc;font-size:.9rem;line-height:1.65;min-height:64px;}
+.cinema-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 0;}
+.cinema-bar-fill{height:100%;width:20%;background:linear-gradient(90deg,#00e5ff,#fbbf24);transition:width .35s ease;}
+.cinema-ctrl{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.cinema-ctrl-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.course-card{cursor:pointer;transition:transform .18s ease,border-color .18s ease;}
+.course-card:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.55);}
+#siyajCourseModal{position:fixed;inset:0;z-index:9998;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;}
+#siyajCourseModal.open{display:flex;}
+.scm-card{background:#091224;border:1px solid rgba(0,229,255,.35);border-radius:20px;max-width:560px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.7);}
+.scm-list{list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:8px;}
+.scm-list li{padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:.84rem;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
 </style>
 </head>
 <body>
@@ -433,6 +450,69 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     <!-- ROOM 6: VIDEO COURSES & INTERACTIVE ANIMATION STUDIO -->
     <section id="room6" class="room-panel">
+      <div id="siyajCinemaBox" class="cinema-box">
+        <div class="cinema-head">
+          <div>
+            <span class="track-badge badge-gold" id="cinBadge">EPISODE 01 • ANIMATED MOTION LESSON</span>
+            <h2 id="cinTitle" style="font-size:1.25rem;margin-top:6px">الحلقة 01: كيف يحمي الجدار الناري الشبكة من الهجمات؟ (شرح متحرك)</h2>
+          </div>
+          <div class="cinema-ctrl-group">
+            <span id="cinSceneTag" class="track-badge">Scene 1 / 5</span>
+            <button id="cinVoiceBtn" class="btn btn-ghost" type="button" style="padding:6px 11px;font-size:.76rem">&#128266; الصوت: إيقاف</button>
+          </div>
+        </div>
+        <div class="cinema-stage">
+          <svg id="cinSvg" class="cinema-svg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.25"/>
+              </linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <!-- Wire Line -->
+            <line x1="150" y1="110" x2="610" y2="110" stroke="rgba(148,163,184,0.35)" stroke-width="4" stroke-dasharray="8 6"/>
+            <!-- Client / Attacker Node -->
+            <rect x="24" y="54" width="136" height="112" rx="16" fill="#0b1528" stroke="#38bdf8" stroke-width="2"/>
+            <text x="92" y="96" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="800" id="svgSrcLabel">USER / CLIENT</text>
+            <text x="92" y="120" text-anchor="middle" fill="#38bdf8" font-size="12" font-family="monospace" id="svgSrcIp">192.168.1.10</text>
+            <text x="92" y="145" text-anchor="middle" fill="#94a3b8" font-size="11" id="svgSrcSub">Port 443</text>
+            <!-- Firewall Wall -->
+            <rect id="svgWallRect" x="315" y="28" width="130" height="164" rx="18" fill="url(#wallGrad)" stroke="#fbbf24" stroke-width="2.5"/>
+            <text x="380" y="74" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="900" id="svgFwName">PACKET FILTER</text>
+            <text x="380" y="100" text-anchor="middle" fill="#e2e8f0" font-size="11" id="svgFwLayer">Layer 3 / 4</text>
+            <rect x="330" y="120" width="100" height="46" rx="10" fill="rgba(2,6,23,0.78)" stroke="rgba(255,255,255,0.15)"/>
+            <text x="380" y="140" text-anchor="middle" fill="#34d399" font-size="11" font-family="monospace" id="svgFwRule1">ALLOW :443</text>
+            <text x="380" y="157" text-anchor="middle" fill="#f87171" font-size="11" font-family="monospace" id="svgFwRule2">DROP :22</text>
+            <!-- Server Node -->
+            <rect id="svgDstRect" x="600" y="54" width="136" height="112" rx="16" fill="#0b1528" stroke="#10b981" stroke-width="2"/>
+            <text x="668" y="96" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="800">WEB SERVER</text>
+            <text x="668" y="120" text-anchor="middle" fill="#10b981" font-size="12" font-family="monospace">10.0.2.50:443</text>
+            <text x="668" y="146" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800" id="svgDstStatus">READY</text>
+            <!-- Animated Packet -->
+            <g id="svgPacket" filter="url(#glow)" transform="translate(170,110)">
+              <rect x="-46" y="-18" width="92" height="36" rx="10" fill="#00e5ff" id="svgPktRect"/>
+              <text x="0" y="5" text-anchor="middle" fill="#04101a" font-size="11" font-weight="900" font-family="monospace" id="svgPktTxt">HTTPS:443</text>
+            </g>
+            <!-- Block Burst Badge -->
+            <g id="svgBurst" opacity="0" transform="translate(315,110)">
+              <circle r="24" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="3"/>
+              <text x="0" y="6" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="900">DROP</text>
+            </g>
+          </svg>
+          <div id="cinSub" class="cinema-sub"></div>
+        </div>
+        <div class="cinema-bar"><div id="cinBarFill" class="cinema-bar-fill"></div></div>
+        <div class="cinema-ctrl">
+          <div class="cinema-ctrl-group">
+            <button id="cinPlayBtn" class="btn btn-primary" type="button">&#9654; تشغيل الحلقة</button>
+            <button id="cinPrevBtn" class="btn btn-ghost" type="button">السابق</button>
+            <button id="cinNextBtn" class="btn btn-ghost" type="button">التالي</button>
+            <button id="cinReplayBtn" class="btn btn-gold" type="button">&#8635; إعادة</button>
+          </div>
+          <span id="cinStatusHint" style="font-size:.78rem;color:var(--muted)">Animated SVG Engine • Zero Bandwidth</span>
+        </div>
+      </div>
       <div class="fw-stage">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
           <div>
@@ -1208,6 +1288,258 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         copyText(m[0], copyBtn);
       }
     });
+  })();
+  </script>
+  <div id="siyajCourseModal" role="dialog" aria-modal="true">
+    <div class="scm-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span id="scmBadge" class="track-badge badge-gold">COURSE</span>
+        <button id="scmClose" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
+      </div>
+      <h3 id="scmTitle" style="margin:10px 0 6px;font-size:1.15rem"></h3>
+      <p id="scmDesc" style="font-size:.84rem;color:var(--muted)"></p>
+      <ul id="scmList" class="scm-list"></ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="scmActionBtn" class="btn btn-primary" type="button">تشغيل الحلقة التفاعلية 01</button>
+        <button id="scmDoneBtn" class="btn btn-ghost" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+  <script id="siyaj-cinema-player">
+  (function () {
+    const SCENES = [
+      {
+        srcLabel: "USER / CLIENT", srcIp: "192.168.1.10", srcSub: "HTTPS :443",
+        fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
+        pktTxt: "HTTPS:443", pktColor: "#00e5ff", outcome: "pass", dstStatus: "✓ 200 OK", dstColor: "#34d399",
+        ar: "المشهد 1: طلب HTTPS طبيعي على المنفذ 443. يفحص جدار Packet Filter عنوان الـ IP والمنفذ فقط، وبما أن المنفذ 443 مسموح به، تمر الحزمة بأمان إلى السيرفر.",
+        en: "Scene 1: Normal HTTPS traffic on Port 443. The Packet Filter checks Layer 3/4 IP & Port headers; since Port 443 is permitted, the packet reaches the server."
+      },
+      {
+        srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "SSH Scan :22",
+        fwName: "PACKET FILTER", fwLayer: "Layer 3 / 4", r1: "ALLOW :443", r2: "DROP :22",
+        pktTxt: "SSH :22", pktColor: "#ef4444", outcome: "drop", dstStatus: "PROTECTED", dstColor: "#34d399",
+        ar: "المشهد 2: محاولة مسح أو تخمين SSH على المنفذ 22 من خارج الشبكة. قاعدة ACL في الجدار الناري تسقط الحزمة فوراً قبل وصولها للسيرفر.",
+        en: "Scene 2: External SSH brute-force attempt on Port 22. The Firewall ACL rule immediately drops the packet before it can touch the server."
+      },
+      {
+        srcLabel: "SPOOFED IP", srcIp: "91.44.8.12", srcSub: "Fake ACK",
+        fwName: "STATEFUL FW", fwLayer: "Session Table", r1: "SYN->ACK OK", r2: "NO STATE=DROP",
+        pktTxt: "FAKE ACK", pktColor: "#f97316", outcome: "drop", dstStatus: "SESSION SAFE", dstColor: "#34d399",
+        ar: "المشهد 3: الجدار الناري Stateful يتتبع حالة كل جلسة TCP في جدول الجلسات. أي حزمة ACK مزيفة بدون مصافحة سابقة يتم رفضها تلقائياً.",
+        en: "Scene 3: A Stateful Firewall tracks active TCP handshakes in its state table. Unsolicited spoofed ACK packets with no active session are dropped."
+      },
+      {
+        srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
+        fwName: "STATEFUL FW", fwLayer: "Layer 3 / 4 Only", r1: "ALLOW :443", r2: "BLIND TO L7",
+        pktTxt: "' OR 1=1--", pktColor: "#fbbf24", outcome: "bypass", dstStatus: "⚠ BREACHED!", dstColor: "#fbbf24",
+        ar: "المشهد 4 (نقطة الخطر): المهاجم يرسل حقن SQL داخل المنفذ 443 المسموح به! جدار Packet وStateful لا يقرآن محتوى الطبقة السابعة، فيمر الهجوم ويخترق السيرفر.",
+        en: "Scene 4 (The Gap): The attacker hides a SQL Injection payload inside allowed Port 443 traffic. Layer 3/4 firewalls cannot read L7 payloads, so the attack slips through!"
+      },
+      {
+        srcLabel: "ATTACKER", srcIp: "185.220.101.44", srcSub: "HTTPS + SQLi",
+        fwName: "WAF / L7 PROXY", fwLayer: "Deep Inspection", r1: "INSPECT HTTP", r2: "BLOCK SQLi/XSS",
+        pktTxt: "' OR 1=1--", pktColor: "#ef4444", outcome: "drop", dstStatus: "✓ SIEM ALERT", dstColor: "#00e5ff",
+        ar: "المشهد 5 (الحل الاحترافي): جدار التطبيقات WAF يفك فحص الطبقة السابعة (Layer 7)، يكتشف نمط SQLi لحظياً، يحظر المهاجم ويرسل تنبيهاً فورياً لمركز SIEM.",
+        en: "Scene 5 (The Fix): An Application Proxy / WAF inspects Layer 7 HTTP payloads, catches the SQLi pattern in real time, blocks the request, and alerts SIEM."
+      }
+    ];
+
+    const SYLLABUS = [
+      {
+        badge: "COURSE 01 • NETWORK DEFENSE",
+        arT: "أساسيات الجدار الناري (Firewalls) والـ Packet Filtering",
+        enT: "Firewall Architecture & Packet Filtering",
+        arD: "6 حلقات تطبيقية بالأنيميشن لفهم دفاعات الشبكة من Layer 3 حتى WAF.",
+        enD: "6 animated visual episodes covering Layer 3/4 ACLs through Layer 7 WAF.",
+        eps: [
+          ["EP 01: Packet Filter vs Stateful vs WAF", "LIVE NOW"],
+          ["EP 02: Reading iptables & Windows Firewall Rules", "NEXT"],
+          ["EP 03: NAT, DMZ & Zero-Trust Segmentation", "ROADMAP"],
+          ["EP 04: Detecting Port Scans in SIEM Logs", "LAB ROOM 1"]
+        ],
+        hasLiveEp: true
+      },
+      {
+        badge: "COURSE 02 • LINUX & SSH",
+        arT: "تأمين سيرفرات Linux وصد اختراقات SSH",
+        enT: "Linux Server & SSH Hardening",
+        arD: "8 حلقات عملية لتأمين خوادم الإنتاج وصد هجمات القوة الغاشمة وتصعيد الصلاحيات.",
+        enD: "8 hands-on episodes covering SSH keys, Fail2Ban, sudoers auditing, and hardening.",
+        eps: [
+          ["EP 01: SSH Key-Only Auth & Disabling Root Login", "NEXT"],
+          ["EP 02: Fail2Ban & Rate-Limiting Brute Force", "ROADMAP"],
+          ["EP 03: Auditing sudo -l & SUID Misconfigurations", "LAB ROOM 5"],
+          ["EP 04: Live Forensics with journalctl & auditd", "ROADMAP"]
+        ]
+      },
+      {
+        badge: "COURSE 03 • SOC & SPLUNK",
+        arT: "احترف عمليات SOC Tier 1 وكتابة استعلامات Splunk SPL",
+        enT: "SOC Tier 1 & Splunk SPL Mastery",
+        arD: "10 حلقات عملية من الصفر حتى التحقيق الكامل في حوادث C2 وتصعيد التنبيهات.",
+        enD: "10 practical episodes from raw logs to full incident triage and reporting.",
+        eps: [
+          ["EP 01: Anatomy of Windows Event IDs 4624/4625/4688", "LAB ROOM 1"],
+          ["EP 02: Writing Fast SPL stats & transaction Queries", "LAB ROOM 1"],
+          ["EP 03: Hunting DNS Beaconing & PowerShell Encoded Cmds", "ROADMAP"],
+          ["EP 04: Writing Executive Tier-1 Escalation Reports", "ROADMAP"]
+        ]
+      },
+      {
+        badge: "COURSE 04 • OWASP PENTEST",
+        arT: "اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT / XSS)",
+        enT: "Web Application Pentesting (OWASP Top 10)",
+        arD: "8 حلقات تطبيقية على اكتشاف الثغرات واستغلالها أخلاقياً وإغلاقها برمجياً.",
+        enD: "8 applied episodes on ethical exploitation, reporting, and secure coding fixes.",
+        eps: [
+          ["EP 01: SQL Injection & Parameterized Query Fixes", "LAB ROOM 4"],
+          ["EP 02: Broken Access Control & IDOR Hunting", "LAB ROOM 4"],
+          ["EP 03: JWT Signature Bypass & alg:none Audits", "LAB ROOM 4"],
+          ["EP 04: Writing High-Impact Bug Bounty Reports", "ROADMAP"]
+        ]
+      }
+    ];
+
+    let idx = 0, playing = false, voiceOn = false, animFrame = null, autoTimer = null;
+    const pkt = document.getElementById("svgPacket");
+    const burst = document.getElementById("svgBurst");
+    const playBtn = document.getElementById("cinPlayBtn");
+    const voiceBtn = document.getElementById("cinVoiceBtn");
+    if (!pkt || !playBtn) return;
+
+    function isAr() { return document.documentElement.lang === "ar"; }
+
+    function speakText(txt) {
+      if (!voiceOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = isAr() ? "ar-EG" : "en-US";
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function animatePacket(outcome) {
+      cancelAnimationFrame(animFrame);
+      burst.setAttribute("opacity", "0");
+      const startX = 175;
+      const stopX = outcome === "drop" ? 295 : 585;
+      const duration = outcome === "drop" ? 1100 : 1850;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const x = startX + (stopX - startX) * ease;
+        pkt.setAttribute("transform", "translate(" + x.toFixed(1) + ",110)");
+        if (p < 1) {
+          animFrame = requestAnimationFrame(step);
+        } else if (outcome === "drop") {
+          burst.setAttribute("opacity", "1");
+        }
+      }
+      animFrame = requestAnimationFrame(step);
+    }
+
+    function renderScene(i, doSpeak) {
+      idx = (i + SCENES.length) % SCENES.length;
+      const s = SCENES[idx];
+      document.getElementById("svgSrcLabel").textContent = s.srcLabel;
+      document.getElementById("svgSrcIp").textContent = s.srcIp;
+      document.getElementById("svgSrcSub").textContent = s.srcSub;
+      document.getElementById("svgFwName").textContent = s.fwName;
+      document.getElementById("svgFwLayer").textContent = s.fwLayer;
+      document.getElementById("svgFwRule1").textContent = s.r1;
+      document.getElementById("svgFwRule2").textContent = s.r2;
+      document.getElementById("svgPktTxt").textContent = s.pktTxt;
+      document.getElementById("svgPktRect").setAttribute("fill", s.pktColor);
+      const dstSt = document.getElementById("svgDstStatus");
+      dstSt.textContent = s.dstStatus;
+      dstSt.setAttribute("fill", s.dstColor);
+      document.getElementById("cinSceneTag").textContent = "Scene " + (idx + 1) + " / " + SCENES.length;
+      document.getElementById("cinBarFill").style.width = (((idx + 1) / SCENES.length) * 100) + "%";
+      const subText = isAr() ? s.ar : s.en;
+      document.getElementById("cinSub").textContent = subText;
+      animatePacket(s.outcome);
+      if (doSpeak) speakText(subText);
+    }
+
+    function stopPlayback() {
+      playing = false;
+      clearTimeout(autoTimer);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      playBtn.innerHTML = isAr() ? "&#9654; تشغيل الحلقة" : "&#9654; Play Episode";
+    }
+
+    function scheduleNext() {
+      clearTimeout(autoTimer);
+      if (!playing) return;
+      autoTimer = setTimeout(() => {
+        if (!playing) return;
+        if (idx < SCENES.length - 1) {
+          renderScene(idx + 1, true);
+          scheduleNext();
+        } else {
+          stopPlayback();
+        }
+      }, 5200);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (playing) {
+        stopPlayback();
+      } else {
+        playing = true;
+        playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
+        renderScene(idx === SCENES.length - 1 ? 0 : idx, true);
+        scheduleNext();
+      }
+    });
+
+    document.getElementById("cinPrevBtn").addEventListener("click", () => { stopPlayback(); renderScene(idx - 1, voiceOn); });
+    document.getElementById("cinNextBtn").addEventListener("click", () => { stopPlayback(); renderScene(idx + 1, voiceOn); });
+    document.getElementById("cinReplayBtn").addEventListener("click", () => { stopPlayback(); renderScene(0, true); playing = true; playBtn.innerHTML = isAr() ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause"; scheduleNext(); });
+
+    voiceBtn.addEventListener("click", () => {
+      voiceOn = !voiceOn;
+      voiceBtn.innerHTML = voiceOn
+        ? (isAr() ? "&#128266; الصوت: مفعّل" : "&#128266; Voice: ON")
+        : (isAr() ? "&#128264; الصوت: إيقاف" : "&#128264; Voice: OFF");
+      if (!voiceOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    // Interactive Course Library Modal
+    const modal = document.getElementById("siyajCourseModal");
+    const grid = document.getElementById("coursesGrid");
+    if (grid && modal) {
+      grid.addEventListener("click", (e) => {
+        const card = e.target.closest(".course-card");
+        if (!card) return;
+        const cards = Array.from(grid.querySelectorAll(".course-card"));
+        const cIdx = cards.indexOf(card);
+        const c = SYLLABUS[cIdx] || SYLLABUS[0];
+        document.getElementById("scmBadge").textContent = c.badge;
+        document.getElementById("scmTitle").textContent = isAr() ? c.arT : c.enT;
+        document.getElementById("scmDesc").textContent = isAr() ? c.arD : c.enD;
+        document.getElementById("scmList").innerHTML = c.eps.map((ep) =>
+          '<li><span>' + ep[0] + '</span><strong style="color:var(--cyan);font-size:.74rem">' + ep[1] + '</strong></li>'
+        ).join("");
+        const actBtn = document.getElementById("scmActionBtn");
+        actBtn.style.display = c.hasLiveEp ? "inline-flex" : "none";
+        actBtn.onclick = () => {
+          modal.classList.remove("open");
+          document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("cinReplayBtn").click();
+        };
+        modal.classList.add("open");
+      });
+      document.getElementById("scmClose").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("scmDoneBtn").addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    }
+
+    renderScene(0, false);
   })();
   </script>
 </body>

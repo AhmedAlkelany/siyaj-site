@@ -2349,6 +2349,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
                   <button id="lmsPartPrevBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">المشهد السابق</button>
                   <button id="lmsPartNextBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">المشهد التالي</button>
                   <button id="lmsSpeedBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.76rem">1.0x</button>
+                  <button id="lmsAudioLangBtn" class="btn btn-ghost" type="button" style="padding:6px 12px;font-size:.78rem;border-color:#fbbf24;color:#fbbf24;font-weight:800">&#128266; الصوت: عربي</button>
                 </div>
                 <span id="lmsTimeTxt" style="font-family:monospace;font-size:.82rem;color:#94a3b8">المشهد 1 / 2</span>
               </div>
@@ -2850,7 +2851,14 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       const part = lesson.parts[activePartIdx];
       document.getElementById("lmsSub").textContent = part.sub;
       document.getElementById("lmsTimeTxt").textContent = "المشهد " + (activePartIdx + 1) + " / " + lesson.parts.length;
-      lmsAudio.src = part.audio;
+      const useEnAudio = (lmsAudioLang === 'en');
+      lmsAudio.src = useEnAudio ? part.audio.replace('.mp3', '_en.mp3') : part.audio;
+      const alBtn = document.getElementById('lmsAudioLangBtn');
+      if (alBtn) {
+        alBtn.innerHTML = useEnAudio ? '&#128266; Audio: EN' : '&#128266; الصوت: عربي';
+        alBtn.style.borderColor = useEnAudio ? '#00e5ff' : '#fbbf24';
+        alBtn.style.color = useEnAudio ? '#00e5ff' : '#fbbf24';
+      }
       lmsAudio.playbackRate = LMS_SPEEDS[lmsSpeedIdx];
       if (autoPlay) {
         lmsAudio.play().catch(() => {});
@@ -2901,6 +2909,20 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
     document.getElementById("lmsPlayBtn")?.addEventListener("click", () => {
       if (lmsAudio.paused) { lmsAudio.play().catch(() => {}); document.getElementById("lmsPlayBtn").innerHTML = "&#10074;&#10074; إيقاف مؤقت"; }
       else { lmsAudio.pause(); document.getElementById("lmsPlayBtn").innerHTML = "&#9654; تشغيل الدرس"; }
+    });
+        document.getElementById("lmsAudioLangBtn")?.addEventListener("click", () => {
+      lmsAudioLang = (lmsAudioLang === "ar") ? "en" : "ar";
+      const wasPlaying = !lmsAudio.paused;
+      const ratio = (isFinite(lmsAudio.duration) && lmsAudio.duration > 0) ? (lmsAudio.currentTime / lmsAudio.duration) : 0;
+      loadPart(activePartIdx, false);
+      lmsAudio.onloadedmetadata = () => {
+        if (ratio > 0 && isFinite(lmsAudio.duration)) lmsAudio.currentTime = ratio * lmsAudio.duration;
+        lmsAudio.onloadedmetadata = null;
+        if (wasPlaying) {
+          lmsAudio.play().catch(() => {});
+          document.getElementById("lmsPlayBtn").innerHTML = "&#10074;&#10074; إيقاف مؤقت";
+        }
+      };
     });
     document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       lmsSpeedIdx = (lmsSpeedIdx + 1) % LMS_SPEEDS.length;

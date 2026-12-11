@@ -567,7 +567,7 @@
 
     const audio = new Audio();
     const SPEEDS = [1.0, 1.25, 1.5];
-    let activeId = null, speedIdx = 0, rafId = null;
+    let activeId = null, speedIdx = 0, rafId = null; const vidAudioLang = {};
 
     function fmt(s) {
       if (!isFinite(s) || s < 0) return "0:00";
@@ -596,6 +596,7 @@
                 <div style="display:flex;gap:6px;align-items:center">
                   <button class="sv-btn-sm sv-btn-gold" type="button" data-toggle="${v.id}" id="pbtn-${v.id}">&#10074;&#10074; ${ar ? "إيقاف" : "Pause"}</button>
                   <button class="sv-btn-sm" type="button" data-speed="${v.id}" id="sbtn-${v.id}">${SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0")}x</button>
+                  <button class="sv-btn-sm" type="button" data-alang="${v.id}" id="albtn-${v.id}" style="border-color:${(vidAudioLang[v.id]==="en")?"#00e5ff":"#fbbf24"};color:${(vidAudioLang[v.id]==="en")?"#00e5ff":"#fbbf24"}">&#128266; ${(vidAudioLang[v.id]==="en")?"EN":"AR"}</button>
                 </div>
                 <div style="display:flex;gap:6px;align-items:center">
                   <span id="time-${v.id}" style="font-family:monospace;font-size:.73rem;color:#94a3b8">0:00 / ${v.dur}</span>
@@ -722,7 +723,7 @@
       activeId = id;
       const v = VIDEOS.find((x) => x.id === id);
       if (v && startAudio) {
-        audio.src = isAr() ? v.audio : v.audio.replace(".mp3", "_en.mp3");
+        const al = vidAudioLang[id] || "ar"; audio.src = (al === "en") ? v.audio.replace(".mp3", "_en.mp3") : v.audio;
         audio.playbackRate = SPEEDS[speedIdx];
         audio.play().catch(() => {});
         const pb = document.getElementById("pbtn-" + id);
@@ -753,6 +754,30 @@
         const box = document.getElementById("fs-" + fsBtn.getAttribute("data-fs"));
         if (!document.fullscreenElement) box?.requestFullscreen?.().catch(() => {});
         else document.exitFullscreen?.().catch(() => {});
+        return;
+      }
+            const alBtn = e.target.closest("[data-alang]");
+      if (alBtn) {
+        const id = alBtn.getAttribute("data-alang");
+        const next = (vidAudioLang[id] || "ar") === "ar" ? "en" : "ar";
+        vidAudioLang[id] = next;
+        alBtn.innerHTML = next === "en" ? "&#128266; EN" : "&#128266; AR";
+        alBtn.style.borderColor = next === "en" ? "#00e5ff" : "#fbbf24";
+        alBtn.style.color = next === "en" ? "#00e5ff" : "#fbbf24";
+        if (activeId === id) {
+          const wasPlaying = !audio.paused;
+          const ratio = (isFinite(audio.duration) && audio.duration > 0) ? (audio.currentTime / audio.duration) : 0;
+          const v = VIDEOS.find((x) => x.id === id);
+          if (v) {
+            audio.src = next === "en" ? v.audio.replace(".mp3", "_en.mp3") : v.audio;
+            audio.playbackRate = SPEEDS[speedIdx];
+            audio.onloadedmetadata = () => {
+              if (ratio > 0 && isFinite(audio.duration)) audio.currentTime = ratio * audio.duration;
+              audio.onloadedmetadata = null;
+            };
+            if (wasPlaying) audio.play().catch(() => {});
+          }
+        }
         return;
       }
       const spdBtn = e.target.closest("[data-speed]");

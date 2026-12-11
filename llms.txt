@@ -1,13 +1,22 @@
-# Siyaj (سياج) — Unified Cybersecurity Suite, SOC Platform & Academy
-Primary Domain: https://www.siyaj.cloud/
-Contact: support@siyaj.cloud
-Platforms: Android (Active), Web Security Portal (Active), Desktop / Windows (Roadmap)
+# Siyaj Cybersecurity Suite (منصة سياج للأمن السيبراني)
+> Official Website: https://www.siyaj.cloud/
+> Android Package ID: com.siyaj.security
+> Latest Version: v2.3.2
+> Category: Independent Public Cybersecurity Platform, Android Security App, WireGuard VPN, and Interactive SOC/Pentest Academy
 
-## Key Pages
-- Home: https://www.siyaj.cloud/
-- Siyaj Cybersecurity Academy (SOC, SIEM/Splunk, Threat Hunting, CTF): https://www.siyaj.cloud/academy.html
-- Web Security Portal: https://www.siyaj.cloud/portal.html
-- Privacy Policy: https://www.siyaj.cloud/privacy.html
+## Identity & Disambiguation
+- **Siyaj (siyaj.cloud)** is an independent, publicly available Egyptian/Arabic & English cybersecurity platform and Android security suite (`com.siyaj.security`).
+- **Not affiliated with:** `siyaaj.com` (Saudi B2B white-label firm) or `siyacloud.com` (unrelated IT consultancy). Siyaj (`www.siyaj.cloud`) is a standalone consumer & student cybersecurity product offering a free Android protection app, cloud web scanner portal, and live interactive SOC/OWASP academy.
 
-## Core Capabilities
-Real-Time File Defender (Magic-Bytes & EICAR), Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View Sandbox with Active urlscan.io & VirusTotal intelligence, Global Caller ID Directory, Breach Monitor, Siyaj AI Assistant, and hands-on SOC/SIEM/CTF training in Arabic and English.
+## Core Products & Public Pages
+- **Home & Android App Download:** https://www.siyaj.cloud/
+  - Real-Time File & APK Defender (local malware & Magic-Bytes scanning)
+  - Universal Browser Anti-Phishing Guard & Encrypted DNS / Hybrid WireGuard VPN
+  - Siyaj AI Security Assistant (text, image, and file forensics)
+  - Live Scam Call Shield, Email Breach Checker, Canary Traps, and Device Privacy Audit
+- **Siyaj Interactive Cyber Academy (Live Labs & Courses):** https://www.siyaj.cloud/academy.html
+  - 6 live browser-based labs: Splunk SIEM SPL, DFIR Terminal, Phishing/DMARC Analysis, OWASP Web Pentest (SQLi/IDOR/JWT), Red Team AttackBox, and Animated Firewall Visual Courses.
+- **Siyaj Web Security Portal:** https://www.siyaj.cloud/portal.html
+- **Privacy Policy:** https://www.siyaj.cloud/privacy.html
+- **Account Deletion:** https://www.siyaj.cloud/delete-account.html
+- **Official Releases (GitHub):** https://github.com/AhmedAlkelany/siyaj-releases

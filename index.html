@@ -722,7 +722,7 @@
       activeId = id;
       const v = VIDEOS.find((x) => x.id === id);
       if (v && startAudio) {
-        audio.src = v.audio;
+        audio.src = isAr() ? v.audio : v.audio.replace(".mp3", "_en.mp3");
         audio.playbackRate = SPEEDS[speedIdx];
         audio.play().catch(() => {});
         const pb = document.getElementById("pbtn-" + id);

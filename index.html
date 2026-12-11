@@ -425,181 +425,337 @@
     });
   });
   </script>
+
+  <div id="siyajVideoModal" role="dialog" aria-modal="true">
+    <div class="svm-shell" id="svmFullscreenBox">
+      <div class="svm-top">
+        <strong id="svmTitle" style="font-size:.98rem;color:#f8fafc"></strong>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="svmFsBtn" class="btn btn-ghost" type="button" style="padding:5px 10px;font-size:.76rem">&#9974; شاشة كاملة</button>
+          <button id="svmCloseBtn" class="btn btn-ghost" type="button" style="padding:5px 11px;font-size:.9rem">&times;</button>
+        </div>
+      </div>
+      <div class="svm-stage">
+        <canvas id="svmCanvas" width="960" height="540"></canvas>
+        <div id="svmSub" class="svm-sub"></div>
+      </div>
+      <div class="svm-controls">
+        <div class="svm-seek" id="svmSeek"><div class="svm-seek-fill" id="svmSeekFill"></div></div>
+        <div class="svm-row">
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="svmPlayBtn" class="btn btn-primary" type="button" style="padding:7px 16px;font-size:.82rem">&#10074;&#10074; إيقاف مؤقت</button>
+            <button id="svmSpeedBtn" class="btn btn-ghost" type="button" style="padding:6px 10px;font-size:.78rem">1.0x</button>
+          </div>
+          <span id="svmTime" style="font-family:monospace;font-size:.82rem;color:#94a3b8">0:00 / 0:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
   <script id="siyaj-video-hub">
   (function () {
     const grid = document.getElementById("siyajStudioVideoGrid");
-    if (!grid) return;
+    const modal = document.getElementById("siyajVideoModal");
+    const canvas = document.getElementById("svmCanvas");
+    if (!grid || !modal || !canvas) return;
+    const ctx = canvas.getContext("2d");
 
-    const REELS = [
+    const VIDEOS = [
       {
-        id: "vid1",
-        audio: "assets/audio/vid1_tour.mp3",
-        icon: "&#128737;",
-        badge: "REEL 01 • PLATFORM TOUR",
-        arTitle: "جولة كاملة في منظومة سياج ودروع الحماية",
-        enTitle: "Full Tour of Siyaj Security Shields",
-        arDesc: "تعرّف على درع فحص الملفات الفوري (Magic-Bytes & EICAR) ودرع المتصفح الشامل ضد روابط التصيد.",
-        enDesc: "Explore Real-Time File Defender (Magic-Bytes & EICAR) and Universal Browser Anti-Phishing Guard."
+        id: "vid1", theme: "tour", audio: "assets/audio/vid1_tour.mp3", dur: "0:24",
+        arTag: "فيديو 01 • شرح التطبيق", enTag: "VIDEO 01 • APP TOUR",
+        arTitle: "جولة مرئية داخل تطبيق سياج ودروع الحماية",
+        enTitle: "Visual Tour of Siyaj App & Security Shields",
+        arDesc: "شاهد كيف يعمل درع الملفات الفوري ودرع المتصفح الشامل لحماية هاتفك لحظياً من الفيروسات والتصيد.",
+        enDesc: "Watch how Real-Time File Defender and Universal Browser Guard protect your phone from malware & phishing.",
+        arSubs: [
+          "منظومة سياج للأمن السيبراني: حماية لحظية متكاملة لهاتفك وبياناتك",
+          "درع فحص الملفات يكشف البصمة الحقيقية (Magic-Bytes) وتوقيع EICAR قبل الفتح",
+          "درع المتصفح الشامل يحجب روابط التصيد والاحتيال في كل المتصفحات تلقائياً"
+        ],
+        enSubs: [
+          "Siyaj Cybersecurity Suite: Real-time unified mobile & web protection",
+          "File Defender inspects true Magic-Bytes & EICAR signatures before execution",
+          "Universal Browser Guard blocks phishing domains across all browsers"
+        ]
       },
       {
-        id: "vid2",
-        audio: "assets/audio/vid2_ai_safeview.mp3",
-        icon: "&#129302;",
-        badge: "REEL 02 • SAFE VIEW & AI",
-        arTitle: "غرفة العزل السحابية Safe View ومساعد سياج AI",
+        id: "vid2", theme: "ai", audio: "assets/audio/vid2_ai_safeview.mp3", dur: "0:21",
+        arTag: "فيديو 02 • Safe View و AI", enTag: "VIDEO 02 • SAFE VIEW & AI",
+        arTitle: "غرفة العزل السحابية ومساعد سياج الذكي",
         enTitle: "Cloud Safe View Sandbox & Siyaj AI",
-        arDesc: "إزاي تفجّر الروابط المشبوهة في بيئة معزولة وتحلّل الصور والملفات بالذكاء الاصطناعي قبل فتحها.",
-        enDesc: "Detonate suspicious links in a cloud sandbox and analyze files & images with Siyaj AI."
+        arDesc: "فيديو شرح عملي لتفجير الروابط المشبوهة في السحابة وتحليل الصور والملفات بالذكاء الاصطناعي.",
+        enDesc: "Visual demo of zero-click link detonation in the cloud and AI-powered file/image forensics.",
+        arSubs: [
+          "غرفة العزل السحابية Safe View تفحص الروابط المشبوهة بأمان قبل فتحها",
+          "كشف التحويلات المخفية وشهادات TLS ونتائج urlscan.io و VirusTotal",
+          "مساعد سياج AI يحلل الصور والملفات والرسائل ويعطيك قرار أمان فوري"
+        ],
+        enSubs: [
+          "Cloud Safe View detonates suspicious URLs in an isolated sandbox",
+          "Inspects hidden redirects, TLS certificates, urlscan.io & VirusTotal intel",
+          "Siyaj AI analyzes uploaded files, screenshots & messages in seconds"
+        ]
       },
       {
-        id: "vid3",
-        audio: "assets/audio/vid3_vpn_caller.mp3",
-        icon: "&#128274;",
-        badge: "REEL 03 • VPN & CALLER ID",
-        arTitle: "نفق WireGuard VPN ودرع المكالمات الذكي",
-        enTitle: "Hybrid WireGuard VPN & Scam Call Shield",
-        arDesc: "تشفير كامل لاتصالك على الشبكات العامة مع حجب المواقع الخبيثة وكشف أرقام الاحتيال قبل الرد.",
-        enDesc: "Encrypt your traffic on public Wi-Fi with DNS filtering and real-time scam caller identification."
+        id: "vid3", theme: "vpn", audio: "assets/audio/vid3_vpn_caller.mp3", dur: "0:19",
+        arTag: "فيديو 03 • VPN والمكالمات", enTag: "VIDEO 03 • VPN & CALLER ID",
+        arTitle: "تشفير WireGuard VPN وكاشف مكالمات الاحتيال",
+        enTitle: "WireGuard VPN Tunnel & Scam Call Shield",
+        arDesc: "كيف تشفّر اتصالك على الشبكات العامة بضغطة واحدة وتكشف أرقام الاحتيال قبل الرد عليها.",
+        enDesc: "Encrypt your public Wi-Fi traffic with one tap and identify scam calls before answering.",
+        arSubs: [
+          "نفق WireGuard VPN المشفّر يحمي بياناتك على شبكات الواي فاي العامة",
+          "جدار DNS الذكي يحجب النطاقات الخبيثة ومواقع التتبع تلقائياً",
+          "درع المكالمات الذكي ينبّهك من أرقام النصب والاحتيال قبل الرد"
+        ],
+        enSubs: [
+          "Encrypted WireGuard VPN tunnel secures your traffic on public Wi-Fi",
+          "Encrypted DNS Firewall blocks malware & tracking domains automatically",
+          "Smart Caller Shield alerts you to scam & fraud numbers before answering"
+        ]
       },
       {
-        id: "vid4",
-        audio: "assets/audio/vid4_academy.mp3",
-        icon: "&#127891;",
-        badge: "REEL 04 • LIVE ACADEMY",
-        arTitle: "أكاديمية سياج التفاعلية واستخراج الشهادة",
-        enTitle: "Siyaj Live SOC Academy & Certificates",
-        arDesc: "6 غرف عملية حية (Splunk وKali Linux وOWASP) وشهادة إنجاز رسمية قابلة للتحميل باسمك.",
-        enDesc: "6 live browser labs (Splunk, Kali Linux, OWASP) with verifiable downloadable PNG certificates."
+        id: "vid4", theme: "academy", audio: "assets/audio/vid4_academy.mp3", dur: "0:22",
+        arTag: "فيديو 04 • الأكاديمية والشهادة", enTag: "VIDEO 04 • ACADEMY & CERT",
+        arTitle: "أكاديمية سياج: الكورسات، لينكس الحقيقي، والشهادة",
+        enTitle: "Siyaj Academy: Courses, Real Linux VM & Certificate",
+        arDesc: "تعرّف على نظام الكورسات بالاختبارات التفاعلية وجهاز لينكس الحقيقي واستخراج الشهادة المعتمدة.",
+        enDesc: "Explore structured video courses with quizzes, real Linux VM, PDF playbooks, and verified certificates.",
+        arSubs: [
+          "أكاديمية سياج التفاعلية مجاناً على المتصفح: كورسات ومعامل حية",
+          "جهاز Linux حقيقي + طرفية Kali + معامل Splunk SIEM و OWASP Pentest",
+          "اجتز اختبارات الدروس والاختبار النهائي واستخرج شهادة سياج الرسمية باسمك"
+        ],
+        enSubs: [
+          "Siyaj Interactive Cyber Academy: structured courses & live browser labs",
+          "Real Linux VM + Kali Console + Splunk SIEM & OWASP Web Pentest rooms",
+          "Pass lesson quizzes & the proctored final exam to earn your verified certificate"
+        ]
       }
     ];
 
-    const audio = new Audio();
-    audio.preload = "metadata";
-    const SPEEDS = [1.0, 1.25, 1.5];
-    let activeId = null;
-    let speedIdx = 0;
+    function isAr() {
+      const l = (document.documentElement.lang || "").toLowerCase();
+      const d = (document.documentElement.dir || "").toLowerCase();
+      const b = document.getElementById("langBtn");
+      if (d === "rtl" || l.startsWith("ar")) return true;
+      if (b && b.textContent.trim().toUpperCase() === "EN") return true;
+      return false;
+    }
 
-    function isAr() { return document.documentElement.lang === "ar"; }
-
-    function fmtTime(sec) {
-      if (!isFinite(sec) || sec < 0) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return m + ":" + String(s).padStart(2, "0");
+    function thumbSvg(v, ar) {
+      const accent = v.theme === "tour" ? "#00e5ff" : v.theme === "ai" ? "#a855f7" : v.theme === "vpn" ? "#10b981" : "#fbbf24";
+      const lbl = v.theme === "tour" ? "FILE + BROWSER SHIELD" : v.theme === "ai" ? "SAFE VIEW + SIYAJ AI" : v.theme === "vpn" ? "WIREGUARD + CALLER ID" : "SOC + LINUX VM + CERT";
+      return `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g_${v.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b1730"/><stop offset="100%" stop-color="#030712"/></linearGradient></defs>
+        <rect width="480" height="270" fill="url(#g_${v.id})"/>
+        <circle cx="240" cy="135" r="92" fill="${accent}" fill-opacity="0.09" stroke="${accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5"/>
+        <rect x="75" y="42" width="330" height="186" rx="16" fill="#060f22" stroke="${accent}" stroke-opacity="0.45" stroke-width="1.5"/>
+        <rect x="95" y="62" width="110" height="12" rx="6" fill="${accent}" fill-opacity="0.5"/>
+        <rect x="95" y="88" width="290" height="72" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+        <text x="240" y="130" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800" font-family="system-ui">${lbl}</text>
+        <rect x="95" y="176" width="290" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <rect x="95" y="176" width="165" height="8" rx="4" fill="${accent}"/>
+      </svg>`;
     }
 
     function renderGrid() {
       const ar = isAr();
-      grid.innerHTML = REELS.map((r) => {
-        const isThis = activeId === r.id && !audio.paused;
-        return (
-          '<article class="sv-card' + (isThis ? ' playing' : '') + '" data-vid="' + r.id + '">' +
-            '<div class="sv-stage">' +
-              '<div class="sv-top">' +
-                '<span class="sv-badge">' + r.badge + '</span>' +
-                '<span class="sv-dur" id="dur-' + r.id + '">Studio MP3</span>' +
-              '</div>' +
-              '<div class="sv-center">' +
-                '<div class="sv-icon">' + r.icon + '</div>' +
-                '<div class="sv-eq"><span></span><span></span><span></span><span></span><span></span><span></span></div>' +
-              '</div>' +
-              '<div class="sv-bar" data-seek="' + r.id + '"><div class="sv-bar-fill" id="bar-' + r.id + '"></div></div>' +
-            '</div>' +
-            '<div class="sv-body">' +
-              '<h3 class="sv-title">' + (ar ? r.arTitle : r.enTitle) + '</h3>' +
-              '<p class="sv-desc">' + (ar ? r.arDesc : r.enDesc) + '</p>' +
-              '<div class="sv-ctrl">' +
-                '<button class="btn ' + (isThis ? 'btn-gold' : 'btn-primary') + ' sv-play-btn" type="button" data-play="' + r.id + '" style="padding:7px 14px;font-size:.8rem">' +
-                  (isThis ? (ar ? '&#10074;&#10074; إيقاف مؤقت' : '&#10074;&#10074; Pause') : (ar ? '&#9654; تشغيل الشرح' : '&#9654; Play Explainer')) +
-                '</button>' +
-                '<button class="btn btn-ghost sv-spd-btn" type="button" style="padding:6px 10px;font-size:.75rem">' + SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + 'x</button>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
-        );
-      }).join("");
+      grid.innerHTML = VIDEOS.map((v) => `
+        <article class="sv-card" data-open="${v.id}">
+          <div class="sv-thumb">
+            ${thumbSvg(v, ar)}
+            <span class="sv-tag-pill">${ar ? v.arTag : v.enTag}</span>
+            <div class="sv-play-orb">&#9654;</div>
+            <span class="sv-dur-pill">${v.dur}</span>
+          </div>
+          <div class="sv-body">
+            <h3 class="sv-title">${ar ? v.arTitle : v.enTitle}</h3>
+            <p class="sv-desc">${ar ? v.arDesc : v.enDesc}</p>
+            <div class="sv-ctrl">
+              <button class="btn btn-primary" type="button" style="width:100%;font-size:.82rem">&#9654; ${ar ? "مشاهدة الفيديو بالشرح" : "Watch Explainer Video"}</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function syncUI() {
+    // 60fps Animated Video Canvas Renderer
+    const audio = new Audio();
+    const SPEEDS = [1.0, 1.25, 1.5];
+    let curVid = null, speedIdx = 0, rafId = null;
+
+    function fmt(s) {
+      if (!isFinite(s) || s < 0) return "0:00";
+      return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+    }
+
+    function drawFrame(now) {
+      if (!curVid) return;
+      const W = 960, H = 540;
+      const t = now * 0.001;
+      const prog = (isFinite(audio.duration) && audio.duration > 0) ? (audio.currentTime / audio.duration) : ((t * 0.06) % 1);
+
+      // Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#050d1e"); bg.addColorStop(1, "#02050c");
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      // Animated Tech Grid
+      ctx.strokeStyle = "rgba(0,229,255,0.06)"; ctx.lineWidth = 1;
+      const off = (t * 24) % 48;
+      for (let x = off; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = off; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Top HUD Header
+      ctx.fillStyle = "#00e5ff"; ctx.font = "800 18px system-ui"; ctx.textAlign = "left";
+      ctx.fillText("SIYAJ CYBERSECURITY SUITE • LIVE EXPLAINER", 36, 44);
+      ctx.fillStyle = "#fbbf24"; ctx.textAlign = "right";
+      ctx.fillText(Math.round(prog * 100) + "%", W - 36, 44);
+
+      const stage = prog < 0.34 ? 0 : (prog < 0.68 ? 1 : 2);
       const ar = isAr();
-      grid.querySelectorAll(".sv-card").forEach((card) => {
-        const id = card.getAttribute("data-vid");
-        const isThis = activeId === id && !audio.paused;
-        card.classList.toggle("playing", isThis);
-        const btn = card.querySelector(".sv-play-btn");
-        if (btn) {
-          btn.className = "btn " + (isThis ? "btn-gold" : "btn-primary") + " sv-play-btn";
-          btn.innerHTML = isThis
-            ? (ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause")
-            : (ar ? "&#9654; تشغيل الشرح" : "&#9654; Play Explainer");
+      document.getElementById("svmSub").textContent = (ar ? curVid.arSubs : curVid.enSubs)[stage];
+
+      // Visual Animated Scene Content
+      const pulse = 0.5 + 0.5 * Math.sin(t * 4);
+      const cx = W / 2, cy = 245;
+
+      // Central Device / Shield Mockup
+      ctx.strokeStyle = stage === 1 ? "#fbbf24" : "#00e5ff";
+      ctx.lineWidth = 3;
+      ctx.fillStyle = "rgba(9,20,42,0.92)";
+      ctx.beginPath(); ctx.roundRect(cx - 290, 95, 580, 290, 22); ctx.fill(); ctx.stroke();
+
+      // Animated Scan Beam
+      const scanY = 115 + ((t * 110) % 250);
+      const beam = ctx.createLinearGradient(0, scanY - 16, 0, scanY + 16);
+      beam.addColorStop(0, "rgba(0,229,255,0)"); beam.addColorStop(0.5, "rgba(0,229,255,0.22)"); beam.addColorStop(1, "rgba(0,229,255,0)");
+      ctx.fillStyle = beam; ctx.fillRect(cx - 284, scanY - 16, 568, 32);
+
+      // Node Flow Inside Screen
+      const nodes = curVid.theme === "tour"
+        ? [["APK / FILE", "#38bdf8"], ["MAGIC-BYTES + EICAR", "#fbbf24"], ["NEUTRALIZED ✓", "#34d399"]]
+        : curVid.theme === "ai"
+        ? [["SUSPICIOUS URL", "#f97316"], ["CLOUD SAFE VIEW", "#a855f7"], ["SIYAJ AI VERDICT", "#00e5ff"]]
+        : curVid.theme === "vpn"
+        ? [["PUBLIC WI-FI", "#ef4444"], ["WIREGUARD + DNS", "#10b981"], ["SCAM BLOCKED ✓", "#00e5ff"]]
+        : [["SPLUNK + LINUX VM", "#00e5ff"], ["QUIZ & EXAM 80%+", "#fbbf24"], ["OFFICIAL CERT ✓", "#34d399"]];
+
+      // Wire connecting 3 stages
+      ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx - 175, cy); ctx.lineTo(cx + 175, cy); ctx.stroke();
+
+      // Moving Glowing Packet
+      const pktX = (cx - 175) + ((t * 140) % 350);
+      ctx.fillStyle = "#00e5ff";
+      ctx.beginPath(); ctx.arc(pktX, cy, 9 + pulse * 3, 0, Math.PI * 2); ctx.fill();
+
+      nodes.forEach((n, idx) => {
+        const nx = cx + (idx - 1) * 185;
+        const active = idx === stage;
+        ctx.fillStyle = active ? "rgba(0,229,255,0.16)" : "#071022";
+        ctx.strokeStyle = active ? n[1] : "rgba(255,255,255,0.2)";
+        ctx.lineWidth = active ? 3.5 : 1.5;
+        ctx.beginPath(); ctx.roundRect(nx - 78, cy - 52, 156, 104, 16); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = active ? "#ffffff" : "#94a3b8";
+        ctx.font = "800 14px system-ui"; ctx.textAlign = "center";
+        ctx.fillText(n[0], nx, cy + 5);
+        if (active) {
+          ctx.fillStyle = n[1]; ctx.font = "700 12px monospace";
+          ctx.fillText("● ACTIVE", nx, cy + 32);
         }
       });
-      grid.querySelectorAll(".sv-spd-btn").forEach((b) => {
-        b.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
-      });
+
+      // Audio Visualizer Bars at bottom of canvas
+      const barCount = 28;
+      for (let i = 0; i < barCount; i++) {
+        const bh = audio.paused ? 6 : (8 + Math.abs(Math.sin(t * 7 + i * 0.55)) * 22);
+        ctx.fillStyle = i % 2 === 0 ? "#00e5ff" : "#fbbf24";
+        ctx.fillRect(cx - 140 + i * 10, 424 - bh, 6, bh);
+      }
+
+      if (modal.classList.contains("open")) {
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    }
+
+    function openVideo(id) {
+      const v = VIDEOS.find((x) => x.id === id);
+      if (!v) return;
+      curVid = v;
+      const ar = isAr();
+      document.getElementById("svmTitle").textContent = ar ? v.arTitle : v.enTitle;
+      document.getElementById("svmFsBtn").innerHTML = ar ? "&#9974; شاشة كاملة" : "&#9974; Fullscreen";
+      modal.classList.add("open");
+      audio.src = v.audio;
+      audio.playbackRate = SPEEDS[speedIdx];
+      audio.play().catch(() => {});
+      document.getElementById("svmPlayBtn").innerHTML = ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(drawFrame);
+    }
+
+    function closeVideo() {
+      modal.classList.remove("open");
+      audio.pause();
+      cancelAnimationFrame(rafId);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
 
     grid.addEventListener("click", (e) => {
-      const playBtn = e.target.closest("[data-play]");
-      if (playBtn) {
-        const id = playBtn.getAttribute("data-play");
-        const reel = REELS.find((x) => x.id === id);
-        if (!reel) return;
-        if (activeId === id) {
-          if (audio.paused) { audio.play().catch(() => {}); }
-          else { audio.pause(); }
-        } else {
-          if (activeId) {
-            const oldBar = document.getElementById("bar-" + activeId);
-            if (oldBar) oldBar.style.width = "0%";
-          }
-          activeId = id;
-          audio.src = reel.audio;
-          audio.playbackRate = SPEEDS[speedIdx];
-          audio.play().catch(() => {});
-        }
-        syncUI();
-        return;
-      }
+      const card = e.target.closest("[data-open]");
+      if (card) openVideo(card.getAttribute("data-open"));
+    });
 
-      const spdBtn = e.target.closest(".sv-spd-btn");
-      if (spdBtn) {
-        speedIdx = (speedIdx + 1) % SPEEDS.length;
-        audio.playbackRate = SPEEDS[speedIdx];
-        syncUI();
-        return;
-      }
+    document.getElementById("svmCloseBtn").addEventListener("click", closeVideo);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeVideo(); });
 
-      const seekBar = e.target.closest("[data-seek]");
-      if (seekBar && seekBar.getAttribute("data-seek") === activeId && isFinite(audio.duration) && audio.duration > 0) {
-        const rect = seekBar.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        audio.currentTime = ratio * audio.duration;
+    document.getElementById("svmPlayBtn").addEventListener("click", () => {
+      const ar = isAr();
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        document.getElementById("svmPlayBtn").innerHTML = ar ? "&#10074;&#10074; إيقاف مؤقت" : "&#10074;&#10074; Pause";
+      } else {
+        audio.pause();
+        document.getElementById("svmPlayBtn").innerHTML = ar ? "&#9654; تشغيل" : "&#9654; Play";
       }
+    });
+
+    document.getElementById("svmSpeedBtn").addEventListener("click", (e) => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      audio.playbackRate = SPEEDS[speedIdx];
+      e.target.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
+    });
+
+    document.getElementById("svmFsBtn").addEventListener("click", () => {
+      const box = document.getElementById("svmFullscreenBox");
+      if (!document.fullscreenElement) { box.requestFullscreen?.().catch(() => {}); }
+      else { document.exitFullscreen?.().catch(() => {}); }
+    });
+
+    document.getElementById("svmSeek").addEventListener("click", (e) => {
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
     });
 
     audio.addEventListener("timeupdate", () => {
-      if (!activeId || !isFinite(audio.duration) || audio.duration <= 0) return;
-      const pct = (audio.currentTime / audio.duration) * 100;
-      const bar = document.getElementById("bar-" + activeId);
-      if (bar) bar.style.width = pct.toFixed(1) + "%";
-      const dur = document.getElementById("dur-" + activeId);
-      if (dur) dur.textContent = fmtTime(audio.currentTime) + " / " + fmtTime(audio.duration);
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      document.getElementById("svmSeekFill").style.width = ((audio.currentTime / audio.duration) * 100).toFixed(1) + "%";
+      document.getElementById("svmTime").textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
     });
 
     audio.addEventListener("ended", () => {
-      if (activeId) {
-        const bar = document.getElementById("bar-" + activeId);
-        if (bar) bar.style.width = "100%";
-      }
-      syncUI();
+      const ar = isAr();
+      document.getElementById("svmPlayBtn").innerHTML = ar ? "&#8635; إعادة التشغيل" : "&#8635; Replay";
     });
 
-    const langBtn = document.getElementById("langBtn");
-    if (langBtn) {
-      langBtn.addEventListener("click", () => setTimeout(() => { renderGrid(); syncUI(); }, 40));
-    }
-
+    // مزامنة فورية 100% مع أي تغيير للغة في الموقع
+    const obs = new MutationObserver(() => renderGrid());
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+    document.getElementById("langBtn")?.addEventListener("click", () => setTimeout(renderGrid, 40));
+    window.addEventListener("load", () => setTimeout(renderGrid, 60));
     renderGrid();
   })();
   </script>

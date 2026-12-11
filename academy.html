@@ -164,6 +164,12 @@
 .scm-card{background:#091224;border:1px solid rgba(0,229,255,.35);border-radius:20px;max-width:560px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.7);}
 .scm-list{list-style:none;padding:0;margin:12px 0 18px;display:grid;gap:8px;}
 .scm-list li{padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);font-size:.84rem;color:#cbd5e1;display:flex;justify-content:space-between;gap:8px;}
+/* Siyaj Verifiable Certificate Modal */
+#siyajCertModal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.86);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px;}
+#siyajCertModal.open{display:flex;}
+.cert-box{background:#081122;border:1.5px solid rgba(251,191,36,.45);border-radius:22px;max-width:740px;width:100%;padding:22px;max-height:92vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.78);}
+.cert-canvas-wrap{margin:14px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(0,229,255,.32);background:#040814;}
+#siyajCertCanvas{width:100%;height:auto;display:block;}
 </style>
 </head>
 <body>
@@ -202,7 +208,8 @@
         <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
       </div>
       <div>
-        <button id="d1SyncBtn" class="btn btn-primary" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#9729; مزامنة التقدم مع سحابة سياج</button>
+        <button id="siyajCertBtn" class="btn btn-gold" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#127942; استخراج شهادة سياج (Certificate)</button>
+<button id="d1SyncBtn" class="btn btn-primary" type="button" style="width:100%;margin-bottom:8px;font-size:.78rem">&#9729; مزامنة التقدم مع سحابة سياج</button>
 <button id="resetLabBtn" class="btn btn-ghost" type="button" style="width:100%" data-ac="resetBtn">إعادة ضبط التقدم</button>
       </div>
     </section>
@@ -464,7 +471,9 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         </div>
         <div id="cinEpTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
           <button class="chip cin-ep-btn active" data-ep="0" type="button">EP 01 &bull; Firewalls &amp; WAF</button>
-          <button class="chip cin-ep-btn" data-ep="1" type="button">EP 02 &bull; Linux &amp; SSH Hardening</button>
+          <button class="chip cin-ep-btn" data-ep="1" type="button">EP 02 &bull; Linux &amp; SSH</button>
+          <button class="chip cin-ep-btn" data-ep="2" type="button">EP 03 &bull; SOC &amp; Splunk SPL</button>
+          <button class="chip cin-ep-btn" data-ep="3" type="button">EP 04 &bull; OWASP SQLi &amp; JWT</button>
         </div>
         <div class="cinema-stage">
           <svg id="cinSvg" class="cinema-svg" viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
@@ -1435,6 +1444,100 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
             en: "Scene 5 (Enterprise Posture): Only the admin connects with an Ed25519 key over VPN, while `auditd` & `journalctl` stream every sudo command to SOC SIEM."
           }
         ]
+      },
+      {
+        badge: "EPISODE 03 • SOC TIER 1 & SPLUNK SPL",
+        arTitle: "الحلقة 03: كيف يكتشف محلل SOC هجوم C2 باستعلامات Splunk SPL؟",
+        enTitle: "Episode 03: Hunting Brute-Force & C2 Beacons in Splunk SIEM (Animated)",
+        scenes: [
+          {
+            srcLabel: "BRUTE FORCE IP", srcIp: "185.220.101.44", srcSub: "Event ID 4625 x8",
+            fwName: "SPLUNK SIEM", fwLayer: "index=auth", r1: "stats count by", r2: "src_ip > 5",
+            dstLabel: "SOC ANALYST", dstIp: "SIEM Dashboard",
+            pktTxt: "ID: 4625 x8", pktColor: "#f97316", outcome: "pass", burstTxt: "ALERT", dstStatus: "⚠ ANOMALY", dstColor: "#fbbf24",
+            ar: "المشهد 1: رصد موجة فشل تسجيل دخول متكررة (Windows Event ID 4625). يكتب محلل SOC استعلام `index=auth action=failure | stats count by src_ip` لعزل الـ IP المهاجم فوراً.",
+            en: "Scene 1: Repeated login failures trigger Event ID 4625. The SOC analyst runs `index=auth action=failure | stats count by src_ip` to spot the brute-force source immediately."
+          },
+          {
+            srcLabel: "COMPROMISED", srcIp: "185.220.101.44", srcSub: "Event ID 4624",
+            fwName: "CORRELATION", fwLayer: "Brute -> Success", r1: "4625 Burst +", r2: "4624 = CRITICAL",
+            dstLabel: "WORKSTATION", dstIp: "10.10.5.22",
+            pktTxt: "4624 OK!", pktColor: "#ef4444", outcome: "bypass", burstTxt: "ALERT", dstStatus: "⚠ BREACHED!", dstColor: "#ef4444",
+            ar: "المشهد 2 (لحظة الاختراق): ظهور حدث نجاح (Event ID 4624) من نفس الـ IP بعد موجة الفشل يعني نجاح تخمين كلمة المرور لحساب ahmed.soc — الأولوية ترتفع إلى Critical.",
+            en: "Scene 2 (Initial Access): A successful login (Event ID 4624) from the exact same attacker IP right after a failure burst confirms credential compromise."
+          },
+          {
+            srcLabel: "HOST 10.10.5.22", srcIp: "ahmed.soc", srcSub: "Event ID 4688",
+            fwName: "EDR / SYSMON", fwLayer: "index=windows", r1: "powershell -enc", r2: "-w hidden = HIT",
+            dstLabel: "SOC SIEM", dstIp: "T1059.001",
+            pktTxt: "PS -ENC IEX", pktColor: "#fbbf24", outcome: "pass", burstTxt: "ALERT", dstStatus: "MITRE T1059", dstColor: "#fbbf24",
+            ar: "المشهد 3 (التنفيذ الخبيث): يسجّل Sysmon/4688 تشغيل `powershell.exe -nop -w hidden -enc` لتحميل حمولة المرحلة الثانية — مؤشر واضح على تقنية MITRE ATT&CK T1059.001.",
+            en: "Scene 3 (Execution): Event ID 4688 logs an obfuscated `powershell.exe -nop -w hidden -enc` downloader — a classic MITRE ATT&CK T1059.001 indicator."
+          },
+          {
+            srcLabel: "INFECTED HOST", srcIp: "10.10.5.22", srcSub: "DNS Beacon /30s",
+            fwName: "DNS / PROXY", fwLayer: "index=dns", r1: "sync-update.xyz", r2: "TXT Beacon",
+            dstLabel: "C2 SERVER", dstIp: "evil-cdn.xyz",
+            pktTxt: "DNS C2 TXT", pktColor: "#ef4444", outcome: "bypass", burstTxt: "BLOCK", dstStatus: "⚠ EXFIL!", dstColor: "#ef4444",
+            ar: "المشهد 4 (القيادة والسيطرة C2): الجهاز المخترق يرسل نبضات DNS منتظمة كل 30 ثانية لنطاق .xyz حديث التسجيل ثم يسرّب البيانات عبر HTTP POST.",
+            en: "Scene 4 (C2 Beaconing): The compromised endpoint sends periodic 30-second DNS TXT beacons to a suspicious `.xyz` domain and begins HTTP POST data exfiltration."
+          },
+          {
+            srcLabel: "SOC TIER 1", srcIp: "PLAYBOOK IR", srcSub: "Contain & Block",
+            fwName: "SOAR / EDR", fwLayer: "Auto-Containment", r1: "ISOLATE HOST", r2: "BLOCK C2 + IP",
+            dstLabel: "C2 SERVER", dstIp: "evil-cdn.xyz",
+            pktTxt: "C2 BLOCKED", pktColor: "#00e5ff", outcome: "drop", burstTxt: "ISOLATED", dstStatus: "✓ CONTAINED", dstColor: "#00e5ff",
+            ar: "المشهد 5 (الاحتواء والاستجابة): يعزل محلل SOC الجهاز عبر EDR، يفرض إعادة تعيين كلمة مرور الحساب، يحظر IP ونطاق C2 في الفايروول، ويصعّد تقرير الحادثة لـ Tier 2.",
+            en: "Scene 5 (Containment): The SOC analyst isolates the host via EDR, revokes active sessions/passwords, blocks the C2 IOCs at the firewall, and escalates to Tier 2."
+          }
+        ]
+      },
+      {
+        badge: "EPISODE 04 • OWASP WEB PENTEST (SQLi & JWT)",
+        arTitle: "الحلقة 04: استغلال وإغلاق ثغرات الويب (SQLi / IDOR / JWT)",
+        enTitle: "Episode 04: Exploiting & Fixing OWASP Top 10 (SQLi, IDOR & JWT)",
+        scenes: [
+          {
+            srcLabel: "PENTESTER", srcIp: "HTTP POST", srcSub: "' OR '1'='1' --",
+            fwName: "VULN SQL QUERY", fwLayer: "String Concat", r1: "WHERE u='$u'", r2: "ALWAYS TRUE!",
+            dstLabel: "AUTH DB", dstIp: "users table",
+            pktTxt: "' OR 1=1--", pktColor: "#ef4444", outcome: "bypass", burstTxt: "BLOCK", dstStatus: "⚠ ADMIN IN!", dstColor: "#fbbf24",
+            ar: "المشهد 1 (ثغرة SQLi): دمج مدخلات المستخدم مباشرةً داخل نص SQL يسمح لحمولة `' OR '1'='1' --` بتعطيل فحص كلمة المرور والدخول بحساب المدير فوراً.",
+            en: "Scene 1 (SQL Injection): Concatenating user input directly into SQL lets `' OR '1'='1' --` comment out the password check and bypass login as admin."
+          },
+          {
+            srcLabel: "PENTESTER", srcIp: "HTTP POST", srcSub: "' OR '1'='1' --",
+            fwName: "PREPARED STMT", fwLayer: "Parameterized ?", r1: "WHERE u = ?", r2: "DATA != CODE",
+            dstLabel: "AUTH DB", dstIp: "Safe Binding",
+            pktTxt: "LITERAL TXT", pktColor: "#00e5ff", outcome: "drop", burstTxt: "401 SAFE", dstStatus: "✓ PATCHED", dstColor: "#34d399",
+            ar: "المشهد 2 (الإغلاق البرمجي لـ SQLi): استخدام Prepared Statements يفصل منطق الاستعلام عن البيانات، فتُعامل الحمولة كنص عادي غير قابل للتنفيذ ويُغلق الاختراق جذرياً.",
+            en: "Scene 2 (SQLi Fix): Parameterized Queries / Prepared Statements bind user input strictly as literal data, neutralizing SQL injection completely."
+          },
+          {
+            srcLabel: "USER #1042", srcIp: "GET /invoice", srcSub: "Tamper id=1001",
+            fwName: "NO OWNER CHECK", fwLayer: "Broken Access", r1: "SELECT * BY id", r2: "NO uid CHECK",
+            dstLabel: "BILLING API", dstIp: "Admin Invoice",
+            pktTxt: "?id=1001", pktColor: "#f97316", outcome: "bypass", burstTxt: "403", dstStatus: "⚠ IDOR LEAK", dstColor: "#fbbf24",
+            ar: "المشهد 3 (ثغرة IDOR): تعديل رقم الفاتورة في الرابط من 1042 إلى 1001 يكشف بيانات المدير لأن السيرفر لم يتحقق من ملكية المستخدم (`WHERE id=? AND owner_uid=?`).",
+            en: "Scene 3 (IDOR): Changing `?id=1042` to `?id=1001` leaks the Admin invoice because the backend forgot to verify resource ownership (`AND owner_uid = ?`)."
+          },
+          {
+            srcLabel: "PENTESTER", srcIp: "Bearer Token", srcSub: "alg:none + admin",
+            fwName: "WEAK JWT VERIFY", fwLayer: "Accepts alg:none", r1: "alg == 'none'", r2: "SKIP SIGNATURE!",
+            dstLabel: "/api/admin", dstIp: "Admin Panel",
+            pktTxt: "JWT alg:none", pktColor: "#ef4444", outcome: "bypass", burstTxt: "401", dstStatus: "⚠ FORGED!", dstColor: "#ef4444",
+            ar: "المشهد 4 (تزوير JWT): إذا قبل السيرفر خوارزمية `alg: none` بدون توقيع، يستطيع المهاجم تعديل `role` من `guest` إلى `admin` وتجاوز المصادقة بالكامل.",
+            en: "Scene 4 (JWT Forgery): If the server accepts `alg: none`, an attacker can modify the payload from `guest` to `admin`, strip the signature, and gain admin access."
+          },
+          {
+            srcLabel: "PENTESTER", srcIp: "Forged JWT", srcSub: "alg:none + admin",
+            fwName: "STRICT RS256", fwLayer: "Pinned Algorithm", r1: "ONLY RS256", r2: "VERIFY SIG+EXP",
+            dstLabel: "/api/admin", dstIp: "Protected API",
+            pktTxt: "BAD SIG!", pktColor: "#ef4444", outcome: "drop", burstTxt: "401 DENY", dstStatus: "✓ SECURED", dstColor: "#00e5ff",
+            ar: "المشهد 5 (التحصين الشامل): تثبيت خوارزمية التوقيع في السيرفر (RS256/HS256 فقط)، رفض `alg:none`، والتحقق من الصلاحية والملكية في كل طلب API يغلق ثغرات OWASP نهائياً.",
+            en: "Scene 5 (Full Remediation): Pinning allowed JWT algorithms server-side (RS256 only), rejecting `alg:none`, and enforcing object-level authorization closes the gaps."
+          }
+        ]
       }
     ];
 
@@ -1443,13 +1546,12 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         badge: "COURSE 01 • NETWORK DEFENSE",
         arT: "أساسيات الجدار الناري (Firewalls) والـ Packet Filtering",
         enT: "Firewall Architecture & Packet Filtering",
-        arD: "6 حلقات تطبيقية بالأنيميشن لفهم دفاعات الشبكة من Layer 3 حتى WAF.",
-        enD: "6 animated visual episodes covering Layer 3/4 ACLs through Layer 7 WAF.",
+        arD: "شرح تفاعلي بالأنيميشن لفهم دفاعات الشبكة من Layer 3 حتى جدار التطبيقات WAF.",
+        enD: "Animated visual breakdown covering Layer 3/4 ACLs through Layer 7 WAF.",
         eps: [
           ["EP 01: Packet Filter vs Stateful vs WAF", "LIVE NOW"],
-          ["EP 02: Reading iptables & Windows Firewall Rules", "NEXT"],
-          ["EP 03: NAT, DMZ & Zero-Trust Segmentation", "ROADMAP"],
-          ["EP 04: Detecting Port Scans in SIEM Logs", "LAB ROOM 1"]
+          ["LAB: Interactive Firewall Traffic Simulator", "ROOM 6"],
+          ["LAB: Detecting Port Scans in SIEM Logs", "ROOM 1"]
         ],
         liveEpIndex: 0
       },
@@ -1457,13 +1559,12 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         badge: "COURSE 02 • LINUX & SSH",
         arT: "تأمين سيرفرات Linux وصد اختراقات SSH",
         enT: "Linux Server & SSH Hardening",
-        arD: "8 حلقات عملية لتأمين خوادم الإنتاج وصد هجمات القوة الغاشمة وتصعيد الصلاحيات.",
-        enD: "8 hands-on episodes covering SSH keys, Fail2Ban, sudoers auditing, and hardening.",
+        arD: "تأمين خوادم الإنتاج وصد هجمات القوة الغاشمة بمفاتيح Ed25519 وFail2Ban وauditd.",
+        enD: "Hardening production hosts with Ed25519 keys, Fail2Ban, UFW, and auditd.",
         eps: [
           ["EP 02: SSH Keys, Fail2Ban & Why Port Change Isn't Enough", "LIVE NOW"],
-          ["EP 03: Auditing sudo -l & SUID Misconfigurations", "LAB ROOM 5"],
-          ["EP 04: Live Forensics with journalctl & auditd", "NEXT"],
-          ["EP 05: Hardening UFW & Zero-Trust Bastion Hosts", "ROADMAP"]
+          ["LAB: Auditing sudo -l & Privilege Escalation", "ROOM 5"],
+          ["LAB: Live Linux Forensics & Artifacts", "ROOM 2"]
         ],
         liveEpIndex: 1
       },
@@ -1471,29 +1572,27 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         badge: "COURSE 03 • SOC & SPLUNK",
         arT: "احترف عمليات SOC Tier 1 وكتابة استعلامات Splunk SPL",
         enT: "SOC Tier 1 & Splunk SPL Mastery",
-        arD: "10 حلقات عملية من الصفر حتى التحقيق الكامل في حوادث C2 وتصعيد التنبيهات.",
-        enD: "10 practical episodes from raw logs to full incident triage and reporting.",
+        arD: "من قراءة أحداث 4625/4624/4688 حتى كشف نبضات C2 واحتواء الحادثة عبر EDR.",
+        enD: "From Windows Event IDs 4625/4624/4688 to hunting DNS C2 beacons and IR containment.",
         eps: [
-          ["EP 01: Anatomy of Windows Event IDs 4624/4625/4688", "LAB ROOM 1"],
-          ["EP 02: Writing Fast SPL stats & transaction Queries", "LAB ROOM 1"],
-          ["EP 03: Hunting DNS Beaconing & PowerShell Encoded Cmds", "ROADMAP"],
-          ["EP 04: Writing Executive Tier-1 Escalation Reports", "ROADMAP"]
+          ["EP 03: Hunting Brute-Force & C2 Beacons in Splunk SPL", "LIVE NOW"],
+          ["LAB: Live Splunk SIEM Investigation Arena", "ROOM 1"],
+          ["LAB: Phishing Headers & DMARC Policy Analysis", "ROOM 3"]
         ],
-        liveEpIndex: -1
+        liveEpIndex: 2
       },
       {
         badge: "COURSE 04 • OWASP PENTEST",
-        arT: "اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT / XSS)",
+        arT: "اختبار اختراق تطبيقات الويب (SQLi / IDOR / JWT)",
         enT: "Web Application Pentesting (OWASP Top 10)",
-        arD: "8 حلقات تطبيقية على اكتشاف الثغرات واستغلالها أخلاقياً وإغلاقها برمجياً.",
-        enD: "8 applied episodes on ethical exploitation, reporting, and secure coding fixes.",
+        arD: "تطبيق عملي على استغلال ثغرات SQLi وIDOR وJWT وإغلاقها برمجياً بأعلى معايير الأمان.",
+        enD: "Hands-on exploitation and secure code remediation for SQLi, IDOR, and JWT.",
         eps: [
-          ["EP 01: SQL Injection & Parameterized Query Fixes", "LAB ROOM 4"],
-          ["EP 02: Broken Access Control & IDOR Hunting", "LAB ROOM 4"],
-          ["EP 03: JWT Signature Bypass & alg:none Audits", "LAB ROOM 4"],
-          ["EP 04: Writing High-Impact Bug Bounty Reports", "ROADMAP"]
+          ["EP 04: Exploiting & Fixing SQLi, IDOR & JWT alg:none", "LIVE NOW"],
+          ["LAB: Live Vulnerable Bank Web App & Repeater", "ROOM 4"],
+          ["LAB: Full Server Kill-Chain AttackBox", "ROOM 5"]
         ],
-        liveEpIndex: -1
+        liveEpIndex: 3
       }
     ];
 
@@ -1652,7 +1751,6 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       });
     }
 
-    // Interactive Course Library Modal
     const modal = document.getElementById("siyajCourseModal");
     const grid = document.getElementById("coursesGrid");
     if (grid && modal) {
@@ -1669,19 +1767,15 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
           '<li><span>' + ep[0] + '</span><strong style="color:var(--cyan);font-size:.74rem">' + ep[1] + '</strong></li>'
         ).join("");
         const actBtn = document.getElementById("scmActionBtn");
-        if (c.liveEpIndex >= 0) {
-          actBtn.style.display = "inline-flex";
-          actBtn.textContent = isAr()
-            ? ("تشغيل الحلقة التفاعلية 0" + (c.liveEpIndex + 1))
-            : ("Play Interactive Episode 0" + (c.liveEpIndex + 1));
-          actBtn.onclick = () => {
-            modal.classList.remove("open");
-            document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
-            switchEpisode(c.liveEpIndex, true);
-          };
-        } else {
-          actBtn.style.display = "none";
-        }
+        actBtn.style.display = "inline-flex";
+        actBtn.textContent = isAr()
+          ? ("تشغيل الحلقة التفاعلية 0" + (c.liveEpIndex + 1))
+          : ("Play Interactive Episode 0" + (c.liveEpIndex + 1));
+        actBtn.onclick = () => {
+          modal.classList.remove("open");
+          document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
+          switchEpisode(c.liveEpIndex, true);
+        };
         modal.classList.add("open");
       });
       document.getElementById("scmClose").addEventListener("click", () => modal.classList.remove("open"));
@@ -1789,6 +1883,211 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         } catch (_) {}
       });
     }
+  </script>
+  <div id="siyajCertModal" role="dialog" aria-modal="true">
+    <div class="cert-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <span class="track-badge badge-gold">SIYAJ LIVE ACADEMY • OFFICIAL CERTIFICATE</span>
+        <button id="certCloseBtn" class="btn btn-ghost" type="button" style="padding:4px 10px">&times;</button>
+      </div>
+      <h3 id="certHeading" style="margin:10px 0 6px;font-size:1.2rem">شهادة إنجاز أكاديمية سياج التفاعلية</h3>
+      <p id="certNotice" style="font-size:.84rem;color:var(--muted);margin-bottom:10px"></p>
+      <div id="certFormRow" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <input id="certNameInput" class="spl-input" type="text" placeholder="اكتب اسمك الكامل كما سيظهر على الشهادة (English / عربي)" style="flex:1;min-width:220px" />
+        <button id="certRenderBtn" class="btn btn-primary" type="button">تحديث المعاينة</button>
+      </div>
+      <div class="cert-canvas-wrap">
+        <canvas id="siyajCertCanvas" width="1200" height="850"></canvas>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+        <span id="certSerialTxt" style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--cyan)"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="certDownloadBtn" class="btn btn-gold" type="button">&#11015; تحميل الشهادة (PNG عالية الدقة)</button>
+          <button id="certDoneBtn" class="btn btn-ghost" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script id="siyaj-cert-engine">
+  (function () {
+    const openBtn = document.getElementById("siyajCertBtn");
+    const modal = document.getElementById("siyajCertModal");
+    const canvas = document.getElementById("siyajCertCanvas");
+    const nameInput = document.getElementById("certNameInput");
+    const noticeEl = document.getElementById("certNotice");
+    const serialEl = document.getElementById("certSerialTxt");
+    const dlBtn = document.getElementById("certDownloadBtn");
+    const formRow = document.getElementById("certFormRow");
+    if (!openBtn || !modal || !canvas) return;
+
+    function getRank(xp) {
+      if (xp >= 1800) return "Siyaj Cyber Architect (Master Tier)";
+      if (xp >= 1300) return "Red & Blue Operations Lead";
+      if (xp >= 800)  return "Applied Penetration Tester";
+      if (xp >= 400)  return "SOC Analyst Tier 1";
+      return "SOC Trainee";
+    }
+
+    function makeSerial(name, xp) {
+      const seed = (name + "|" + xp + "|SIYAJ2026").toUpperCase();
+      let h = 2166136261;
+      for (let i = 0; i < seed.length; i++) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "SYJ-ACAD-" + ((h >>> 0).toString(16).toUpperCase().padStart(8, "0"));
+    }
+
+    function drawCert(studentName, xp, solvedCount, serial) {
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+
+      // Dark Navy Luxury Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#040814");
+      bg.addColorStop(0.55, "#09152b");
+      bg.addColorStop(1, "#040814");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Grid Glow
+      ctx.strokeStyle = "rgba(0,229,255,0.05)";
+      ctx.lineWidth = 1;
+      for (let x = 40; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 40; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Outer Gold & Inner Cyan Borders
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.strokeStyle = "rgba(0,229,255,0.5)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      // Top Brand Header
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "800 22px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("SIYAJ CYBERSECURITY SUITE  •  WWW.SIYAJ.CLOUD", W / 2, 115);
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "900 46px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("CERTIFICATE OF ACHIEVEMENT", W / 2, 185);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 22px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("THIS CREDENTIAL CERTIFIES THAT", W / 2, 245);
+
+      // Student Name
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 54px 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText(studentName || "Siyaj Cyber Specialist", W / 2, 330);
+
+      // Divider Line
+      const lineGrad = ctx.createLinearGradient(280, 0, W - 280, 0);
+      lineGrad.addColorStop(0, "rgba(0,229,255,0)");
+      lineGrad.addColorStop(0.5, "#00e5ff");
+      lineGrad.addColorStop(1, "rgba(0,229,255,0)");
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(280, 360); ctx.lineTo(W - 280, 360); ctx.stroke();
+
+      // Achievement Body
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 23px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("has successfully completed hands-on cybersecurity lab investigations", W / 2, 420);
+      ctx.fillText("in Siyaj Live SOC, DFIR, OWASP Web Pentest & AttackBox Arena", W / 2, 456);
+
+      // Rank Badge Box
+      const rank = getRank(xp);
+      ctx.fillStyle = "rgba(0,229,255,0.12)";
+      ctx.strokeStyle = "#00e5ff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(W / 2 - 310, 495, 620, 74, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "900 28px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("RANK: " + rank.toUpperCase(), W / 2, 542);
+
+      // Stats Row
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "700 20px 'JetBrains Mono', monospace";
+      ctx.fillText("VERIFIED SCORE: " + xp + " / 1800 XP   •   LABS SOLVED: " + solvedCount + " / 18", W / 2, 625);
+
+      // Footer Signatures & Metadata
+      const dateStr = new Date().toISOString().slice(0, 10);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 17px 'JetBrains Mono', monospace";
+      ctx.fillText("ISSUED: " + dateStr, 95, 735);
+      ctx.fillStyle = "#00e5ff";
+      ctx.fillText("CREDENTIAL ID: " + serial, 95, 766);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 22px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("Siyaj Academy Administration", W - 95, 735);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 16px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("Verified Digital Credential • siyaj.cloud/academy.html", W - 95, 766);
+    }
+
+    function refreshCert() {
+      const bridge = window.__siyajAcademyBridge;
+      const st = bridge ? bridge.getState() : { solved: {}, xp: 0 };
+      const xp = Number(st.xp || 0);
+      const count = Object.keys(st.solved || {}).filter((k) => st.solved[k]).length;
+      const isAr = document.documentElement.lang === "ar";
+
+      if (xp < 400) {
+        noticeEl.textContent = isAr
+          ? ("اجمع 400 XP على الأقل (إتمام غرفة واحدة في المختبر) لفتح الشهادة الرسمية. رصيدك الحالي: " + xp + " XP.")
+          : ("Earn at least 400 XP (complete 1 lab room) to unlock your official certificate. Current: " + xp + " XP.");
+        noticeEl.style.color = "#fbbf24";
+        formRow.style.display = "none";
+        dlBtn.disabled = true;
+        dlBtn.style.opacity = "0.45";
+        serialEl.textContent = "LOCKED • " + xp + " / 400 XP";
+        drawCert("SAMPLE PREVIEW (LOCKED)", xp, count, "SYJ-LOCKED");
+        return;
+      }
+
+      const savedName = (nameInput.value || localStorage.getItem("siyaj_cert_name") || "Siyaj Cyber Specialist").trim();
+      localStorage.setItem("siyaj_cert_name", savedName);
+      const serial = makeSerial(savedName, xp);
+      noticeEl.textContent = isAr
+        ? ("مبروك! شهادتك مفتوحة الآن برتبة " + getRank(xp) + " (" + xp + " XP). اكتب اسمك وحمّلها بجودة عالية.")
+        : ("Unlocked! Your certificate is ready for rank " + getRank(xp) + " (" + xp + " XP).");
+      noticeEl.style.color = "#34d399";
+      formRow.style.display = "flex";
+      dlBtn.disabled = false;
+      dlBtn.style.opacity = "1";
+      serialEl.textContent = "ID: " + serial;
+      drawCert(savedName, xp, count, serial);
+    }
+
+    openBtn.addEventListener("click", () => {
+      if (!nameInput.value) nameInput.value = localStorage.getItem("siyaj_cert_name") || "";
+      refreshCert();
+      modal.classList.add("open");
+    });
+    document.getElementById("certRenderBtn").addEventListener("click", refreshCert);
+    nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") refreshCert(); });
+    dlBtn.addEventListener("click", () => {
+      if (dlBtn.disabled) return;
+      refreshCert();
+      const a = document.createElement("a");
+      a.download = "Siyaj-Academy-Certificate.png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+    document.getElementById("certCloseBtn").addEventListener("click", () => modal.classList.remove("open"));
+    document.getElementById("certDoneBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  })();
   </script>
 </body>
 </html>

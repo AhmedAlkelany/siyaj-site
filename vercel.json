@@ -27,43 +27,43 @@
     "rewrites":  [
                      {
                          "source":  "/v/:trapId/:slug",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/v/:trapId",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/t/:trapId/:slug",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/t/:trapId",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/s/:trapId/:slug",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/s/:trapId",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/doc/:trapId/:slug",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/doc/:trapId",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId"
                      },
                      {
                          "source":  "/t/:trapId/log",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/log"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId/log"
                      },
                      {
                          "source":  "/t/:trapId/pixel",
-                         "destination":  "https://api.siyaj.cloud https://siyaj-api-proxy.ahmdalkylany669.workers.dev/t/:trapId/pixel"
+                         "destination":  "https://api.siyaj.cloud/t/:trapId/pixel"
                      }
                  ],
     "headers":  [

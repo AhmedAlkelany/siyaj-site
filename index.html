@@ -76,6 +76,13 @@
           "height": 512
         },
         "image": "https://www.siyaj.cloud/assets/og-cover.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Ahmed Khalfallah",
+          "alternateName": ["أحمد الكيلاني", "Ahmed Alkelany", "أحمد خلف الله"],
+          "jobTitle": "Cybersecurity & SOC Engineer",
+          "url": "https://www.siyaj.cloud"
+        },
         "sameAs": [
           "https://github.com/AhmedAlkelany/siyaj-releases"
         ]
@@ -173,6 +180,7 @@
         <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="#videos" data-i18n="navVideos">Videos</a>
         <a href="#download" data-i18n="navDownload">Download</a>
+        <a href="#desktop" id="navDesktopLink">Desktop (Soon)</a>
         <a href="academy.html" data-i18n="navAcademy">Academy</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -201,7 +209,8 @@
           <div class="platform-pills">
             <span class="plat-pill active">Android v2.3</span>
             <span class="plat-pill active">Web Portal</span>
-            <span class="plat-pill">Windows (Roadmap)</span>
+            <span class="plat-pill" style="border-color:rgba(16,185,129,.55);color:#34d399">Google Play (Soon)</span>
+            <span class="plat-pill" style="border-color:rgba(251,191,36,.5);color:#fbbf24">Desktop Win/Linux/Mac (Soon)</span>
             <span class="plat-pill">SOC Academy</span>
           </div>
           <div class="hero-cta">
@@ -212,7 +221,7 @@
           </div>
           <div class="hero-stats">
             <div class="stat-box"><div class="stat-val">6+</div><div class="stat-lbl" data-i18n="stat1">Active Security Shields</div></div>
-            <div class="stat-box"><div class="stat-val" id="heroSizeVal">83.53 MB</div><div class="stat-lbl" data-i18n="stat2">Signed Release Build</div></div>
+            <div class="stat-box"><div class="stat-val" id="heroSizeVal">84.54 MB</div><div class="stat-lbl" data-i18n="stat2">Signed Release Build</div></div>
             <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl" data-i18n="stat3">Real-Time Defense</div></div>
           </div>
         </div>
@@ -303,18 +312,63 @@
           <div class="verify-main">
             <div class="sec-kicker" data-i18n="dlKicker">VERIFIED ANDROID RELEASE</div>
             <h2 id="dlTitle">Siyaj v2.3.2 (Android)</h2>
-            <p style="color:var(--muted);margin:8px 0 14px" id="dlMeta">Android 8.0+ | 83.53 MB</p>
+            <p style="color:var(--muted);margin:8px 0 14px" id="dlMeta">Android 8.0+ | 84.54 MB</p>
             <ul id="dlChangelog" style="padding-inline-start:18px;color:#cbd5e1;font-size:.9rem;margin-bottom:18px"></ul>
             <div class="verify-actions">
               <a id="dlApkBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk" class="btn btn-primary" data-i18n="dlBtn">تحميل ملف APK الرسمي</a>
               <a id="dlRelBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="dlGithub">صفحة الإصدار على GitHub</a>
+              <span id="gplaySoonBadge" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-weight:800;font-size:.84rem;">
+                <span>&#9654;</span>
+                <span class="s-bi" data-ar="قريباً على Google Play" data-en="Coming Soon on Google Play">قريباً على Google Play</span>
+              </span>
             </div>
           </div>
           <div class="verify-hash">
             <strong style="font-size:.9rem" data-i18n="shaTitle">بصمة التحقق الرقمية (SHA-256)</strong>
-            <div class="hash-box" id="shaBox">4d21abd605591d86dac4d09d9cd7f84aaa3a34f85af0c1b52dc0a034d9f86e04</div>
+            <div class="hash-box" id="shaBox">82b260f28d373f8ef89283ca3d4f58d0c4bfed61be0ea84780b5daf42ce04abc</div>
             <button id="copyShaBtn" type="button" class="btn btn-ghost" style="width:100%" data-i18n="copySha">نسخ بصمة SHA-256</button>
             <p style="font-size:.76rem;color:var(--muted);margin-top:10px" data-i18n="shaNote">تحقق من تطابق البصمة بعد التحميل لضمان سلامة الملف وعدم تعديله.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="desktop" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker" style="color:#fbbf24">NEXT GENERATION ENDPOINT PROTECTION • COMING SOON</div>
+            <h2 class="s-bi" data-ar="قريباً: منظومة سياج ديسك توب (Siyaj Desktop Suite)" data-en="Coming Soon: Siyaj Desktop Protection Suite">قريباً: منظومة سياج ديسك توب (Siyaj Desktop Suite)</h2>
+          </div>
+          <p class="s-bi" data-ar="نظام حماية متكامل للكمبيوتر يعمل بأعلى كفاءة لحماية أجهزة Windows وLinux وmacOS من البرمجيات الخبيثة، الفدية، والتجسس الشبكي مع تحليل فوري مدعوم بالذكاء الاصطناعي." data-en="A complete high-efficiency endpoint security suite engineered for Windows, Linux, and macOS — delivering real-time anti-malware, ransomware defense, firewall control, and AI threat triage.">نظام حماية متكامل للكمبيوتر يعمل بأعلى كفاءة لحماية أجهزة Windows وLinux وmacOS من البرمجيات الخبيثة، الفدية، والتجسس الشبكي مع تحليل فوري مدعوم بالذكاء الاصطناعي.</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px;">
+          <div style="background:linear-gradient(165deg,#0b162c,#060b17);border:1px solid rgba(0,229,255,.32);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="color:#00e5ff;font-size:1.05rem;">Windows 10 &amp; 11</strong>
+              <span class="s-bi" data-ar="قريباً" data-en="Coming Soon" style="font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.45);">قريباً</span>
+            </div>
+            <p class="s-bi" data-ar="درع ملفات لحظي ضد الفدية وملفات EXE/DLL المشبوهة، مراقبة العمليات والاتصالات (Process &amp; Port Guard)، وجدار حماية ذكي خفيف على الرامات." data-en="Real-time anti-ransomware &amp; EXE/DLL shield, live process &amp; port inspector, and ultra-lightweight smart firewall built for Windows 10/11." style="color:#94a3b8;font-size:.86rem;line-height:1.65;margin:0;">درع ملفات لحظي ضد الفدية وملفات EXE/DLL المشبوهة، مراقبة العمليات والاتصالات (Process &amp; Port Guard)، وجدار حماية ذكي خفيف على الرامات.</p>
+            <div style="font-family:monospace;font-size:.76rem;color:#34d399;margin-top:auto;">x64 / ARM64 • Native Installer (.exe / .msi)</div>
+          </div>
+
+          <div style="background:linear-gradient(165deg,#0b162c,#060b17);border:1px solid rgba(16,185,129,.32);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="color:#34d399;font-size:1.05rem;">Linux &amp; Kali Linux</strong>
+              <span class="s-bi" data-ar="قريباً" data-en="Coming Soon" style="font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.45);">قريباً</span>
+            </div>
+            <p class="s-bi" data-ar="أدوات تدقيق أمني للأنظمة والشبكات، كشف الثغرات والـ Persistence، وفحص السجلات والحزم عبر واجهة رسومية وأوامر CLI احترافية." data-en="System hardening &amp; network auditing, persistence &amp; rootkit checks, log forensics, and unified GUI + CLI defense tools." style="color:#94a3b8;font-size:.86rem;line-height:1.65;margin:0;">أدوات تدقيق أمني للأنظمة والشبكات، كشف الثغرات والـ Persistence، وفحص السجلات والحزم عبر واجهة رسومية وأوامر CLI احترافية.</p>
+            <div style="font-family:monospace;font-size:.76rem;color:#34d399;margin-top:auto;">.deb / .AppImage • Ubuntu, Debian &amp; Kali</div>
+          </div>
+
+          <div style="background:linear-gradient(165deg,#0b162c,#060b17);border:1px solid rgba(168,85,247,.32);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="color:#c084fc;font-size:1.05rem;">macOS (Apple Silicon &amp; Intel)</strong>
+              <span class="s-bi" data-ar="قريباً" data-en="Coming Soon" style="font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.45);">قريباً</span>
+            </div>
+            <p class="s-bi" data-ar="حماية التصفح والتنزيلات، تشفير WireGuard VPN، فحص الـ LaunchAgents، وتكامل مباشر مع مساعد سياج AI." data-en="Browser &amp; download protection, WireGuard VPN encryption, LaunchAgents auditing, and built-in Siyaj AI triage." style="color:#94a3b8;font-size:.86rem;line-height:1.65;margin:0;">حماية التصفح والتنزيلات، تشفير WireGuard VPN، فحص الـ LaunchAgents، وتكامل مباشر مع مساعد سياج AI.</p>
+            <div style="font-family:monospace;font-size:.76rem;color:#34d399;margin-top:auto;">Universal .dmg • macOS 13+</div>
           </div>
         </div>
       </div>
@@ -340,7 +394,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> — All rights reserved</div>
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> — <span class="s-bi" data-ar="تطوير" data-en="Engineered by">تطوير</span> <a id="founderLink" href="https://www.siyaj.cloud" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800;text-decoration:none">Ahmed Khalfallah (أحمد الكيلاني)</a></div>
       <div class="footer-links">
         <a href="academy.html" data-i18n="navAcademy">الأكاديمية</a>
         <a href="portal.html" data-i18n="footPortal">بوابة الويب</a>
@@ -1017,5 +1071,21 @@
 })();
 </script>
 <!-- SIYAJ_AI_WEB_WIDGET_END -->
+<script id="siyaj-bi-sync">
+(function(){
+  function syncBi(){
+    const isAr = (document.documentElement.dir === "rtl") || (document.documentElement.lang || "").toLowerCase().startsWith("ar");
+    document.querySelectorAll(".s-bi").forEach(el => {
+      const txt = el.getAttribute(isAr ? "data-ar" : "data-en");
+      if (txt) el.textContent = txt;
+    });
+    const navD = document.getElementById("navDesktopLink");
+    if (navD) navD.textContent = isAr ? "سياج ديسك توب (قريباً)" : "Desktop (Soon)";
+  }
+  new MutationObserver(syncBi).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+  window.addEventListener("load", () => setTimeout(syncBi, 60));
+  syncBi();
+})();
+</script>
 </body>
 </html>

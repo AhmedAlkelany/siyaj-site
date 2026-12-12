@@ -81,7 +81,7 @@
           "name": "Ahmed Khalfallah",
           "alternateName": ["أحمد الكيلاني", "Ahmed Alkelany", "أحمد خلف الله"],
           "jobTitle": "Cybersecurity & SOC Engineer",
-          "url": "https://www.siyaj.cloud"
+          "url": "https://ahmed.siyaj.cloud"
         },
         "sameAs": [
           "https://github.com/AhmedAlkelany/siyaj-releases"
@@ -180,7 +180,7 @@
         <a href="#gallery" data-i18n="navGallery">Gallery</a>
         <a href="#videos" data-i18n="navVideos">Videos</a>
         <a href="#download" data-i18n="navDownload">Download</a>
-        <a href="#desktop" id="navDesktopLink">Desktop (Soon)</a>
+        <a href="#desktop" id="navDesktopLink">Desktop</a>
         <a href="academy.html" data-i18n="navAcademy">Academy</a>
         <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
@@ -394,7 +394,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> — <span class="s-bi" data-ar="تطوير" data-en="Engineered by">تطوير</span> <a id="founderLink" href="https://www.siyaj.cloud" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800;text-decoration:none">Ahmed Khalfallah (أحمد الكيلاني)</a></div>
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> — <span class="s-bi" data-ar="تطوير" data-en="Engineered by">تطوير</span> <a id="founderLink" href="https://ahmed.siyaj.cloud" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800;text-decoration:none">Ahmed Khalfallah (أحمد الكيلاني)</a></div>
       <div class="footer-links">
         <a href="academy.html" data-i18n="navAcademy">الأكاديمية</a>
         <a href="portal.html" data-i18n="footPortal">بوابة الويب</a>
@@ -1080,7 +1080,7 @@
       if (txt) el.textContent = txt;
     });
     const navD = document.getElementById("navDesktopLink");
-    if (navD) navD.textContent = isAr ? "سياج ديسك توب (قريباً)" : "Desktop (Soon)";
+    if (navD) navD.textContent = isAr ? "ديسك توب" : "Desktop";
   }
   new MutationObserver(syncBi).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
   window.addEventListener("load", () => setTimeout(syncBi, 60));

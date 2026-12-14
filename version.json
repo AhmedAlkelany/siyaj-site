@@ -20,5 +20,6 @@
                         "Bumped release to 2.3.3+13 and synced SHA-256 and package size",
                         "Added direct Google Play download button and v2.3.3+13 update notes"
                     ],
-    "playUrl":  "https://play.google.com/store/apps/details?id=com.siyaj.security"
+    "playUrl":  "https://play.google.com/store/apps/details?id=com.siyaj.security",
+    "groupPlayUrl":  "https://groups.google.com/g/siyaj-testers"
 }

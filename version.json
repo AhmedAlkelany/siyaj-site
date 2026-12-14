@@ -11,15 +11,14 @@
     "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
     "changelogEn":  [
-                        "Fixed Full File Scanner performance and timeout handling on large devices",
-                        "New Profile Settings screen (Name, Phone, Password) \u0026 collapsible Settings menu",
-                        "Smooth auto-biometric lock option on login \u0026 improved Check for Updates feedback",
-                        "Android 14/15 foreground service compliance \u0026 prominent security disclosures"
+                        "Fixed Google Sign-In authentication (PlatformException Q510::Q5::10) and updated Firebase signing fingerprints",
+                        "Bumped release to 2.3.3+13 and synced SHA-256 and package size",
+                        "Added direct Google Play download button and v2.3.3+13 update notes"
                     ],
     "changelogAr":  [
-                        "إصلاح وتسريع محرك فحص الملفات الشامل ومنع تعليقه على الأجهزة ذات الملفات الكثيرة",
-                        "إضافة شاشة الملف الشخصي (الاسم، الهاتف، كلمة المرور) وتنظيم الإعدادات بأقسام قابلة للطي",
-                        "خيار تفعيل البصمة البيومترية بسلاسة عند الدخول وتفعيل زر التحقق من التحديثات الفوري",
-                        "تحسين التوافق مع أندرويد 14/15 ونوافذ الإفصاح الأمنية وصياغة واجهة احترافية"
-                    ]
+                        "Fixed Google Sign-In authentication (PlatformException Q510::Q5::10) and updated Firebase signing fingerprints",
+                        "Bumped release to 2.3.3+13 and synced SHA-256 and package size",
+                        "Added direct Google Play download button and v2.3.3+13 update notes"
+                    ],
+    "playUrl":  "https://play.google.com/store/apps/details?id=com.siyaj.security"
 }

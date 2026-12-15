@@ -537,7 +537,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     <!-- ROOM 6: VIDEO COURSES & INTERACTIVE ANIMATION STUDIO -->
     <section id="room6" class="room-panel">
-      <div style="margin-bottom:14px"><span class="track-badge badge-gold">SIYAJ LMS ACADEMY • STRUCTURED COURSES WITH LESSON QUIZZES</span><h2 style="margin-top:6px;font-size:1.35rem">مسارات الكورسات المعتمدة (اختر كورس لفتح لوحة التعلم والاختبارات)</h2></div><div id="siyajLmsCatalog" class="lms-catalog"></div><div id="siyajCinemaBox" class="cinema-box" style="display:none">
+      <div style="margin-bottom:14px"><span class="track-badge badge-gold">SIYAJ LMS ACADEMY • STRUCTURED COURSES WITH LESSON QUIZZES</span><h2 style="margin-top:6px;font-size:1.35rem">مسارات الكورسات المعتمدة (اختر كورس لفتح لوحة التعلم والاختبارات)</h2></div><div id="siyajLmsCatalog" class="lms-catalog"></div><div id="siyajCinemaBox" class="cinema-box">
         <div class="cinema-head">
           <div>
             <span class="track-badge badge-gold" id="cinBadge">EPISODE 01 • ANIMATED MOTION LESSON</span>
@@ -649,7 +649,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
       <div class="sec-head" style="margin-bottom:16px">
         <div>
           <div class="sec-kicker" data-ac="crsKicker">SIYAJ AI VIDEO COURSES ROADMAP</div>
-          <h2 data-ac="crsTitle">مكتبة الكورسات المرئية الاحترافية (قريباً بالصوت والأنيميشن)</h2>
+          <h2 data-ac="crsTitle">مكتبة الفيديوهات المرئية التفاعلية (صوت وصورة متحركة)</h2>
         </div>
       </div>
       <div class="course-grid" id="coursesGrid"></div>
@@ -814,7 +814,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         owaspHead: "تطبيق ويب مصاب حي (Target: vuln-bank.siyaj.local)", r4TasksHead: "مهام اختراق الويب (OWASP)",
         atkHead: "صندوق الهجوم (kali@siyaj-box) — الهدف: 10.10.99.50", webvmBtn: "💻 تشغيل Debian Linux كامل", r5TasksHead: "مهام اختراق السيرفر (Kill Chain)",
         fwBadge: "درس مرئي تفاعلي • الحلقة 01", fwTitle: "أنواع الفايروول وكيف يتحكم في الترافيك؟ (محاكاة حية)",
-        crsKicker: "SIYAJ AI VIDEO COURSES ROADMAP", crsTitle: "مكتبة الكورسات المرئية الاحترافية",
+        crsKicker: "SIYAJ AI VIDEO COURSES ROADMAP", crsTitle: "مكتبة الفيديوهات المرئية التفاعلية (صوت وصورة)",
         submit: "تحقق", hint: "عرض تلميح", solvedTxt: "✓ تم الحل بنجاح!", wrongTxt: "✗ إجابة غير مطابقة — راجع الدليل أو التلميح."
       },
       en: {
@@ -1855,8 +1855,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         e.preventDefault();
         const tab6 = document.querySelector('[data-room="room6"]');
         if (tab6) tab6.click();
-        const box = document.getElementById("siyajCinemaBox");
-        if (box) box.scrollIntoView({ behavior: "smooth" });
+        const box = document.getElementById("siyajCinemaBox");`n        if (box) { box.style.display = "block"; box.scrollIntoView({ behavior: "smooth", block: "start" }); }
       });
     }
 
@@ -1878,7 +1877,13 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         actBtn.textContent = isAr() ? ("تشغيل الحلقة 0" + (c.liveEpIndex + 1) + " بالصوت المصري") : ("Play Episode 0" + (c.liveEpIndex + 1));
         actBtn.onclick = () => {
           modal.classList.remove("open");
-          document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
+          const box = document.getElementById("siyajCinemaBox");
+          if (box) {
+            box.style.display = "block";
+            box.scrollIntoView({ behavior: "smooth", block: "center" });
+            box.style.boxShadow = "0 0 0 2px #00e5ff, 0 20px 50px rgba(0,229,255,.28)";
+            setTimeout(() => { box.style.boxShadow = ""; }, 2200);
+          }
           switchEpisode(c.liveEpIndex, true);
         };
         modal.classList.add("open");

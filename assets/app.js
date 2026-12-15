@@ -34,7 +34,7 @@ const I18N = {
     brandName: "سياج | Siyaj", navPipeline: "آلية العمل و SOC", navAcademy: "الأكاديمية", navContact: "تواصل معنا", drNav: "التنقل السريع", contactKicker: "الدعم الرسمي ومكتب الأمن", contactTitle: "تواصل مع فريق سياج", contactSub: "للدعم الفني، الإبلاغ الأمني المسؤول، مقترحات الأكاديمية، أو الشراكات المؤسسية.", navFeatures: "المميزات", navGallery: "معرض الصور", navVideos: "فيديوهات الشرح", navDownload: "التحميل والتحقق",
     navLogin: "تسجيل الدخول", heroTitle1: "منظومة سياج للأمن السيبراني", heroTitle2: "والعمليات الأمنية الشاملة (SOC)",
     heroDesc: "درع ملفات لحظي، حارس شامل للمتصفحات، نفق WireGuard VPN ودرع DNS، غرفة عزل سحابية مدعومة بـ urlscan.io، كاشف هوية الأرقام، ومساعد ذكاء اصطناعي عبر أندرويد والويب ومع خطة توسّع لويندوز.",
-    ctaDownload: "تحميل نسخة أندرويد (APK)", ctaPortal: "بوابة الويب (Web Portal)", ctaAi: "تحدث مع سياج AI",
+    ctaDownload: "التحميل من Google Play", ctaPortal: "بوابة الويب (Web Portal)", ctaAi: "تحدث مع سياج AI",
     stat1: "دروع حماية نشطة", stat2: "إصدار خفيف وموقّع", stat3: "رصد فوري بالخلفية",
     radarTitle: "حالة دروع سياج الحية", radarStatus: "محمي 100%",
     sh1: "درع الملفات اللحظي + EICAR", sh1s: "فحص Magic-Bytes و ZIP وحذف فوري",
@@ -53,7 +53,7 @@ const I18N = {
     featSub: "كل أداة داخل سياج مصممة بآلية عمل شفافة تجمع بين الفحص المحلي السريع والاستخبارات السحابية المؤمّنة.",
     galKicker: "APP INTERFACE GALLERY", galTitle: "معرض صور تطبيق سياج", galSub: "تصفح شاشات التطبيق الفعلية حسب كل قسم واضغط على أي لقطة للمعاينة بالحجم الكامل.",
     vidKicker: "AI EDUCATIONAL VIDEO HUB", vidTitle: "فيديوهات الشرح والريلز التعليمية", vidSub: "شروحات مرئية قصيرة لآلية عمل الدروع وسيناريوهات Input / Output، مرتبطة مباشرة بالتطبيق والموقع.",
-    dlKicker: "VERIFIED ANDROID RELEASE", dlBtn: "تحميل ملف APK الرسمي", dlGithub: "صفحة الإصدار على GitHub",
+    dlKicker: "OFFICIAL GOOGLE PLAY RELEASE", dlBtn: "التحميل من Google Play", dlGithub: "مجموعة المختبرين (Google Group)",
     shaTitle: "بصمة التحقق الرقمية (SHA-256)", copySha: "نسخ بصمة SHA-256", copiedSha: "تم نسخ البصمة بنجاح!",
     shaNote: "تحقق من تطابق البصمة بعد التحميل لضمان سلامة الملف وعدم تعديله.",
     footPortal: "بوابة الويب", footPrivacy: "سياسة الخصوصية", drawerTitle: "الحساب والإعدادات",
@@ -69,7 +69,7 @@ const I18N = {
     brandName: "Siyaj Security", navPipeline: "How It Works & SOC", navAcademy: "Academy", navContact: "Contact", drNav: "Quick Navigation", contactKicker: "OFFICIAL SUPPORT & SECURITY DESK", contactTitle: "Contact the Siyaj Team", contactSub: "For technical support, responsible security disclosures, Academy feedback, or enterprise partnerships.", navFeatures: "Features", navGallery: "Gallery", navVideos: "Videos", navDownload: "Download",
     navLogin: "Sign In", heroTitle1: "Unified SOC & Cross-Platform", heroTitle2: "Cybersecurity Suite",
     heroDesc: "Real-Time File Defender, Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View Sandbox with urlscan.io, Global Caller ID, and Siyaj AI across Android, Web, and upcoming Desktop platforms.",
-    ctaDownload: "Download Android APK", ctaPortal: "Open Web Portal", ctaAi: "Chat with Siyaj AI",
+    ctaDownload: "Get it on Google Play", ctaPortal: "Open Web Portal", ctaAi: "Chat with Siyaj AI",
     stat1: "Active Security Shields", stat2: "Signed Release Build", stat3: "Real-Time Background Guard",
     radarTitle: "Live Siyaj Shields Status", radarStatus: "100% Protected",
     sh1: "Real-Time File Defender + EICAR", sh1s: "Magic-Bytes, ZIP scan & instant removal",
@@ -88,7 +88,7 @@ const I18N = {
     featSub: "Transparent security engineering combining fast on-device shields with Firebase-authenticated cloud intelligence.",
     galKicker: "APP INTERFACE GALLERY", galTitle: "Siyaj App Screenshots", galSub: "Explore real application screens by category and click any preview to zoom in.",
     vidKicker: "AI EDUCATIONAL VIDEO HUB", vidTitle: "Tutorials & Educational Reels", vidSub: "Short visual explainers showing shields and Input/Output scenarios, linked across web and app.",
-    dlKicker: "VERIFIED ANDROID RELEASE", dlBtn: "Download Official APK", dlGithub: "View on GitHub Releases",
+    dlKicker: "OFFICIAL GOOGLE PLAY RELEASE", dlBtn: "Get it on Google Play", dlGithub: "Join Testers Group",
     shaTitle: "Digital Integrity Hash (SHA-256)", copySha: "Copy SHA-256 Hash", copiedSha: "Hash Copied!",
     shaNote: "Verify the SHA-256 checksum after download to confirm file authenticity.",
     footPortal: "Web Portal", footPrivacy: "Privacy Policy", drawerTitle: "Account & Settings",
@@ -221,8 +221,13 @@ function renderVersionUI() {
   $("dlMeta").textContent = `${v.minAndroid || "Android 8.0+"} | ${v.sizeMb || "83.53 MB"} | Build ${v.versionCode || 6}`;
   $("drawerVerVal").textContent = `v${v.versionName}`;
   if (v.sha256) $("shaBox").textContent = v.sha256;
-  if (v.downloadUrl) { $("dlApkBtn").href = v.downloadUrl; $("heroDownloadBtn").href = v.downloadUrl; }
-  if (v.releaseUrl) $("dlRelBtn").href = v.releaseUrl;
+  const playTarget = v.playUrl || v.downloadUrl || "https://play.google.com/store/apps/details?id=com.siyaj.security";
+  const groupTarget = v.groupPlayUrl || "https://groups.google.com/g/siyaj-testers";
+  if ($("dlApkBtn")) $("dlApkBtn").href = playTarget;
+  if ($("heroDownloadBtn")) $("heroDownloadBtn").href = "#download";
+  if ($("playGroupBtn")) $("playGroupBtn").href = groupTarget;
+  if ($("heroGroupLink")) $("heroGroupLink").href = groupTarget;
+  if (v.releaseUrl && $("dlRelBtn")) $("dlRelBtn").href = v.releaseUrl;
   const list = (lang === "ar" ? v.changelogAr : v.changelogEn) || [];
   $("dlChangelog").innerHTML = list.map((item) => `<li style="margin-bottom:6px">${item}</li>`).join("");
 }

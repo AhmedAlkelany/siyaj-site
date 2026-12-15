@@ -94,7 +94,7 @@
         "operatingSystem": "Android 8.0+, Web",
         "softwareVersion": "2.3.2",
         "url": "https://www.siyaj.cloud/",
-        "downloadUrl": "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
         "image": "https://www.siyaj.cloud/assets/og-cover.png",
         "screenshot": [
           "https://www.siyaj.cloud/assets/screenshots/shot-1.png",
@@ -209,15 +209,20 @@
           <div class="platform-pills">
             <span class="plat-pill active">Android v2.3</span>
             <span class="plat-pill active">Web Portal</span>
-            <span class="plat-pill" style="border-color:rgba(16,185,129,.55);color:#34d399">Google Play - v2.3.3+13</span>
+            <span class="plat-pill" style="border-color:rgba(16,185,129,.55);color:#34d399">Google Play (Official)</span>
             <span class="plat-pill" style="border-color:rgba(251,191,36,.5);color:#fbbf24">Desktop Win/Linux/Mac (Soon)</span>
             <span class="plat-pill">SOC Academy</span>
           </div>
           <div class="hero-cta">
-            <a id="heroDownloadBtn" href="#download" class="btn btn-primary" data-i18n="ctaDownload">Download Android APK</a>
+            <a id="heroDownloadBtn" href="#download" class="btn btn-primary" data-i18n="ctaDownload">Get it on Google Play</a>
             <a href="portal.html" class="btn btn-ghost" data-i18n="ctaPortal">Open Web Portal</a>
             <a href="academy.html" class="btn btn-ghost" data-i18n="navAcademy">Academy</a>
             <button id="heroAiBtn" type="button" class="btn btn-gold" data-i18n="ctaAi">Chat with Siyaj AI</button>
+          </div>
+          <div style="margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.32);font-size:.82rem;color:#d1fae5;line-height:1.6">
+            <span class="s-bi" data-ar="للتنزيل من Google Play (الاختبار المغلق): انضم أولاً إلى" data-en="Google Play Closed Testing: Join the">للتنزيل من Google Play (الاختبار المغلق): انضم أولاً إلى</span>
+            <a id="heroGroupLink" href="https://groups.google.com/g/siyaj-testers" target="_blank" rel="noopener" style="color:#34d399;font-weight:800;text-decoration:underline;margin:0 4px"><span class="s-bi" data-ar="مجموعة المختبرين الرسمية" data-en="Official Testers Group">مجموعة المختبرين الرسمية</span></a>
+            <span class="s-bi" data-ar="ثم اضغط على زر Google Play." data-en="first, then open Google Play.">ثم اضغط على زر Google Play.</span>
           </div>
           <div class="hero-stats">
             <div class="stat-box"><div class="stat-val">6+</div><div class="stat-lbl" data-i18n="stat1">Active Security Shields</div></div>
@@ -314,12 +319,22 @@
             <h2 id="dlTitle">Siyaj v2.3.3 (Android)</h2>
             <p style="color:var(--muted);margin:8px 0 14px" id="dlMeta">Android 8.0+ | 84.54 MB</p>
             <ul id="dlChangelog" style="padding-inline-start:18px;color:#cbd5e1;font-size:.9rem;margin-bottom:18px"></ul>
-            <div class="verify-actions">
-              <a id="dlApkBtn" href="https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk" class="btn btn-primary" data-i18n="dlBtn">تحميل ملف APK الرسمي</a>
-              <span id="gplaySoonBadge" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-weight:800;font-size:.84rem;">
-                <span>&#9654;</span>
-                <span class="s-bi" data-ar="قريباً على Google Play" data-en="Get on Google Play - v2.3.3+13">قريباً على Google Play</span>
-              </span>
+                        <div class="verify-actions" style="flex-direction:column;align-items:stretch;gap:14px">
+              <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+                <a id="dlApkBtn" href="https://play.google.com/store/apps/details?id=com.siyaj.security" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#10b981,#059669);color:#03120d;font-weight:900">
+                  <span>&#9654;</span>
+                  <span data-i18n="dlBtn">التحميل من Google Play</span>
+                </a>
+                <a id="playGroupBtn" href="https://groups.google.com/g/siyaj-testers" target="_blank" rel="noopener" class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:8px;border-color:rgba(16,185,129,.45);color:#6ee7b7">
+                  <span>&#128101;</span>
+                  <span class="s-bi" data-ar="1. الانضمام لمجموعة المختبرين (Google Group)" data-en="1. Join Testers Group (Google Group)">1. الانضمام لمجموعة المختبرين (Google Group)</span>
+                </a>
+              </div>
+              <div id="playGroupGuideBox" style="padding:14px 16px;border-radius:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.3);font-size:.84rem;line-height:1.7;color:#cbd5e1">
+                <strong style="display:block;color:#34d399;margin-bottom:6px" class="s-bi" data-ar="كيف تحمّل سياج من Google Play في خطوتين:" data-en="How to install Siyaj from Google Play in 2 steps:">كيف تحمّل سياج من Google Play في خطوتين:</strong>
+                <div class="s-bi" data-ar="1) اضغط على «الانضمام لمجموعة المختبرين» بالأعلى ثم اضغط «انضمام إلى المجموعة» بنفس حساب Google الموجود على هاتفك." data-en="1) Click 'Join Testers Group' above and press 'Join group' with the same Google account used on your Android phone.">1) اضغط على «الانضمام لمجموعة المختبرين» بالأعلى ثم اضغط «انضمام إلى المجموعة» بنفس حساب Google الموجود على هاتفك.</div>
+                <div class="s-bi" data-ar="2) بعد الانضمام مباشرة، اضغط على زر «التحميل من Google Play» لتثبيت النسخة الرسمية وتلقي التحديثات تلقائياً من المتجر." data-en="2) Right after joining, click 'Get it on Google Play' to install the official build and receive automatic Play Store updates.">2) بعد الانضمام مباشرة، اضغط على زر «التحميل من Google Play» لتثبيت النسخة الرسمية وتلقي التحديثات تلقائياً من المتجر.</div>
+              </div>
             </div>
           </div>
           <div class="verify-hash">
@@ -393,7 +408,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> — <span class="s-bi" data-ar="تطوير" data-en="Engineered by">تطوير</span> <a id="founderLink" href="https://ahmed.siyaj.cloud" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:800;text-decoration:none">Ahmed Khalfallah (أحمد الكيلاني)</a></div>
+      <div>&copy; 2026 <strong style="color:var(--txt)">Siyaj Cybersecurity Platform</strong> &mdash; <span class="s-bi" data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></div>
       <div class="footer-links">
         <a href="academy.html" data-i18n="navAcademy">الأكاديمية</a>
         <a href="portal.html" data-i18n="footPortal">بوابة الويب</a>

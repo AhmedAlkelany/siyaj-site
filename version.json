@@ -1,25 +1,25 @@
 {
-    "appName":  "Siyaj Cybersecurity Suite",
-    "packageName":  "com.siyaj.security",
-    "versionName":  "2.3.3",
-    "versionCode":  13,
-    "minSupportedCode":  1,
-    "releaseDate":  "2026-12-14",
-    "sizeMb":  "71.51 MB",
-    "minAndroid":  "Android 8.0+",
-    "sha256":  "0161126d8de6a62c5611a7dc71218a5f3af35bf0718cc2f272a6a4130c97c58a",
-    "downloadUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "releaseUrl":  "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk",
-    "changelogEn":  [
-                        "Fixed Google Sign-In authentication (PlatformException Q510::Q5::10) and updated Firebase signing fingerprints",
-                        "Bumped release to 2.3.3+13 and synced SHA-256 and package size",
-                        "Added direct Google Play download button and v2.3.3+13 update notes"
-                    ],
-    "changelogAr":  [
-                        "Fixed Google Sign-In authentication (PlatformException Q510::Q5::10) and updated Firebase signing fingerprints",
-                        "Bumped release to 2.3.3+13 and synced SHA-256 and package size",
-                        "Added direct Google Play download button and v2.3.3+13 update notes"
-                    ],
-    "playUrl":  "https://play.google.com/store/apps/details?id=com.siyaj.security",
-    "groupPlayUrl":  "https://groups.google.com/g/siyaj-testers"
+    "appName": "Siyaj Cybersecurity Suite",
+    "packageName": "com.siyaj.security",
+    "versionName": "2.3.3",
+    "versionCode": 13,
+    "minSupportedCode": 1,
+    "releaseDate": "2026-12-15",
+    "sizeMb": "71.51 MB",
+    "minAndroid": "Android 8.0+",
+    "sha256": "0161126d8de6a62c5611a7dc71218a5f3af35bf0718cc2f272a6a4130c97c58a",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
+    "releaseUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
+    "playUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
+    "groupPlayUrl": "https://groups.google.com/g/siyaj-testers",
+    "changelogEn": [
+        "Official Android release available on Google Play (Closed Testing)",
+        "Join the official Testers Group first to unlock instant Google Play access",
+        "Enhanced Real-Time File Defender, Browser Guard, WireGuard VPN, and Siyaj Live Academy"
+    ],
+    "changelogAr": [
+        "إتاحة تطبيق سياج رسمياً عبر متجر Google Play (برنامج الاختبار المغلق)",
+        "انضم أولاً إلى مجموعة المختبرين الرسمية لتفعيل التحميل الفوري والتحديثات التلقائية",
+        "تحسين أداء درع الملفات اللحظي وحارس المتصفحات و WireGuard VPN وأكاديمية سياج التفاعلية"
+    ]
 }

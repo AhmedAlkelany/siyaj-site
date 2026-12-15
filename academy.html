@@ -1883,7 +1883,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         e.preventDefault();
         const tab6 = document.querySelector('[data-room="room6"]');
         if (tab6) tab6.click();
-        const box = document.getElementById("siyajCinemaBox");`n        if (box) { box.style.display = "block"; box.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        const box = document.getElementById("siyajLmsCatalog") || document.getElementById("academyInlineVideoGrid"); if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
 
@@ -1905,13 +1905,7 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         actBtn.textContent = isAr() ? ("تشغيل الحلقة 0" + (c.liveEpIndex + 1) + " بالصوت المصري") : ("Play Episode 0" + (c.liveEpIndex + 1));
         actBtn.onclick = () => {
           modal.classList.remove("open");
-          const box = document.getElementById("siyajCinemaBox");
-          if (box) {
-            box.style.display = "block";
-            box.scrollIntoView({ behavior: "smooth", block: "center" });
-            box.style.boxShadow = "0 0 0 2px #00e5ff, 0 20px 50px rgba(0,229,255,.28)";
-            setTimeout(() => { box.style.boxShadow = ""; }, 2200);
-          }
+          document.getElementById("siyajCinemaBox").scrollIntoView({ behavior: "smooth" });
           switchEpisode(c.liveEpIndex, true);
         };
         modal.classList.add("open");
@@ -3019,424 +3013,7 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
     function exportPdf(title, inner) {
       const w = window.open("", "_blank", "width=920,height=760");
       if (!w) { alert("يرجى السماح بالنوافذ المنبثقة لحفظ ملف PDF."); return; }
-      w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:'Segoe UI',Tahoma,sans-serif;color:#0f172a;padding:32px;line-height:1.8;max-width:820px;margin:auto}h2{border-right:4px solid #d97706;padding-right:10px}pre{direction:ltr;text-align:left;background:#f1f5f9;border:1px solid #cbd5e1;padding:12px;border-radius:8px}@media print{.np{display:none}}</style>  <style id="siyaj-ac-inline-css">
-    .acv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin-top:16px;}
-    .acv-card{background:linear-gradient(165deg,#091428,#050a16);border:1px solid rgba(0,229,255,.26);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
-    .acv-card:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.55);}
-    .acv-card.active-play{border-color:#fbbf24;box-shadow:0 0 32px rgba(251,191,36,.22);}
-    .acv-fs-wrap{background:#030712;display:flex;flex-direction:column;}
-    .acv-fs-wrap:fullscreen{padding:16px;justify-content:center;}
-    .acv-stage{position:relative;aspect-ratio:16/9;background:#02050c;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;}
-    .acv-stage svg,.acv-stage canvas{width:100%;height:100%;display:block;}
-    .acv-play-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(0,229,255,.92);color:#04101a;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;box-shadow:0 0 28px rgba(0,229,255,.55);transition:transform .2s ease,background .2s ease;pointer-events:none;}
-    .acv-card:hover .acv-play-orb{transform:translate(-50%,-50%) scale(1.1);background:#fbbf24;}
-    .acv-tag{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(2,6,23,.86);border:1px solid rgba(0,229,255,.45);color:#00e5ff;pointer-events:none;}
-    .acv-dur{position:absolute;bottom:10px;left:10px;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(2,6,23,.86);color:#fbbf24;border:1px solid rgba(251,191,36,.35);pointer-events:none;}
-    .acv-sub{display:none;padding:10px 14px;background:rgba(2,6,23,.92);border-bottom:1px solid rgba(255,255,255,.08);color:#f8fafc;font-size:.83rem;line-height:1.6;min-height:54px;}
-    .acv-card.active-play .acv-sub{display:block;}
-    .acv-controls{display:none;padding:10px 12px;background:#040915;border-bottom:1px solid rgba(255,255,255,.07);flex-direction:column;gap:8px;}
-    .acv-card.active-play .acv-controls{display:flex;}
-    .acv-seek{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;cursor:pointer;}
-    .acv-seek-fill{height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#fbbf24);transition:width .15s linear;}
-    .acv-ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;}
-    .acv-btn{padding:5px 9px;border-radius:8px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.85);color:#e2e8f0;font-size:.73rem;font-weight:800;cursor:pointer;}
-    .acv-btn:hover{border-color:#00e5ff;color:#00e5ff;}
-    .acv-btn-gold{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.55);color:#fbbf24;}
-    .acv-body{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1;}
-    .acv-body h3{margin:0;font-size:1rem;color:#f8fafc;line-height:1.45;}
-    .acv-body p{margin:0;font-size:.82rem;color:#94a3b8;line-height:1.55;}
-    .acv-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
-  </style>
-</head><body><button class="np" onclick="window.print()" style="background:#0284c7;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;margin-bottom:14px">حفظ كـ PDF</button>${inner}<script>setTimeout(()=>window.print(),300)<\/script>  <script id="siyaj-ac-inline-videos">
-  (function () {
-    const grid = document.getElementById("academyInlineVideoGrid");
-    if (!grid) return;
-
-    const EP_VIDEOS = [
-      {
-        id: "acv1", accent: "#00e5ff",
-        arTag: "الحلقة 01 • الشبكات والـ WAF", enTag: "EP 01 • FIREWALLS & WAF",
-        arTitle: "كيف يحمي الجدار الناري والـ WAF الشبكة من الهجمات؟",
-        enTitle: "How Firewalls & WAF Protect Networks",
-        arDesc: "شرح مرئي تفاعلي من 6 مشاهد: Packet Filter و Stateful وصد حقن SQL عبر طبقة L7 WAF.",
-        enDesc: "6-scene visual breakdown: Packet Filter, Stateful Inspection, and Layer 7 WAF SQLi blocking.",
-        scenes: [
-          { a: "assets/audio/ep1_s1.mp3", src: "USER :443", mid: "PACKET FILTER", r1: "ALLOW :443", r2: "DROP :22", dst: "WEB SERVER", pkt: "HTTPS :443", col: "#00e5ff", act: "pass", st: "200 OK", ar: "المشهد 1/6: طلب HTTPS آمن على منفذ 443 يمر بسلاسة عبر قواعد Packet Filter.", en: "Scene 1/6: Normal HTTPS traffic on Port 443 passes Packet Filter ACL rules safely." },
-          { a: "assets/audio/ep1_s2.mp3", src: "ATTACKER", mid: "PACKET FILTER", r1: "ALLOW :443", r2: "DROP :22", dst: "WEB SERVER", pkt: "SSH :22", col: "#ef4444", act: "drop", st: "BLOCKED", ar: "المشهد 2/6: محاولة فحص وتخمين SSH على منفذ 22 يتم حظرها فوراً قبل الوصول للسيرفر.", en: "Scene 2/6: External SSH brute-force scan on Port 22 is dropped immediately at the firewall." },
-          { a: "assets/audio/ep1_s3.mp3", src: "SPOOFED IP", mid: "STATEFUL FW", r1: "SYN->ACK OK", r2: "NO STATE=DROP", dst: "WEB SERVER", pkt: "FAKE ACK", col: "#f97316", act: "drop", st: "SESSION SAFE", ar: "المشهد 3/6: الجدار الحافظ للحالة Stateful يرفض أي حزمة ACK مزيفة بدون جلسة TCP حقيقية.", en: "Scene 3/6: Stateful firewall checks session tables and drops unsolicited spoofed ACK packets." },
-          { a: "assets/audio/ep1_s4.mp3", src: "ATTACKER", mid: "STATEFUL FW", r1: "ALLOW :443", r2: "BLIND TO L7", dst: "WEB SERVER", pkt: "' OR 1=1--", col: "#fbbf24", act: "bypass", st: "L7 GAP!", ar: "المشهد 4/6: إخفاء حقن SQL داخل HTTPS على منفذ 443 يتجاوز جدار Layer 3/4 التقليدي.", en: "Scene 4/6: SQLi hidden inside allowed Port 443 traffic bypasses Layer 3/4-only firewalls." },
-          { a: "assets/audio/ep1_s5.mp3", src: "ATTACKER", mid: "WAF / L7 PROXY", r1: "INSPECT HTTP", r2: "BLOCK SQLi", dst: "SIEM ALERT", pkt: "' OR 1=1--", col: "#ef4444", act: "drop", st: "WAF BLOCKED", ar: "المشهد 5/6: جدار التطبيقات WAF يفحص الطبقة السابعة، يحظر حقن SQL ويرسل تنبيهاً لـ SIEM.", en: "Scene 5/6: Layer 7 WAF inspects HTTP payloads, blocks SQLi live, and triggers a SIEM alert." },
-          { a: "assets/audio/ep1_s6.mp3", src: "DEFENSE IN DEPTH", mid: "FW + WAF + SIEM", r1: "L3/L4 + L7", r2: "24/7 LOGS", dst: "ENTERPRISE", pkt: "VERIFIED", col: "#34d399", act: "pass", st: "SECURED", ar: "المشهد 6/6: الحماية الكاملة تعتمد على الدفاع المتعدد الطبقات: Firewall + WAF + SIEM.", en: "Scene 6/6: True security requires layered defense: L3/L4 Firewall + L7 WAF + SIEM monitoring." }
-        ]
-      },
-      {
-        id: "acv2", accent: "#10b981",
-        arTag: "الحلقة 02 • لينكس و SSH", enTag: "EP 02 • LINUX & SSH",
-        arTitle: "تأمين خوادم Linux وصد هجمات SSH Brute-Force",
-        enTitle: "Linux Server & SSH Hardening",
-        arDesc: "شرح مرئي من 6 مشاهد: إغلاق دخول root، مفاتيح Ed25519، الحظر التلقائي Fail2ban وجدار UFW.",
-        enDesc: "6-scene visual guide: disabling root password login, Ed25519 keys, Fail2ban, and UFW.",
-        scenes: [
-          { a: "assets/audio/ep2_s1.mp3", src: "BOTNET HYDRA", mid: "DEFAULT SSHD", r1: "RootLogin: YES", r2: "PassAuth: YES", dst: "LINUX HOST", pkt: "root:123456", col: "#ef4444", act: "bypass", st: "EXPOSED!", ar: "المشهد 1/6: الإعدادات الافتراضية لـ SSH تعرض الخادم فوراً لبوتات تخمين كلمات المرور.", en: "Scene 1/6: Default Linux SSH settings expose root on Port 22 to automated Hydra bots." },
-          { a: "assets/audio/ep2_s2.mp3", src: "NMAP SCAN", mid: "PORT 2222 ONLY", r1: "Port: 2222", r2: "PassAuth: YES", dst: "LINUX HOST", pkt: "nmap -p-", col: "#fbbf24", act: "bypass", st: "DISCOVERED", ar: "المشهد 2/6: تغيير رقم المنفذ وحده لا يكفي؛ فحص nmap يكشف المنفذ الجديد خلال ثوانٍ.", en: "Scene 2/6: Changing SSH to Port 2222 alone is obscurity; nmap finds it in seconds." },
-          { a: "assets/audio/ep2_s3.mp3", src: "ATTACKER", mid: "HARDENED SSHD", r1: "RootLogin: NO", r2: "Ed25519 ONLY", dst: "LINUX HOST", pkt: "PASS GUESS", col: "#ef4444", act: "drop", st: "KEY REQUIRED", ar: "المشهد 3/6: تعطيل PermitRootLogin وكلمات المرور وفرض مفاتيح Ed25519 يوقف التخمين نهائياً.", en: "Scene 3/6: Disabling root/password auth and enforcing Ed25519 keys stops brute-force attacks." },
-          { a: "assets/audio/ep2_s4.mp3", src: "BOTNET IP", mid: "FAIL2BAN JAIL", r1: "maxretry = 3", r2: "AUTO BAN", dst: "IPTABLES", pkt: "5x FAILED", col: "#f97316", act: "drop", st: "IP BANNED", ar: "المشهد 4/6: تفعيل Fail2ban يرصد المحاولات الفاشلة المتكررة ويحظر IP المهاجم تلقائياً.", en: "Scene 4/6: Fail2ban monitors auth.log and automatically bans repeat brute-force IPs." },
-          { a: "assets/audio/ep2_s5.mp3", src: "EXTERNAL NET", mid: "UFW FIREWALL", r1: "DENY INCOMING", r2: "ALLOW 443/KEY", dst: "LINUX HOST", pkt: "PORT SCAN", col: "#ef4444", act: "drop", st: "FILTERED", ar: "المشهد 5/6: جدار UFW يغلق جميع المنافذ غير الضرورية ويسمح بالخدمات المطلوبة فقط.", en: "Scene 5/6: UFW enforces default-deny incoming policy, exposing only required services." },
-          { a: "assets/audio/ep2_s6.mp3", src: "ADMIN (KEY)", mid: "HARDENED LINUX", r1: "SSH KEY + UFW", r2: "FAIL2BAN ON", dst: "PROD SERVER", pkt: "Ed25519 OK", col: "#34d399", act: "pass", st: "HARDENED", ar: "المشهد 6/6: الخادم الآن محصّن بالكامل: مفاتيح مشفّرة، Fail2ban، جدار UFW ومراقبة سجلات مستمرة.", en: "Scene 6/6: Server is hardened with Ed25519 keys, Fail2ban auto-bans, UFW, and log auditing." }
-        ]
-      },
-      {
-        id: "acv3", accent: "#a855f7",
-        arTag: "الحلقة 03 • تحليل SOC و Splunk", enTag: "EP 03 • SOC & SPLUNK SPL",
-        arTitle: "تحقيق الحوادث السيبرانية وكتابة استعلامات Splunk SPL",
-        enTitle: "SOC Incident Triage & Splunk SPL",
-        arDesc: "شرح مرئي من 6 مشاهد: جمع السجلات، رصد الهجمات باستعلامات SPL، الربط الزمني وتوثيق الحادث.",
-        enDesc: "6-scene SOC workflow: log ingestion, SPL detection queries, correlation, and incident response.",
-        scenes: [
-          { a: "assets/audio/ep3_s1.mp3", src: "ENDPOINTS & FW", mid: "SPLUNK SIEM", r1: "INDEX LOGS", r2: "NORMALIZE", dst: "SOC TIER 1", pkt: "SYSLOG/JSON", col: "#a855f7", act: "pass", st: "INGESTED", ar: "المشهد 1/6: تتدفق سجلات الخوادم وجدران الحماية إلى Splunk SIEM ليتم فهرستها وتحليلها لحظياً.", en: "Scene 1/6: Endpoint, firewall, and auth logs stream into Splunk SIEM for real-time indexing." },
-          { a: "assets/audio/ep3_s2.mp3", src: "AUTH LOGS", mid: "SPL QUERY", r1: "status=failed", r2: "stats count", dst: "ANOMALY", pkt: "4625 x120", col: "#fbbf24", act: "bypass", st: "SPIKE FOUND", ar: "المشهد 2/6: استعلام SPL يكشف ارتفاعاً غير طبيعي في محاولات الدخول الفاشلة من عنوان IP واحد.", en: "Scene 2/6: An SPL aggregation query flags an abnormal failed-login spike from a single IP." },
-          { a: "assets/audio/ep3_s3.mp3", src: "185.220.x.x", mid: "CORRELATION", r1: "FAIL -> OK", r2: "HIGH RISK", dst: "SOC ALERT", pkt: "COMPROMISE", col: "#ef4444", act: "drop", st: "P1 ALERT", ar: "المشهد 3/6: ربط الفشل المتكرر بنجاح مفاجئ للدخول يكشف اختراق الحساب ويرفع تنبيهاً حرجاً.", en: "Scene 3/6: Correlating repeated failures followed by a successful login flags an active breach." },
-          { a: "assets/audio/ep3_s4.mp3", src: "SUSPECT HOST", mid: "IOC TRIAGE", r1: "CHECK HASH/IP", r2: "THREAT INTEL", dst: "VERDICT", pkt: "C2 BEACON", col: "#f97316", act: "drop", st: "MALICIOUS", ar: "المشهد 4/6: فحص مؤشرات الاختراق IOCs ضد قواعد الاستخبارات يؤكد وجود اتصال خبيث C2.", en: "Scene 4/6: Enriching IOCs against threat intelligence confirms outbound C2 communication." },
-          { a: "assets/audio/ep3_s5.mp3", src: "SOC ANALYST", mid: "CONTAINMENT", r1: "ISOLATE HOST", r2: "REVOKE TOKEN", dst: "NETWORK", pkt: "QUARANTINE", col: "#00e5ff", act: "pass", st: "CONTAINED", ar: "المشهد 5/6: عزل الجهاز المصاب وإلغاء الجلسات المسروقة وحظر الـ IP الخبيث لوقف الانتشار.", en: "Scene 5/6: Analyst isolates the host, revokes sessions, and blocks the malicious IP immediately." },
-          { a: "assets/audio/ep3_s6.mp3", src: "SOC PLAYBOOK", mid: "POST-INCIDENT", r1: "ROOT CAUSE", r2: "NEW RULE", dst: "SIEM TUNED", pkt: "REPORT DONE", col: "#34d399", act: "pass", st: "CLOSED", ar: "المشهد 6/6: توثيق الحادث وتحديث قواعد الكشف في SIEM لمنع تكرار نفس الهجوم مستقبلاً.", en: "Scene 6/6: Document root cause and deploy tuned SIEM detection rules to prevent recurrence." }
-        ]
-      },
-      {
-        id: "acv4", accent: "#fbbf24",
-        arTag: "الحلقة 04 • ثغرات OWASP و JWT", enTag: "EP 04 • OWASP SQLi & JWT",
-        arTitle: "اختبار اختراق الويب: ثغرات SQLi و IDOR وتزوير JWT",
-        enTitle: "OWASP Web Pentest: SQLi, IDOR & JWT",
-        arDesc: "شرح مرئي من 6 مشاهد: كيف تُستغل ثغرات حقن SQL وتزوير رموز JWT وكيف نغلقها برمجياً.",
-        enDesc: "6-scene OWASP lab: exploiting SQLi & weak JWTs, then fixing them with parameterized queries.",
-        scenes: [
-          { a: "assets/audio/ep4_s1.mp3", src: "UNSAFE INPUT", mid: "RAW SQL QUERY", r1: "STRING CONCAT", r2: "NO SANITIZE", dst: "DATABASE", pkt: "' OR 1=1--", col: "#ef4444", act: "bypass", st: "AUTH BYPASS", ar: "المشهد 1/6: دمج مدخلات المستخدم مباشرة في استعلام SQL يسمح بتجاوز تسجيل الدخول.", en: "Scene 1/6: Concatenating untrusted input into raw SQL allows immediate authentication bypass." },
-          { a: "assets/audio/ep4_s2.mp3", src: "PENTESTER", mid: "UNION SELECT", r1: "DUMP TABLES", r2: "LEAK CREDS", dst: "DATABASE", pkt: "UNION SQLi", col: "#f97316", act: "bypass", st: "DATA LEAK", ar: "المشهد 2/6: استغلال UNION SELECT يتيح استخراج جداول المستخدمين والبيانات الحساسة من القاعدة.", en: "Scene 2/6: UNION-based SQLi extracts sensitive user tables and credentials from the database." },
-          { a: "assets/audio/ep4_s3.mp3", src: "ATTACK PAYLOAD", mid: "PREPARED STMT", r1: "BIND PARAMS", r2: "DATA ONLY", dst: "DATABASE", pkt: "' OR 1=1--", col: "#00e5ff", act: "drop", st: "NEUTRALIZED", ar: "المشهد 3/6: استخدام الاستعلامات المعلمية Parameterized Queries يعامل الإدخال كنص فقط ويمنع الحقن.", en: "Scene 3/6: Parameterized queries treat input strictly as data, neutralizing SQL injection completely." },
-          { a: "assets/audio/ep4_s4.mp3", src: "FORGED TOKEN", mid: "WEAK JWT CHECK", r1: "alg: none", r2: "role: admin", dst: "ADMIN API", pkt: "FAKE JWT", col: "#fbbf24", act: "bypass", st: "PRIV ESC!", ar: "المشهد 4/6: قبول خوارزمية alg:none أو عدم التحقق من توقيع JWT يسمح بتزوير صلاحية Admin.", en: "Scene 4/6: Accepting alg:none or skipping JWT signature verification allows admin privilege escalation." },
-          { a: "assets/audio/ep4_s5.mp3", src: "FORGED TOKEN", mid: "STRICT JWT VERIFY", r1: "VERIFY RS256", r2: "CHECK EXP", dst: "ADMIN API", pkt: "FAKE JWT", col: "#ef4444", act: "drop", st: "401 DENIED", ar: "المشهد 5/6: التحقق الصارم من التوقيع الرقمي والخوارزمية المسموحة ومدة الصلاحية يرفض الرمز المزوّر.", en: "Scene 5/6: Strict algorithm allowlisting, signature verification, and exp checks reject forged JWTs." },
-          { a: "assets/audio/ep4_s6.mp3", src: "SECURE CODE", mid: "OWASP SHIELD", r1: "PREPARED SQL", r2: "SIGNED JWT", dst: "PROD API", pkt: "VERIFIED", col: "#34d399", act: "pass", st: "OWASP SAFE", ar: "المشهد 6/6: الجمع بين البرمجة الآمنة واختبار الاختراق المستمر يغلق أخطر ثغرات OWASP Top 10.", en: "Scene 6/6: Secure coding plus continuous pentesting closes critical OWASP Top 10 vulnerabilities." }
-        ]
-      }
-    ];
-
-    const audio = new Audio();
-    const SPEEDS = [1.0, 1.25, 1.5];
-    let activeEpId = null, sceneIdx = 0, speedIdx = 0, rafId = null;
-    const epLangMap = {};
-
-    function isAr() { return (document.documentElement.lang || "ar").toLowerCase().startsWith("ar"); }
-    function fmt(s) { if (!isFinite(s) || s < 0) return "0:00"; return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
-
-    function thumbSvg(ep, ar) {
-      const lbl = (ar ? ep.arTitle : ep.enTitle).slice(0, 34);
-      return `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
-        <defs><linearGradient id="g_${ep.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1b36"/><stop offset="100%" stop-color="#030712"/></linearGradient></defs>
-        <rect width="480" height="270" fill="url(#g_${ep.id})"/>
-        <circle cx="90" cy="60" r="85" fill="${ep.accent}" fill-opacity="0.14"/>
-        <rect x="34" y="30" width="412" height="210" rx="18" fill="#060f22" stroke="${ep.accent}" stroke-opacity="0.55" stroke-width="1.5"/>
-        <rect x="56" y="52" width="128" height="10" rx="5" fill="${ep.accent}" fill-opacity="0.7"/>
-        <rect x="56" y="78" width="368" height="86" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.09)"/>
-        <text x="240" y="126" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="800" font-family="Cairo, system-ui">${lbl}</text>
-        <rect x="56" y="186" width="368" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
-        <rect x="56" y="186" width="210" height="8" rx="4" fill="${ep.accent}"/>
-      </svg>`;
-    }
-
-    function stopCurrent() {
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-      audio.pause();
-      if (activeEpId) {
-        const oldCard = grid.querySelector(`.acv-card[data-ep="${activeEpId}"]`);
-        if (oldCard) {
-          oldCard.classList.remove("active-play");
-          const th = document.getElementById("acv-thumb-" + activeEpId);
-          const cv = document.getElementById("acv-cvs-" + activeEpId);
-          if (th) th.style.display = "block";
-          if (cv) cv.style.display = "none";
-        }
-      }
-      activeEpId = null;
-    }
-
-    function drawFrame(ep) {
-      const cvs = document.getElementById("acv-cvs-" + ep.id);
-      if (!cvs) return;
-      const ctx = cvs.getContext("2d");
-      const W = cvs.width, H = cvs.height;
-      const sc = ep.scenes[sceneIdx] || ep.scenes[0];
-      const now = performance.now() / 1000;
-      const prog = (isFinite(audio.duration) && audio.duration > 0) ? Math.min(1, audio.currentTime / audio.duration) : ((now % 4) / 4);
-
-      ctx.clearRect(0, 0, W, H);
-      const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, "#09152b");
-      bg.addColorStop(1, "#030712");
-      ctx.fillStyle = bg;
-      ctx.fillRect(0, 0, W, H);
-
-      // Subtle grid
-      ctx.strokeStyle = "rgba(148,163,184,0.07)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-
-      // Header HUD
-      ctx.fillStyle = "rgba(2,6,23,0.78)";
-      ctx.fillRect(36, 26, W - 72, 66);
-      ctx.strokeStyle = ep.accent;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 26, W - 72, 66);
-
-      ctx.fillStyle = ep.accent;
-      ctx.font = "800 22px system-ui, Cairo, sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText((isAr() ? ep.arTag : ep.enTag) + "  •  SCENE " + (sceneIdx + 1) + " / " + ep.scenes.length, 60, 67);
-
-      // Equalizer bars
-      for (let i = 0; i < 10; i++) {
-        const bh = audio.paused ? 8 : (10 + Math.abs(Math.sin(now * 8 + i * 0.7)) * 28);
-        ctx.fillStyle = i % 2 === 0 ? ep.accent : "#fbbf24";
-        ctx.fillRect(W - 190 + i * 13, 59 - bh / 2, 7, bh);
-      }
-
-      // Wire line
-      const midY = 365;
-      ctx.save();
-      ctx.setLineDash([14, 10]);
-      ctx.lineDashOffset = -now * 45;
-      ctx.strokeStyle = "rgba(148,163,184,0.45)";
-      ctx.lineWidth = 5;
-      ctx.beginPath();
-      ctx.moveTo(280, midY);
-      ctx.lineTo(W - 280, midY);
-      ctx.stroke();
-      ctx.restore();
-
-      function drawNode(x, y, w, h, border, title, sub1, sub2) {
-        ctx.fillStyle = "#0b162c";
-        ctx.strokeStyle = border;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.roundRect(x, y, w, h, 22);
-        ctx.fill();
-        ctx.stroke();
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "900 24px system-ui, monospace";
-        ctx.fillText(title, x + w / 2, y + 66);
-        ctx.fillStyle = border;
-        ctx.font = "700 20px monospace";
-        ctx.fillText(sub1, x + w / 2, y + 112);
-        ctx.fillStyle = "#94a3b8";
-        ctx.font = "700 18px monospace";
-        ctx.fillText(sub2, x + w / 2, y + 150);
-      }
-
-      drawNode(60, 265, 250, 200, "#38bdf8", sc.src, "SOURCE NODE", "LIVE STREAM");
-      drawNode(500, 235, 280, 260, "#fbbf24", sc.mid, sc.r1, sc.r2);
-      drawNode(W - 310, 265, 250, 200, sc.act === "bypass" ? "#fbbf24" : "#10b981", sc.dst, sc.st, "TARGET");
-
-      // Animated Packet
-      const cycle = (now * 0.45) % 1;
-      let px = 310 + cycle * (W - 620);
-      if (sc.act === "drop" && px > 485) px = 485 - Math.sin(now * 16) * 8;
-      ctx.fillStyle = sc.col;
-      ctx.beginPath();
-      ctx.roundRect(px - 88, midY - 28, 176, 56, 14);
-      ctx.fill();
-      ctx.fillStyle = "#030712";
-      ctx.font = "900 20px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(sc.pkt, px, midY + 7);
-
-      // Drop burst ring
-      if (sc.act === "drop" && cycle > 0.34) {
-        const r = 34 + Math.sin(now * 10) * 7;
-        ctx.strokeStyle = "#ef4444";
-        ctx.lineWidth = 5;
-        ctx.fillStyle = "rgba(239,68,68,0.22)";
-        ctx.beginPath();
-        ctx.arc(500, midY, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#fecaca";
-        ctx.font = "900 18px system-ui";
-        ctx.fillText("BLOCK", 500, midY + 6);
-      }
-
-      // Bottom Scene Progress Bar
-      ctx.fillStyle = "rgba(2,6,23,0.84)";
-      ctx.fillRect(36, H - 104, W - 72, 68);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "700 20px system-ui, Cairo, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText((isAr() ? ep.arTitle : ep.enTitle), W / 2, H - 62);
-
-      const bar = document.getElementById("acv-bar-" + ep.id);
-      if (bar) bar.style.width = (((sceneIdx + prog) / ep.scenes.length) * 100).toFixed(1) + "%";
-      const tm = document.getElementById("acv-time-" + ep.id);
-      if (tm) tm.textContent = (sceneIdx + 1) + "/" + ep.scenes.length + " • " + fmt(audio.currentTime);
-
-      if (activeEpId === ep.id) rafId = requestAnimationFrame(() => drawFrame(ep));
-    }
-
-    function playScene(ep, idx) {
-      sceneIdx = ((idx % ep.scenes.length) + ep.scenes.length) % ep.scenes.length;
-      const sc = ep.scenes[sceneIdx];
-      const useEn = (epLangMap[ep.id] || (isAr() ? "ar" : "en")) === "en";
-      const subEl = document.getElementById("acv-sub-" + ep.id);
-      if (subEl) subEl.textContent = useEn ? sc.en : sc.ar;
-      const alBtn = document.getElementById("acv-al-" + ep.id);
-      if (alBtn) {
-        alBtn.innerHTML = "&#128266; " + (useEn ? "EN" : "AR");
-        alBtn.style.borderColor = useEn ? "#00e5ff" : "#fbbf24";
-        alBtn.style.color = useEn ? "#00e5ff" : "#fbbf24";
-      }
-      audio.src = useEn ? sc.a.replace(".mp3", "_en.mp3") : sc.a;
-      audio.playbackRate = SPEEDS[speedIdx];
-      audio.play().catch(() => {});
-      const pbtn = document.getElementById("acv-play-" + ep.id);
-      if (pbtn) pbtn.innerHTML = "&#10074;&#10074; " + (isAr() ? "إيقاف" : "Pause");
-    }
-
-    function startEpisode(epId) {
-      const ep = EP_VIDEOS.find((x) => x.id === epId);
-      if (!ep) return;
-      if (activeEpId === epId) {
-        if (audio.paused) { audio.play().catch(() => {}); } else { audio.pause(); }
-        const pbtn = document.getElementById("acv-play-" + epId);
-        if (pbtn) pbtn.innerHTML = audio.paused ? ("&#9654; " + (isAr() ? "تشغيل" : "Play")) : ("&#10074;&#10074; " + (isAr() ? "إيقاف" : "Pause"));
-        return;
-      }
-      stopCurrent();
-      activeEpId = epId;
-      const card = grid.querySelector(`.acv-card[data-ep="${epId}"]`);
-      if (card) card.classList.add("active-play");
-      const th = document.getElementById("acv-thumb-" + epId);
-      const cv = document.getElementById("acv-cvs-" + epId);
-      if (th) th.style.display = "none";
-      if (cv) cv.style.display = "block";
-      playScene(ep, 0);
-      drawFrame(ep);
-    }
-
-    audio.addEventListener("ended", () => {
-      if (!activeEpId) return;
-      const ep = EP_VIDEOS.find((x) => x.id === activeEpId);
-      if (!ep) return;
-      if (sceneIdx + 1 < ep.scenes.length) {
-        playScene(ep, sceneIdx + 1);
-      } else {
-        const pbtn = document.getElementById("acv-play-" + ep.id);
-        if (pbtn) pbtn.innerHTML = "&#8635; " + (isAr() ? "إعادة" : "Replay");
-      }
-    });
-
-    function renderGrid() {
-      const ar = isAr();
-      stopCurrent();
-      grid.innerHTML = EP_VIDEOS.map((ep) => `
-        <article class="acv-card" data-ep="${ep.id}">
-          <div class="acv-fs-wrap" id="acv-fs-${ep.id}">
-            <div class="acv-stage" data-start="${ep.id}">
-              <div id="acv-thumb-${ep.id}" style="width:100%;height:100%;position:relative">
-                ${thumbSvg(ep, ar)}
-                <span class="acv-tag">${ar ? ep.arTag : ep.enTag}</span>
-                <div class="acv-play-orb">&#9654;</div>
-                <span class="acv-dur">${ar ? "6 مشاهد • صوت وصورة" : "6 Scenes • Visual"}</span>
-              </div>
-              <canvas id="acv-cvs-${ep.id}" width="1280" height="720" style="display:none"></canvas>
-            </div>
-            <div class="acv-sub" id="acv-sub-${ep.id}"></div>
-            <div class="acv-controls">
-              <div class="acv-seek" data-seek="${ep.id}"><div class="acv-seek-fill" id="acv-bar-${ep.id}"></div></div>
-              <div class="acv-ctrl-row">
-                <div style="display:flex;gap:5px;flex-wrap:wrap">
-                  <button class="acv-btn acv-btn-gold" type="button" data-toggle="${ep.id}" id="acv-play-${ep.id}">&#10074;&#10074; ${ar ? "إيقاف" : "Pause"}</button>
-                  <button class="acv-btn" type="button" data-prev="${ep.id}">&#9664;</button>
-                  <button class="acv-btn" type="button" data-next="${ep.id}">&#9654;</button>
-                  <button class="acv-btn" type="button" data-speed="${ep.id}" id="acv-spd-${ep.id}">1.0x</button>
-                  <button class="acv-btn" type="button" data-alang="${ep.id}" id="acv-al-${ep.id}">&#128266; ${ar ? "AR" : "EN"}</button>
-                </div>
-                <div style="display:flex;gap:6px;align-items:center">
-                  <span id="acv-time-${ep.id}" style="font-family:monospace;font-size:.72rem;color:#94a3b8">1/6 • 0:00</span>
-                  <button class="acv-btn" type="button" data-fs="${ep.id}">&#9974; ${ar ? "تكبير" : "Full"}</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="acv-body">
-            <h3>${ar ? ep.arTitle : ep.enTitle}</h3>
-            <p>${ar ? ep.arDesc : ep.enDesc}</p>
-            <div class="acv-foot">
-              <span style="font-size:.74rem;color:${ep.accent};font-weight:800">${ar ? "تشغيل مباشر داخل البطاقة" : "Inline Visual Player"}</span>
-              <button class="acv-btn acv-btn-gold" type="button" data-start="${ep.id}">&#9654; ${ar ? "تشغيل الفيديو" : "Watch Now"}</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
-    }
-
-    grid.addEventListener("click", (e) => {
-      const startEl = e.target.closest("[data-start]");
-      if (startEl) { startEpisode(startEl.getAttribute("data-start")); return; }
-      const tog = e.target.closest("[data-toggle]");
-      if (tog) {
-        const id = tog.getAttribute("data-toggle");
-        const ep = EP_VIDEOS.find((x) => x.id === id);
-        if (!ep) return;
-        if (activeEpId !== id) { startEpisode(id); return; }
-        if (audio.ended) { playScene(ep, 0); return; }
-        if (audio.paused) { audio.play().catch(() => {}); tog.innerHTML = "&#10074;&#10074; " + (isAr() ? "إيقاف" : "Pause"); } else { audio.pause(); tog.innerHTML = "&#9654; " + (isAr() ? "تشغيل" : "Play"); }
-        return;
-      }
-      const prev = e.target.closest("[data-prev]");
-      if (prev) { const ep = EP_VIDEOS.find((x) => x.id === prev.getAttribute("data-prev")); if (ep && activeEpId === ep.id) playScene(ep, sceneIdx - 1); return; }
-      const next = e.target.closest("[data-next]");
-      if (next) { const ep = EP_VIDEOS.find((x) => x.id === next.getAttribute("data-next")); if (ep && activeEpId === ep.id) playScene(ep, sceneIdx + 1); return; }
-      const spd = e.target.closest("[data-speed]");
-      if (spd) {
-        speedIdx = (speedIdx + 1) % SPEEDS.length;
-        audio.playbackRate = SPEEDS[speedIdx];
-        spd.textContent = SPEEDS[speedIdx].toFixed(2).replace(/\.00$/, ".0") + "x";
-        return;
-      }
-      const al = e.target.closest("[data-alang]");
-      if (al) {
-        const id = al.getAttribute("data-alang");
-        const ep = EP_VIDEOS.find((x) => x.id === id);
-        if (!ep) return;
-        const cur = epLangMap[id] || (isAr() ? "ar" : "en");
-        epLangMap[id] = cur === "ar" ? "en" : "ar";
-        if (activeEpId === id) playScene(ep, sceneIdx);
-        return;
-      }
-      const fs = e.target.closest("[data-fs]");
-      if (fs) {
-        const wrap = document.getElementById("acv-fs-" + fs.getAttribute("data-fs"));
-        if (!wrap) return;
-        if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => {});
-        return;
-      }
-      const seek = e.target.closest("[data-seek]");
-      if (seek) {
-        const id = seek.getAttribute("data-seek");
-        const ep = EP_VIDEOS.find((x) => x.id === id);
-        if (!ep || activeEpId !== id) return;
-        const rect = seek.getBoundingClientRect();
-        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-        const targetScene = Math.min(ep.scenes.length - 1, Math.floor(ratio * ep.scenes.length));
-        playScene(ep, targetScene);
-      }
-    });
-
-    const langBtn = document.getElementById("acLangBtn");
-    if (langBtn) langBtn.addEventListener("click", () => setTimeout(renderGrid, 60));
-
-    renderGrid();
-  })();
-  </script>
-</body></html>`);
+      w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:'Segoe UI',Tahoma,sans-serif;color:#0f172a;padding:32px;line-height:1.8;max-width:820px;margin:auto}h2{border-right:4px solid #d97706;padding-right:10px}pre{direction:ltr;text-align:left;background:#f1f5f9;border:1px solid #cbd5e1;padding:12px;border-radius:8px}@media print{.np{display:none}}</style></head><body><button class="np" onclick="window.print()" style="background:#0284c7;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;margin-bottom:14px">حفظ كـ PDF</button>${inner}<script>setTimeout(()=>window.print(),300)<\/script></body></html>`);
       w.document.close();
     }
     document.getElementById("siyajStudyBtn")?.addEventListener("click", () => { renderGuide(curGuide); studyModal.classList.add("open"); });
@@ -3633,6 +3210,11 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
   </script>
   <script id="siyaj-ac-inline-videos">
   (function () {
+    if (window.location.hash && /^#room[1-6]$/.test(window.location.hash)) {
+      const targetTab = document.querySelector('[data-room="' + window.location.hash.slice(1) + '"]');
+      if (targetTab) targetTab.click();
+    }
+
     const grid = document.getElementById("academyInlineVideoGrid");
     if (!grid) return;
 
@@ -3758,13 +3340,11 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle grid
       ctx.strokeStyle = "rgba(148,163,184,0.07)";
       ctx.lineWidth = 1;
       for (let x = 0; x < W; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = 0; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-      // Header HUD
       ctx.fillStyle = "rgba(2,6,23,0.78)";
       ctx.fillRect(36, 26, W - 72, 66);
       ctx.strokeStyle = ep.accent;
@@ -3776,14 +3356,12 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       ctx.textAlign = "left";
       ctx.fillText((isAr() ? ep.arTag : ep.enTag) + "  •  SCENE " + (sceneIdx + 1) + " / " + ep.scenes.length, 60, 67);
 
-      // Equalizer bars
       for (let i = 0; i < 10; i++) {
         const bh = audio.paused ? 8 : (10 + Math.abs(Math.sin(now * 8 + i * 0.7)) * 28);
         ctx.fillStyle = i % 2 === 0 ? ep.accent : "#fbbf24";
         ctx.fillRect(W - 190 + i * 13, 59 - bh / 2, 7, bh);
       }
 
-      // Wire line
       const midY = 365;
       ctx.save();
       ctx.setLineDash([14, 10]);
@@ -3820,7 +3398,6 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       drawNode(500, 235, 280, 260, "#fbbf24", sc.mid, sc.r1, sc.r2);
       drawNode(W - 310, 265, 250, 200, sc.act === "bypass" ? "#fbbf24" : "#10b981", sc.dst, sc.st, "TARGET");
 
-      // Animated Packet
       const cycle = (now * 0.45) % 1;
       let px = 310 + cycle * (W - 620);
       if (sc.act === "drop" && px > 485) px = 485 - Math.sin(now * 16) * 8;
@@ -3833,7 +3410,6 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       ctx.textAlign = "center";
       ctx.fillText(sc.pkt, px, midY + 7);
 
-      // Drop burst ring
       if (sc.act === "drop" && cycle > 0.34) {
         const r = 34 + Math.sin(now * 10) * 7;
         ctx.strokeStyle = "#ef4444";
@@ -3848,7 +3424,6 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
         ctx.fillText("BLOCK", 500, midY + 6);
       }
 
-      // Bottom Scene Progress Bar
       ctx.fillStyle = "rgba(2,6,23,0.84)";
       ctx.fillRect(36, H - 104, W - 72, 68);
       ctx.fillStyle = "#cbd5e1";

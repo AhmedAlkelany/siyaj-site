@@ -1,8 +1,8 @@
 {
     "appName": "Siyaj Cybersecurity Suite",
     "packageName": "com.siyaj.security",
-    "versionName": "2.3.3",
-    "versionCode": 13,
+    "versionName": "2.3.4",
+    "versionCode": 14,
     "minSupportedCode": 1,
     "releaseDate": "2026-12-15",
     "sizeMb": "71.51 MB",

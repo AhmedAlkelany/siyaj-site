@@ -221,7 +221,7 @@ function renderVersionUI() {
   $("dlMeta").textContent = `${v.minAndroid || "Android 8.0+"} | ${v.sizeMb || "83.53 MB"} | Build ${v.versionCode || 6}`;
   $("drawerVerVal").textContent = `v${v.versionName}`;
   if (v.sha256) $("shaBox").textContent = v.sha256;
-  const playTarget = v.playUrl || v.downloadUrl || "https://play.google.com/store/apps/details?id=com.siyaj.security";
+  const playTarget = v.playUrl || v.downloadUrl || "https://play.google.com/apps/testing/com.siyaj.security";
   const groupTarget = v.groupPlayUrl || "https://groups.google.com/g/siyaj-testers";
   if ($("dlApkBtn")) $("dlApkBtn").href = playTarget;
   if ($("heroDownloadBtn")) $("heroDownloadBtn").href = "#download";

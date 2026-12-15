@@ -8,9 +8,9 @@
     "sizeMb": "71.51 MB",
     "minAndroid": "Android 8.0+",
     "sha256": "0161126d8de6a62c5611a7dc71218a5f3af35bf0718cc2f272a6a4130c97c58a",
-    "downloadUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
-    "releaseUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
-    "playUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
+    "downloadUrl": "https://play.google.com/apps/testing/com.siyaj.security",
+    "releaseUrl": "https://play.google.com/apps/testing/com.siyaj.security",
+    "playUrl": "https://play.google.com/apps/testing/com.siyaj.security",
     "groupPlayUrl": "https://groups.google.com/g/siyaj-testers",
     "changelogEn": [
         "Official Android release available on Google Play (Closed Testing)",

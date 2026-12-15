@@ -15,12 +15,12 @@
                       },
                       {
                           "source":  "/app",
-                          "destination":  "https://play.google.com/store/apps/details?id=com.siyaj.security",
+                          "destination":  "https://play.google.com/apps/testing/com.siyaj.security",
                           "permanent":  false
                       },
                       {
                           "source":  "/download",
-                          "destination":  "https://play.google.com/store/apps/details?id=com.siyaj.security",
+                          "destination":  "https://play.google.com/apps/testing/com.siyaj.security",
                           "permanent":  false
                       }
                   ],

@@ -248,6 +248,12 @@
     @media(max-width:760px){.kali-desktop{grid-template-columns:64px 1fr;}.kali-fm-grid{grid-template-columns:1fr;}}
   </style>
   <style id="siyaj-ac-inline-css">
+    #arena,#room6,.room-tabs,#siyajLmsCatalog,#academyInlineVideoGrid{scroll-margin-top:86px;}
+    .nav-links a.active{color:#00e5ff!important;position:relative;text-shadow:0 0 14px rgba(0,229,255,.45);}
+    .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,#00e5ff,#fbbf24);}
+    @media(min-width:960px){
+      .arena-bar{display:grid!important;grid-template-columns:minmax(290px,1.5fr) minmax(190px,.85fr) minmax(245px,295px)!important;gap:20px!important;align-items:center!important;}
+    }
     .acv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;margin-top:16px;}
     .acv-card{background:linear-gradient(165deg,#091428,#050a16);border:1px solid rgba(0,229,255,.26);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;}
     .acv-card:hover{transform:translateY(-3px);border-color:rgba(0,229,255,.55);}
@@ -256,10 +262,10 @@
     .acv-fs-wrap:fullscreen{padding:16px;justify-content:center;}
     .acv-stage{position:relative;aspect-ratio:16/9;background:#02050c;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;}
     .acv-stage svg,.acv-stage canvas{width:100%;height:100%;display:block;}
-    .acv-play-orb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:rgba(0,229,255,.92);color:#04101a;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;box-shadow:0 0 28px rgba(0,229,255,.55);transition:transform .2s ease,background .2s ease;pointer-events:none;}
+    .acv-play-orb{position:absolute;top:63%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(0,229,255,.92);color:#04101a;display:flex;align-items:center;justify-content:center;font-size:1.35rem;font-weight:900;box-shadow:0 0 26px rgba(0,229,255,.55);transition:transform .2s ease,background .2s ease;pointer-events:none;}
     .acv-card:hover .acv-play-orb{transform:translate(-50%,-50%) scale(1.1);background:#fbbf24;}
-    .acv-tag{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(2,6,23,.86);border:1px solid rgba(0,229,255,.45);color:#00e5ff;pointer-events:none;}
-    .acv-dur{position:absolute;bottom:10px;left:10px;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(2,6,23,.86);color:#fbbf24;border:1px solid rgba(251,191,36,.35);pointer-events:none;}
+    .acv-tag{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(2,6,23,.88);border:1px solid rgba(0,229,255,.45);color:#00e5ff;pointer-events:none;}
+    .acv-dur{position:absolute;bottom:10px;left:10px;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(2,6,23,.88);color:#fbbf24;border:1px solid rgba(251,191,36,.35);pointer-events:none;}
     .acv-sub{display:none;padding:10px 14px;background:rgba(2,6,23,.92);border-bottom:1px solid rgba(255,255,255,.08);color:#f8fafc;font-size:.83rem;line-height:1.6;min-height:54px;}
     .acv-card.active-play .acv-sub{display:block;}
     .acv-controls{display:none;padding:10px 12px;background:#040915;border-bottom:1px solid rgba(255,255,255,.07);flex-direction:column;gap:8px;}
@@ -285,7 +291,7 @@
       </a>
       <nav class="nav-links">
         <a href="/" data-ac="navHome">الرئيسية</a>
-        <a href="#arena" class="active" data-ac="navArena">المعامل الحية (Live Labs)</a>
+        <a href="#arena" id="navArenaBtn" class="active" data-ac="navArena">المعامل الحية (Live Labs)</a>
         <a href="#room6" id="navCoursesBtn" data-ac="navCourses">&#127891; الكورسات (Courses)</a>
         <a href="portal.html" data-ac="navPortal">بوابة الويب</a>
         <a href="/#contact" data-ac="navContact">تواصل معنا</a>
@@ -3210,11 +3216,102 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
   </script>
   <script id="siyaj-ac-inline-videos">
   (function () {
-    if (window.location.hash && /^#room[1-6]$/.test(window.location.hash)) {
-      const targetTab = document.querySelector('[data-room="' + window.location.hash.slice(1) + '"]');
-      if (targetTab) targetTab.click();
+    function isAr() { return (document.documentElement.lang || "ar").toLowerCase().startsWith("ar"); }
+
+    // =========================================================================
+    // 1. UNIFIED NAVIGATION & ACTIVE-STATE CONTROLLER (LIVE LABS <-> COURSES)
+    // =========================================================================
+    const oldArena = document.getElementById("navArenaBtn") || document.querySelector('.nav-links a[href="#arena"]');
+    const oldCourses = document.getElementById("navCoursesBtn");
+    const navArena = oldArena ? oldArena.cloneNode(true) : null;
+    const navCourses = oldCourses ? oldCourses.cloneNode(true) : null;
+    if (oldArena && navArena) oldArena.replaceWith(navArena);
+    if (oldCourses && navCourses) oldCourses.replaceWith(navCourses);
+
+    let lastLabRoom = "room1";
+
+    function syncNavLabels() {
+      if (navCourses) {
+        navCourses.innerHTML = isAr() ? "&#127891; الكورسات (Courses)" : "&#127891; Courses";
+      }
     }
 
+    function syncNavHighlight(roomId) {
+      const isCourses = roomId === "room6";
+      if (!isCourses && /^room[1-5]$/.test(roomId)) lastLabRoom = roomId;
+      if (navArena) navArena.classList.toggle("active", !isCourses);
+      if (navCourses) navCourses.classList.toggle("active", isCourses);
+    }
+
+    function activateRoom(roomId, shouldScroll, updateHash) {
+      const tab = document.querySelector('.room-tab[data-room="' + roomId + '"]');
+      if (!tab) return;
+      document.querySelectorAll(".room-tab").forEach((x) => x.classList.remove("active"));
+      document.querySelectorAll(".room-panel").forEach((x) => x.classList.remove("active"));
+      tab.classList.add("active");
+      const panel = document.getElementById(roomId);
+      if (panel) panel.classList.add("active");
+      syncNavHighlight(roomId);
+      if (updateHash) {
+        const nextHash = roomId === "room6" ? "#room6" : "#arena";
+        if (window.location.hash !== nextHash) {
+          history.replaceState(null, "", nextHash);
+        }
+      }
+      if (shouldScroll) {
+        const target = roomId === "room6"
+          ? (document.getElementById("room6") || document.getElementById("siyajLmsCatalog"))
+          : (document.querySelector(".room-tabs") || document.getElementById("arena"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    document.querySelectorAll(".room-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const rid = tab.getAttribute("data-room") || "room1";
+        syncNavHighlight(rid);
+        const nextHash = rid === "room6" ? "#room6" : "#arena";
+        if (window.location.hash !== nextHash) history.replaceState(null, "", nextHash);
+      });
+    });
+
+    if (navCourses) {
+      navCourses.addEventListener("click", (e) => {
+        e.preventDefault();
+        activateRoom("room6", true, true);
+      });
+    }
+
+    if (navArena) {
+      navArena.addEventListener("click", (e) => {
+        e.preventDefault();
+        const activePanel = document.querySelector(".room-panel.active");
+        const targetRoom = (activePanel && activePanel.id === "room6") ? lastLabRoom : (activePanel ? activePanel.id : "room1");
+        activateRoom(targetRoom, true, true);
+      });
+    }
+
+    function applyHashRoute(shouldScroll) {
+      const h = (window.location.hash || "").toLowerCase();
+      if (h === "#room6" || h === "#courses") {
+        activateRoom("room6", shouldScroll, false);
+      } else if (/^#room[1-5]$/.test(h)) {
+        activateRoom(h.slice(1), shouldScroll, false);
+      } else if (h === "#arena") {
+        activateRoom(lastLabRoom, shouldScroll, false);
+      } else {
+        const cur = document.querySelector(".room-panel.active");
+        syncNavHighlight(cur ? cur.id : "room1");
+      }
+    }
+
+    window.addEventListener("hashchange", () => applyHashRoute(true));
+    syncNavLabels();
+    applyHashRoute(window.location.hash === "#room6" || window.location.hash === "#courses");
+
+    // =========================================================================
+    // 2. INLINE VISUAL VIDEO CARDS PLAYER (6 SCENES PER EPISODE)
+    // =========================================================================
     const grid = document.getElementById("academyInlineVideoGrid");
     if (!grid) return;
 
@@ -3222,7 +3319,7 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       {
         id: "acv1", accent: "#00e5ff",
         arTag: "الحلقة 01 • الشبكات والـ WAF", enTag: "EP 01 • FIREWALLS & WAF",
-        arTitle: "كيف يحمي الجدار الناري والـ WAF الشبكة من الهجمات؟",
+        arTitle: "كيف يحمي الجدار الناري والـ WAF الشبكة؟",
         enTitle: "How Firewalls & WAF Protect Networks",
         arDesc: "شرح مرئي تفاعلي من 6 مشاهد: Packet Filter و Stateful وصد حقن SQL عبر طبقة L7 WAF.",
         enDesc: "6-scene visual breakdown: Packet Filter, Stateful Inspection, and Layer 7 WAF SQLi blocking.",
@@ -3238,7 +3335,7 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       {
         id: "acv2", accent: "#10b981",
         arTag: "الحلقة 02 • لينكس و SSH", enTag: "EP 02 • LINUX & SSH",
-        arTitle: "تأمين خوادم Linux وصد هجمات SSH Brute-Force",
+        arTitle: "تأمين خوادم Linux وصد هجمات SSH",
         enTitle: "Linux Server & SSH Hardening",
         arDesc: "شرح مرئي من 6 مشاهد: إغلاق دخول root، مفاتيح Ed25519، الحظر التلقائي Fail2ban وجدار UFW.",
         enDesc: "6-scene visual guide: disabling root password login, Ed25519 keys, Fail2ban, and UFW.",
@@ -3254,7 +3351,7 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       {
         id: "acv3", accent: "#a855f7",
         arTag: "الحلقة 03 • تحليل SOC و Splunk", enTag: "EP 03 • SOC & SPLUNK SPL",
-        arTitle: "تحقيق الحوادث السيبرانية وكتابة استعلامات Splunk SPL",
+        arTitle: "تحقيق الحوادث واستعلامات Splunk SPL",
         enTitle: "SOC Incident Triage & Splunk SPL",
         arDesc: "شرح مرئي من 6 مشاهد: جمع السجلات، رصد الهجمات باستعلامات SPL، الربط الزمني وتوثيق الحادث.",
         enDesc: "6-scene SOC workflow: log ingestion, SPL detection queries, correlation, and incident response.",
@@ -3270,7 +3367,7 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       {
         id: "acv4", accent: "#fbbf24",
         arTag: "الحلقة 04 • ثغرات OWASP و JWT", enTag: "EP 04 • OWASP SQLi & JWT",
-        arTitle: "اختبار اختراق الويب: ثغرات SQLi و IDOR وتزوير JWT",
+        arTitle: "اختبار اختراق الويب: SQLi و IDOR و JWT",
         enTitle: "OWASP Web Pentest: SQLi, IDOR & JWT",
         arDesc: "شرح مرئي من 6 مشاهد: كيف تُستغل ثغرات حقن SQL وتزوير رموز JWT وكيف نغلقها برمجياً.",
         enDesc: "6-scene OWASP lab: exploiting SQLi & weak JWTs, then fixing them with parameterized queries.",
@@ -3290,21 +3387,20 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
     let activeEpId = null, sceneIdx = 0, speedIdx = 0, rafId = null;
     const epLangMap = {};
 
-    function isAr() { return (document.documentElement.lang || "ar").toLowerCase().startsWith("ar"); }
     function fmt(s) { if (!isFinite(s) || s < 0) return "0:00"; return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
 
     function thumbSvg(ep, ar) {
-      const lbl = (ar ? ep.arTitle : ep.enTitle).slice(0, 34);
+      const lbl = (ar ? ep.arTitle : ep.enTitle);
       return `<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
         <defs><linearGradient id="g_${ep.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d1b36"/><stop offset="100%" stop-color="#030712"/></linearGradient></defs>
         <rect width="480" height="270" fill="url(#g_${ep.id})"/>
-        <circle cx="90" cy="60" r="85" fill="${ep.accent}" fill-opacity="0.14"/>
-        <rect x="34" y="30" width="412" height="210" rx="18" fill="#060f22" stroke="${ep.accent}" stroke-opacity="0.55" stroke-width="1.5"/>
-        <rect x="56" y="52" width="128" height="10" rx="5" fill="${ep.accent}" fill-opacity="0.7"/>
-        <rect x="56" y="78" width="368" height="86" rx="12" fill="rgba(255,255,255,0.035)" stroke="rgba(255,255,255,0.09)"/>
-        <text x="240" y="126" text-anchor="middle" fill="#f8fafc" font-size="14.5" font-weight="800" font-family="Cairo, system-ui">${lbl}</text>
-        <rect x="56" y="186" width="368" height="8" rx="4" fill="rgba(255,255,255,0.08)"/>
-        <rect x="56" y="186" width="210" height="8" rx="4" fill="${ep.accent}"/>
+        <circle cx="95" cy="185" r="95" fill="${ep.accent}" fill-opacity="0.13"/>
+        <rect x="26" y="24" width="428" height="222" rx="18" fill="#060f22" stroke="${ep.accent}" stroke-opacity="0.5" stroke-width="1.5"/>
+        <rect x="44" y="48" width="392" height="58" rx="12" fill="rgba(255,255,255,0.045)" stroke="rgba(255,255,255,0.1)"/>
+        <text x="240" y="83" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="800" font-family="Cairo, system-ui">${lbl}</text>
+        <line x1="76" y1="170" x2="404" y2="170" stroke="rgba(148,163,184,0.22)" stroke-width="3" stroke-dasharray="7 6"/>
+        <rect x="44" y="218" width="392" height="7" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <rect x="44" y="218" width="185" height="7" rx="4" fill="${ep.accent}"/>
       </svg>`;
     }
 
@@ -3590,7 +3686,7 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
     });
 
     const langBtn = document.getElementById("acLangBtn");
-    if (langBtn) langBtn.addEventListener("click", () => setTimeout(renderGrid, 60));
+    if (langBtn) langBtn.addEventListener("click", () => setTimeout(() => { syncNavLabels(); renderGrid(); }, 60));
 
     renderGrid();
   })();

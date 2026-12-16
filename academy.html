@@ -281,6 +281,26 @@
     .acv-body p{margin:0;font-size:.82rem;color:#94a3b8;line-height:1.55;}
     .acv-foot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
   </style>
+  <style id="siyaj-killchain-css">
+    .kc-banner{margin:14px 0 18px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(15,23,42,.88));border:1px solid rgba(56,189,248,.28)}
+    .kc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .kc-head-title{font-size:.9rem;font-weight:800;color:#e2e8f0;display:flex;align-items:center;gap:8px}
+    .kc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+    .kc-step{text-align:start;padding:8px 10px;border-radius:11px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;cursor:pointer;transition:.18s ease;font-family:inherit}
+    .kc-step:hover,.kc-step.active{border-color:#00e5ff;background:rgba(0,229,255,.12);color:#fff;transform:translateY(-1px)}
+    .kc-step-num{display:block;font-size:.66rem;font-weight:800;color:#38bdf8;letter-spacing:.04em}
+    .kc-step-name{display:block;font-size:.76rem;font-weight:800;margin-top:2px}
+    .kc-detail{margin-top:10px;padding:11px 13px;border-radius:12px;background:rgba(2,6,23,.72);border:1px solid rgba(56,189,248,.22);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;line-height:1.65;color:#cbd5e1}
+    .kc-detail strong{color:#38bdf8}
+    .kc-detail .kc-break{color:#34d399;font-weight:700}
+    .kc-room-tag{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:800;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);color:#7dd3fc}
+    .kc-room-tag.kc-red{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+    .kc-room-tag.kc-gold{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde68a}
+    .sqli-def-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.3);font-size:.8rem;line-height:1.65;color:#cbd5e1}
+    .sqli-def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:8px}
+    .sqli-def-item{padding:8px 10px;border-radius:9px;background:rgba(2,6,23,.65);border:1px solid rgba(16,185,129,.22)}
+    .sqli-def-item b{display:block;color:#34d399;font-size:.77rem;margin-bottom:2px}
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -328,34 +348,65 @@
     </section>
 
     <!-- 6 Interactive Rooms Selector -->
+        <div id="killChainMap" class="kc-banner" aria-label="Cyber Kill Chain Interactive Defense Map">
+      <div class="kc-head">
+        <div class="kc-head-title">
+          <span class="track-badge">LOCKHEED MARTIN METHODOLOGY • CYBER KILL CHAIN®</span>
+          <span>خريطة المراحل السبع لكسر الهجوم (Break the Chain &amp; OSINT Defense)</span>
+        </div>
+        <span style="font-size:.74rem;color:#94a3b8">اضغط على أي مرحلة لعرض خطة الدفاع والمعمل المرتبط بها</span>
+      </div>
+      <div class="kc-steps" id="kcSteps">
+        <button type="button" class="kc-step active" data-kc="0"><span class="kc-step-num">STAGE 01</span><span class="kc-step-name">Reconnaissance</span></button>
+        <button type="button" class="kc-step" data-kc="1"><span class="kc-step-num">STAGE 02</span><span class="kc-step-name">Weaponization</span></button>
+        <button type="button" class="kc-step" data-kc="2"><span class="kc-step-num">STAGE 03</span><span class="kc-step-name">Delivery</span></button>
+        <button type="button" class="kc-step" data-kc="3"><span class="kc-step-num">STAGE 04</span><span class="kc-step-name">Exploitation</span></button>
+        <button type="button" class="kc-step" data-kc="4"><span class="kc-step-num">STAGE 05</span><span class="kc-step-name">Installation</span></button>
+        <button type="button" class="kc-step" data-kc="5"><span class="kc-step-num">STAGE 06</span><span class="kc-step-name">Command &amp; Control</span></button>
+        <button type="button" class="kc-step" data-kc="6"><span class="kc-step-num">STAGE 07</span><span class="kc-step-name">Actions on Obj.</span></button>
+      </div>
+      <div class="kc-detail" id="kcDetail">
+        <div id="kcDetailText">
+          <strong>01 • الاستطلاع (Reconnaissance &amp; OSINT):</strong> يجمع المهاجم بيانات المنافذ والنطاقات والهوية الرقمية عبر أدوات OSINT مثل Shodan وMaltego وSpiderFoot.<br>
+          <span class="kc-break">كسر السلسلة (Break the Chain):</span> قلل سطح الهجوم المكشوف، أغلق المنافذ غير الضرورية، وراجع أصولك دورياً بـ Shodan InternetDB.
+        </div>
+        <button type="button" id="kcJumpBtn" class="btn btn-primary" style="padding:7px 14px;font-size:.76rem;white-space:nowrap" data-target-room="room5">افتح المعمل المرتبط ←</button>
+      </div>
+    </div>
     <div class="room-tabs" role="tablist">
       <button class="room-tab active" data-room="room1" type="button">
         <div class="rt-top"><span class="track-badge">01 • SPLUNK SIEM</span><span class="pill-ok" id="r1Stat">0/4</span></div>
+      <span class="kc-room-tag">Kill Chain 06–07 • C2 &amp; Exfiltration</span>
         <strong data-ac="r1Title">تحقيق هجوم حي عبر Splunk SPL</strong>
         <span class="rt-sub" data-ac="r1Sub">سجلات Auth وWindows وDNS وProxy لكشف المهاجم وC2</span>
       </button>
       <button class="room-tab" data-room="room2" type="button">
         <div class="rt-top"><span class="track-badge">02 • DFIR TERMINAL</span><span class="pill-ok" id="r2Stat">0/3</span></div>
+      <span class="kc-room-tag">Kill Chain 05 • Installation &amp; DFIR</span>
         <strong data-ac="r2Title">طرفية التحقيق الرقمي وفحص الملفات</strong>
         <span class="rt-sub" data-ac="r2Sub">أوامر file وsha256sum وstrings وbase64 على أدلة فعلية</span>
       </button>
       <button class="room-tab" data-room="room3" type="button">
         <div class="rt-top"><span class="track-badge">03 • EMAIL & DMARC</span><span class="pill-ok" id="r3Stat">0/3</span></div>
+      <span class="kc-room-tag">Kill Chain 03 • Delivery Defense</span>
         <strong data-ac="r3Title">تحليل ترويسات التصيد وSPF/DMARC</strong>
         <span class="rt-sub" data-ac="r3Sub">كشف الانتحال البنكي وتحديد سياسة DNS الصحيحة</span>
       </button>
       <button class="room-tab" data-room="room4" type="button">
         <div class="rt-top"><span class="track-badge badge-red">04 • OWASP PENTEST</span><span class="pill-ok" id="r4Stat">0/4</span></div>
+      <span class="kc-room-tag kc-red">Kill Chain 04 • Web Exploitation</span>
         <strong data-ac="r4Title">معمل اختراق الويب (SQLi / IDOR / JWT)</strong>
         <span class="rt-sub" data-ac="r4Sub">استغلال ثغرات ويب حقيقية + أداة Repeater لتعديل الطلبات</span>
       </button>
       <button class="room-tab" data-room="room5" type="button">
         <div class="rt-top"><span class="track-badge badge-red">05 • LIVE ATTACKBOX</span><span class="pill-ok" id="r5Stat">0/4</span></div>
+      <span class="kc-room-tag kc-red">Kill Chain 01–07 • Full Chain &amp; Recon</span>
         <strong data-ac="r5Title">صندوق الهجوم (Nmap / Gobuster / SSH)</strong>
         <span class="rt-sub" data-ac="r5Sub">اختراق سيرفر هدف 10.10.99.50 حتى صلاحيات Root + لينكس حي</span>
       </button>
       <button class="room-tab" data-room="room6" type="button">
         <div class="rt-top"><span class="track-badge badge-gold">06 • VIDEO COURSES</span><span class="pill-ok">LIVE</span></div>
+      <span class="kc-room-tag kc-gold">Defense Playbooks &amp; PDF</span>
         <strong data-ac="r6Title">الكورسات المرئية والمحاكي المتحرك</strong>
         <span class="rt-sub" data-ac="r6Sub">محاكي الفايروول المتحرك + مسارات فيديوهات الكورس الاحترافية</span>
       </button>
@@ -487,6 +538,15 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
                 <button class="cmd-chip" id="sqliPreset2" type="button">Payload: ' OR '1'='1' --</button>
               </div>
               <div id="sqliOut" class="http-box">HTTP/1.1 — Ready. Send a login request to inspect the live SQL query & server response.</div>
+<div class="sqli-def-box">
+  <strong style="color:#34d399">قائمة الإغلاق الرباعية لثغرة SQL Injection (Blue Team Checklist):</strong>
+  <div class="sqli-def-grid">
+    <div class="sqli-def-item"><b>1) Parameterized Queries</b>فصل بنية SQL عن المدخلات عبر <code>prepare().bind()</code> (المستخدم في سياج D1).</div>
+    <div class="sqli-def-item"><b>2) Safe ORM Usage</b>الاعتماد على ORM موثوق (مثل Prisma) وتجنب الاستعلامات النصية الخام.</div>
+    <div class="sqli-def-item"><b>3) Least Privilege</b>منح حساب قاعدة البيانات أقل صلاحيات ممكنة بدون <code>DROP</code> أو <code>ADMIN</code>.</div>
+    <div class="sqli-def-item"><b>4) Layer-7 WAF + Review</b>حظر أنماط الحقن عبر WAF مع مراجعة أمنية مستمرة للكود قبل النشر.</div>
+  </div>
+</div>
             </div>
 
             <!-- IDOR Pane -->
@@ -2431,7 +2491,9 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
         <button class="chip" data-st="1" type="button">02 • Linux &amp; SSH</button>
         <button class="chip" data-st="2" type="button">03 • SOC &amp; Splunk SPL</button>
         <button class="chip" data-st="3" type="button">04 • OWASP Top 10</button>
-      </div>
+      
+      <button class="chip" data-st="4" type="button">05 • Kill Chain &amp; OSINT</button>
+    </div>
       <div id="studyBody" class="study-content"></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px">
         <button id="studyPdfBtn" class="btn btn-gold" type="button">&#128196; تحميل هذه الملزمة كـ PDF</button>
@@ -3007,8 +3069,9 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       { title: "01 — هندسة Firewalls و WAF", html: `<h4>1. المقارنة المعمارية بين أجيال الجدران النارية</h4><p><strong>Packet Filter (L3/L4):</strong> يفحص IP و Port فقط.<br><strong>Stateful Firewall:</strong> يتتبع State Table ويرفض ACK المزيف.<br><strong>WAF (Layer 7):</strong> يفحص HTTP Payload ويحظر SQLi و XSS.</p><h4>2. أوامر UFW العملية</h4><pre>sudo ufw default deny incoming\nsudo ufw allow 443/tcp\nsudo ufw allow from 41.44.12.90 to any port 2222 proto tcp\nsudo ufw enable &amp;&amp; sudo ufw status numbered</pre>` },
       { title: "02 — تأمين Linux و SSH Hardening", html: `<h4>1. الإعدادات القياسية لملف /etc/ssh/sshd_config</h4><pre>Port 2222\nPermitRootLogin no\nPasswordAuthentication no\nPubkeyAuthentication yes\nMaxAuthTries 3</pre><h4>2. تفعيل Fail2Ban و auditd</h4><pre>sudo apt install -y fail2ban auditd\nsudo systemctl enable --now fail2ban auditd</pre>` },
       { title: "03 — عمليات SOC Tier 1 و Splunk SPL", html: `<h4>1. أهم Windows Security Event IDs</h4><p><strong>4625:</strong> دخول فاشل · <strong>4624:</strong> دخول ناجح · <strong>4688:</strong> Process Creation.</p><h4>2. استعلامات Splunk SPL الجاهزة</h4><pre>index=auth action=failure | stats count by src_ip, user | where count &gt; 5\nindex=windows EventCode=4688 CommandLine="*-enc*" | table _time, host, user, CommandLine</pre>` },
-      { title: "04 — اختبار اختراق OWASP Top 10", html: `<h4>1. إغلاق SQL Injection بـ Prepared Statements</h4><pre>const stmt = db.prepare("SELECT * FROM users WHERE user = ?").bind(user);</pre><h4>2. إغلاق IDOR و JWT alg:none</h4><pre>SELECT * FROM invoices WHERE id = ? AND owner_uid = ?;\njwt.verify(token, pubKey, { algorithms: ["RS256"] });</pre>` }
-    ];
+      { title: "04 — اختبار اختراق OWASP Top 10", html: `<h4>1. إغلاق SQL Injection بـ Prepared Statements</h4><pre>const stmt = db.prepare("SELECT * FROM users WHERE user = ?").bind(user);</pre><h4>2. إغلاق IDOR و JWT alg:none</h4><pre>SELECT * FROM invoices WHERE id = ? AND owner_uid = ?;\njwt.verify(token, pubKey, { algorithms: ["RS256"] });</pre><h4>3. قائمة التحصين الرباعية ضد SQL Injection</h4><ul><li><strong>1. Parameterized Queries:</strong> استخدام <code>prepare().bind()</code> دائماً لفصل الكود عن البيانات.</li><li><strong>2. Safe ORM:</strong> استخدام ORM حديث يمنع دمج النصوص العشوائي في الاستعلامات.</li><li><strong>3. Least Privilege:</strong> تشغيل تطبيق الويب بحساب قاعدة بيانات بصلاحيات محدودة فقط.</li><li><strong>4. WAF &amp; Code Review:</strong> تفعيل Layer-7 WAF (مثل Cloudflare WAF) مع فحص دوري للكود.</li></ul>` },
+  { title: "05 — منهجية Cyber Kill Chain® ودفاعات OSINT", html: `<h4>1. المراحل السبع وكيف يكسر محلل SOC السلسلة (Break the Chain)</h4><ul><li><strong>1) Reconnaissance (الاستطلاع):</strong> جمع المعلومات المفتوحة (OSINT) عبر أدوات مثل Shodan وMaltego وSpiderFoot. <em>الدفاع:</em> تقليل البصمة الرقمية ومراقبة المنافذ المكشوفة.</li><li><strong>2) Weaponization (التسليح):</strong> دمج ثغرة داخل ملف PDF أو APK. <em>الدفاع:</em> فحص Magic Bytes والـ SHA-256 قبل التشغيل.</li><li><strong>3) Delivery (التوصيل):</strong> إرسال رابط تصيّد عبر البريد أو SMS/WhatsApp. <em>الدفاع:</em> تفعيل DMARC وفحص الروابط في Safe View Sandbox.</li><li><strong>4) Exploitation (الاستغلال):</strong> تنفيذ ثغرة مثل SQLi أو IDOR أو JWT. <em>الدفاع:</em> Prepared Statements + تحديثات مستمرة + WAF.</li><li><strong>5) Installation (التثبيت):</strong> زرع برمجية خبيثة أو Stalkerware للثبات (Persistence). <em>الدفاع:</em> مراجعة الصلاحيات والخدمات المخفية وفحص DFIR.</li><li><strong>6) Command &amp; Control (C2):</strong> تواصل الجهاز المصاب مع سيرفر المهاجم. <em>الدفاع:</em> حظر نطاقات C2 بـ DNS المشفر ورصد Beaconing في SIEM.</li><li><strong>7) Actions on Objectives (تنفيذ الهدف):</strong> سرقة البيانات أو التشفير. <em>الدفاع:</em> العزل الفوري (Containment) وتدوير كلمات المرور والجلسات.</li></ul><h4>2. التقييم السياقي للخطورة (Contextual Risk — Cyber COBRA)</h4><p>لا تعتمد على وجود كلمة حساسة وحدها لتصنيف الإنذار؛ قيّم السياق الكامل: هوية المرسل، وجود رابط خارجي، ونمط الطلب الفعلي لتقليل الإنذارات الكاذبة (False Positives).</p>` }
+];
     let curGuide = 0;
     const studyModal = document.getElementById("siyajStudyModal");
     function renderGuide(i) {
@@ -3019,7 +3082,27 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
     function exportPdf(title, inner) {
       const w = window.open("", "_blank", "width=920,height=760");
       if (!w) { alert("يرجى السماح بالنوافذ المنبثقة لحفظ ملف PDF."); return; }
-      w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:'Segoe UI',Tahoma,sans-serif;color:#0f172a;padding:32px;line-height:1.8;max-width:820px;margin:auto}h2{border-right:4px solid #d97706;padding-right:10px}pre{direction:ltr;text-align:left;background:#f1f5f9;border:1px solid #cbd5e1;padding:12px;border-radius:8px}@media print{.np{display:none}}</style></head><body><button class="np" onclick="window.print()" style="background:#0284c7;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;margin-bottom:14px">حفظ كـ PDF</button>${inner}<script>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:'Segoe UI',Tahoma,sans-serif;color:#0f172a;padding:32px;line-height:1.8;max-width:820px;margin:auto}h2{border-right:4px solid #d97706;padding-right:10px}pre{direction:ltr;text-align:left;background:#f1f5f9;border:1px solid #cbd5e1;padding:12px;border-radius:8px}@media print{.np{display:none}}</style>  <style id="siyaj-killchain-css">
+    .kc-banner{margin:14px 0 18px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(15,23,42,.88));border:1px solid rgba(56,189,248,.28)}
+    .kc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .kc-head-title{font-size:.9rem;font-weight:800;color:#e2e8f0;display:flex;align-items:center;gap:8px}
+    .kc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px}
+    .kc-step{text-align:start;padding:8px 10px;border-radius:11px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.2);color:#cbd5e1;cursor:pointer;transition:.18s ease;font-family:inherit}
+    .kc-step:hover,.kc-step.active{border-color:#00e5ff;background:rgba(0,229,255,.12);color:#fff;transform:translateY(-1px)}
+    .kc-step-num{display:block;font-size:.66rem;font-weight:800;color:#38bdf8;letter-spacing:.04em}
+    .kc-step-name{display:block;font-size:.76rem;font-weight:800;margin-top:2px}
+    .kc-detail{margin-top:10px;padding:11px 13px;border-radius:12px;background:rgba(2,6,23,.72);border:1px solid rgba(56,189,248,.22);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:.8rem;line-height:1.65;color:#cbd5e1}
+    .kc-detail strong{color:#38bdf8}
+    .kc-detail .kc-break{color:#34d399;font-weight:700}
+    .kc-room-tag{display:inline-flex;align-items:center;gap:4px;margin-top:5px;padding:2px 8px;border-radius:999px;font-size:.66rem;font-weight:800;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);color:#7dd3fc}
+    .kc-room-tag.kc-red{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35);color:#fca5a5}
+    .kc-room-tag.kc-gold{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.35);color:#fde68a}
+    .sqli-def-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.3);font-size:.8rem;line-height:1.65;color:#cbd5e1}
+    .sqli-def-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-top:8px}
+    .sqli-def-item{padding:8px 10px;border-radius:9px;background:rgba(2,6,23,.65);border:1px solid rgba(16,185,129,.22)}
+    .sqli-def-item b{display:block;color:#34d399;font-size:.77rem;margin-bottom:2px}
+  </style>
+</head><body><button class="np" onclick="window.print()" style="background:#0284c7;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;margin-bottom:14px">حفظ كـ PDF</button>${inner}<script>setTimeout(()=>window.print(),300)<\/script></body></html>`);
       w.document.close();
     }
     document.getElementById("siyajStudyBtn")?.addEventListener("click", () => { renderGuide(curGuide); studyModal.classList.add("open"); });
@@ -3691,5 +3774,74 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
     renderGrid();
   })();
   </script>
+<script id="siyaj-killchain-js">
+(function () {
+  var STAGES = [
+    {
+      room: "room5",
+      btn: "افتح معمل الاستطلاع والـ AttackBox ←",
+      html: '<strong>01 • الاستطلاع (Reconnaissance &amp; OSINT):</strong> يجمع المهاجم بيانات المنافذ والنطاقات والهوية الرقمية عبر أدوات OSINT مثل Shodan وMaltego وSpiderFoot.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> قلل سطح الهجوم المكشوف، أغلق المنافذ غير الضرورية، وراجع أصولك دورياً عبر Shodan InternetDB.'
+    },
+    {
+      room: "room2",
+      btn: "افتح معمل التحقيق الرقمي DFIR ←",
+      html: '<strong>02 • التسليح (Weaponization):</strong> يجهّز المهاجم ملفاً ملغّماً (APK / PDF / Macro) يجمع بين الثغرة والحمولة الخبيثة.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> افحص Magic Bytes والـ SHA-256 عبر VirusTotal وFile Defender قبل تشغيل أي ملف مجهول.'
+    },
+    {
+      room: "room3",
+      btn: "افتح معمل Email &amp; DMARC ←",
+      html: '<strong>03 • التوصيل (Delivery):</strong> إرسال رابط تصيّد أو رسالة هندسة اجتماعية عبر الإيميل أو SMS أو WhatsApp.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> فعّل SPF/DKIM/DMARC وافحص أي رابط داخل غرفة العزل السحابية Safe View قبل فتحه.'
+    },
+    {
+      room: "room4",
+      btn: "افتح معمل OWASP Pentest ←",
+      html: '<strong>04 • الاستغلال (Exploitation):</strong> استغلال ثغرات التطبيق مثل SQL Injection أو IDOR أو تزوير JWT للوصول غير المصرح به.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> طبّق Prepared Statements، أقل الصلاحيات، وحماية Layer-7 WAF مع مراجعة الكود.'
+    },
+    {
+      room: "room2",
+      btn: "افتح معمل DFIR Terminal ←",
+      html: '<strong>05 • التثبيت (Installation &amp; Persistence):</strong> تثبيت باب خلفي أو تطبيق تجسس مخفي لضمان بقاء المهاجم حتى بعد إعادة التشغيل.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> راجع عمليات النظام وCron jobs وصلاحيات Accessibility وDevice Admin لعزل البرمجية فوراً.'
+    },
+    {
+      room: "room1",
+      btn: "افتح معمل Splunk SIEM ←",
+      html: '<strong>06 • التحكم والسيطرة (Command &amp; Control — C2):</strong> اتصال دوري (Beaconing) بين الجهاز المصاب وسيرفر المهاجم لتلقي الأوامر.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> ارصد الاتصالات المتكررة في سجلات Splunk SIEM واحظر نطاقات C2 عبر Encrypted DNS / WireGuard VPN.'
+    },
+    {
+      room: "room1",
+      btn: "افتح معمل تحقيقات SOC ←",
+      html: '<strong>07 • تنفيذ الهدف (Actions on Objectives):</strong> سرقة البيانات الحساسة (Exfiltration) أو التشفير أو الابتزاز.<br><span class="kc-break">كسر السلسلة (Break the Chain):</span> اعزل الجهاز فوراً، أبطل جلسات الدخول، غيّر كلمات المرور وفعّل المصادقة الثنائية 2FA.'
+    }
+  ];
+
+  var stepsWrap = document.getElementById("kcSteps");
+  var detailEl  = document.getElementById("kcDetailText");
+  var jumpBtn   = document.getElementById("kcJumpBtn");
+  if (!stepsWrap || !detailEl || !jumpBtn) return;
+
+  stepsWrap.addEventListener("click", function (ev) {
+    var btn = ev.target.closest(".kc-step");
+    if (!btn) return;
+    var idx = parseInt(btn.getAttribute("data-kc"), 10);
+    var st = STAGES[idx];
+    if (!st) return;
+    stepsWrap.querySelectorAll(".kc-step").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    detailEl.innerHTML = st.html;
+    jumpBtn.textContent = st.btn;
+    jumpBtn.setAttribute("data-target-room", st.room);
+  });
+
+  jumpBtn.addEventListener("click", function () {
+    var target = jumpBtn.getAttribute("data-target-room");
+    var tab = document.querySelector('.room-tab[data-room="' + target + '"]');
+    if (tab) {
+      tab.click();
+      var panel = document.getElementById(target);
+      if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+})();
+</script>
 </body>
 </html>

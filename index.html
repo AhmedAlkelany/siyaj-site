@@ -89,7 +89,7 @@
         "name": "Siyaj Cybersecurity Suite — سياج",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Android 8.0+, Web",
-        "softwareVersion": "2.3.4",
+        "softwareVersion": "2.4.0",
         "url": "https://www.siyaj.cloud/",
         "downloadUrl": "https://play.google.com/apps/testing/com.siyaj.security",
         "image": "https://www.siyaj.cloud/assets/og-cover.png",
@@ -163,6 +163,17 @@
     .sv-fs-wrap:fullscreen .sv-stage-box canvas{object-fit:contain;}
     .sv-fs-wrap:fullscreen .sv-inline-sub{font-size:1rem;padding:10px 18px;}
   </style>
+  <style id="siyaj-usecases-css">
+    .uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:18px}
+    .uc-card{padding:18px;border-radius:18px;background:linear-gradient(145deg,rgba(15,23,42,.88),rgba(6,11,25,.92));border:1px solid rgba(56,189,248,.22);transition:transform .2s ease,border-color .2s ease}
+    .uc-card:hover{transform:translateY(-2px);border-color:rgba(0,229,255,.55)}
+    .uc-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.03em;margin-bottom:10px;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.35);color:#67e8f9}
+    .uc-badge.gold{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4);color:#fde68a}
+    .uc-badge.red{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.38);color:#fca5a5}
+    .uc-badge.green{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.38);color:#6ee7b7}
+    .uc-card h3{font-size:1rem;font-weight:800;margin:0 0 6px;color:#f8fafc}
+    .uc-card p{font-size:.84rem;line-height:1.65;color:#94a3b8;margin:0}
+  </style>
 </head>
 <body>
   <header class="navbar">
@@ -200,11 +211,11 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="badge-live"><span class="dot"></span><span id="liveVerBadge">v2.3.4 - Active Protection</span></div>
+          <div class="badge-live"><span class="dot"></span><span id="liveVerBadge">v2.4.0 - Active Protection</span></div>
           <h1><span data-i18n="heroTitle1">Unified SOC & Cross-Platform</span> <span class="grad-text" data-i18n="heroTitle2">Cybersecurity Suite</span></h1>
           <p data-i18n="heroDesc">Real-Time File Defender, Universal Browser Guard, Hybrid WireGuard VPN & DNS Firewall, Cloud Safe View Sandbox with urlscan.io, Global Caller ID, and Siyaj AI across Android, Web, and upcoming Desktop platforms.</p>
           <div class="platform-pills">
-            <span class="plat-pill active">Android v2.3</span>
+            <span class="plat-pill active">Android v2.4</span>
             <span class="plat-pill active">Web Portal</span>
             <span class="plat-pill" style="border-color:rgba(16,185,129,.55);color:#34d399">Google Play (Official)</span>
             <span class="plat-pill" style="border-color:rgba(251,191,36,.5);color:#fbbf24">Desktop Win/Linux/Mac (Soon)</span>
@@ -222,7 +233,7 @@
             <span class="s-bi" data-ar="ثم اضغط على زر Google Play واختر Become a tester." data-en="first, then open Google Play and tap Become a tester.">ثم اضغط على زر Google Play واختر Become a tester.</span>
           </div>
           <div class="hero-stats">
-            <div class="stat-box"><div class="stat-val">6+</div><div class="stat-lbl" data-i18n="stat1">Active Security Shields</div></div>
+            <div class="stat-box"><div class="stat-val">9+</div><div class="stat-lbl" data-i18n="stat1">Active Security Shields</div></div>
             <div class="stat-box"><div class="stat-val" id="heroSizeVal">84.54 MB</div><div class="stat-lbl" data-i18n="stat2">Signed Release Build</div></div>
             <div class="stat-box"><div class="stat-val">24/7</div><div class="stat-lbl" data-i18n="stat3">Real-Time Defense</div></div>
           </div>
@@ -280,6 +291,45 @@
       </div>
     </section>
 
+        <section id="use-cases" class="section">
+      <div class="container">
+        <div class="sec-kicker s-bi" data-ar="الاستخدامات اليومية ومميزات v2.4.0 الجديدة" data-en="DAILY USE CASES & NEW v2.4.0 PRO SHIELDS">الاستخدامات اليومية ومميزات v2.4.0 الجديدة</div>
+        <h2 class="s-bi" data-ar="متى وكيف يحميك سياج في حياتك اليومية؟" data-en="When & How Siyaj Protects You Every Day">متى وكيف يحميك سياج في حياتك اليومية؟</h2>
+        <p class="s-bi" style="color:var(--muted);max-width:760px" data-ar="من فحص الروابط والملفات قبل فتحها، إلى كشف تطبيقات التجسس الخفية وشبكات الواي فاي الوهمية، وحتى تشفير مستنداتك بالبصمة — كل أداة مصممة لسيناريو حقيقي." data-en="From detonating suspicious links before clicking, to catching hidden stalkerware and rogue Wi-Fi networks, to encrypting sensitive IDs locally with biometrics.">من فحص الروابط والملفات قبل فتحها، إلى كشف تطبيقات التجسس الخفية وشبكات الواي فاي الوهمية، وحتى تشفير مستنداتك بالبصمة — كل أداة مصممة لسيناريو حقيقي.</p>
+        <div class="uc-grid">
+          <article class="uc-card">
+            <span class="uc-badge red">v2.4.0 • ANTI-STALKERWARE</span>
+            <h3 class="s-bi" data-ar="كشف تطبيقات التجسس الخفية" data-en="Detect Hidden Stalkerware">كشف تطبيقات التجسس الخفية</h3>
+            <p class="s-bi" data-ar="يفحص التطبيقات المثبّتة من خارج المتجر والتطبيقات المخفية بدون أيقونة التي تستغل صلاحيات Accessibility أو Device Admin أو SMS والميكروفون، مع زر إزالة فوري." data-en="Audits sideloaded and launcherless hidden apps abusing Accessibility, Device Admin, SMS, or Microphone privileges with 1-tap uninstall.">يفحص التطبيقات المثبّتة من خارج المتجر والتطبيقات المخفية بدون أيقونة التي تستغل صلاحيات Accessibility أو Device Admin أو SMS والميكروفون، مع زر إزالة فوري.</p>
+          </article>
+          <article class="uc-card">
+            <span class="uc-badge gold">v2.4.0 • WI-FI MITM RADAR</span>
+            <h3 class="s-bi" data-ar="أمان شبكات الكافيهات والفنادق" data-en="Public Wi-Fi & MITM Protection">أمان شبكات الكافيهات والفنادق</h3>
+            <p class="s-bi" data-ar="يرصد شبكات Evil Twin الوهمية، شهادات Root CA المضافة للتنصت على HTTPS، واختطاف DNS قبل إدخال بياناتك البنكية أو كلمات مرورك." data-en="Detects Evil Twin access points, rogue user-installed Root CAs, live SSL/TLS tampering, and DNS hijacking on public Wi-Fi.">يرصد شبكات Evil Twin الوهمية، شهادات Root CA المضافة للتنصت على HTTPS، واختطاف DNS قبل إدخال بياناتك البنكية أو كلمات مرورك.</p>
+          </article>
+          <article class="uc-card">
+            <span class="uc-badge gold">v2.4.0 • AES-256 VAULT</span>
+            <h3 class="s-bi" data-ar="خزنة المستندات المشفّرة بالبصمة" data-en="Zero-Knowledge Biometric Vault">خزنة المستندات المشفّرة بالبصمة</h3>
+            <p class="s-bi" data-ar="احفظ صور البطاقة، جواز السفر، كلمات المرور، وأكواد استرداد 2FA بتشفير محلي AES-256-GCM داخل Android Keystore لا يغادر هاتفك مع منع تصوير الشاشة." data-en="Store IDs, passwords, and 2FA recovery codes using local AES-256-GCM via Android Hardware Keystore with screenshot blocking (FLAG_SECURE).">احفظ صور البطاقة، جواز السفر، كلمات المرور، وأكواد استرداد 2FA بتشفير محلي AES-256-GCM داخل Android Keystore لا يغادر هاتفك مع منع تصوير الشاشة.</p>
+          </article>
+          <article class="uc-card">
+            <span class="uc-badge">SAFE VIEW &amp; FILE DEFENDER</span>
+            <h3 class="s-bi" data-ar="فحص الروابط وملفات APK قبل الفتح" data-en="Inspect Links & APKs Before Opening">فحص الروابط وملفات APK قبل الفتح</h3>
+            <p class="s-bi" data-ar="افتح أي رابط مشبوه في غرفة عزل سحابية (urlscan.io + Shodan InternetDB + VirusTotal) وافحص التنزيلات بالـ Magic-Bytes تلقائياً في الخلفية." data-en="Detonate suspicious links in a cloud sandbox (urlscan.io + Shodan InternetDB + VirusTotal) and scan downloads via Magic-Bytes in real time.">افتح أي رابط مشبوه في غرفة عزل سحابية (urlscan.io + Shodan InternetDB + VirusTotal) وافحص التنزيلات بالـ Magic-Bytes تلقائياً في الخلفية.</p>
+          </article>
+          <article class="uc-card">
+            <span class="uc-badge green">PERSONAL SOC / SIEM</span>
+            <h3 class="s-bi" data-ar="مراقبة تنبيهات الاختراق والاحتيال المالي" data-en="Account Takeover & Scam Shield">مراقبة تنبيهات الاختراق والاحتيال المالي</h3>
+            <p class="s-bi" data-ar="يرصد محاولات الدخول غير المعتادة ورسائل الاحتيال، يصنّفها وفق Cyber Kill Chain مع خطوة كسر السلسلة، ويُخفي أرقام الكروت والـ OTP تلقائياً." data-en="Detects suspicious login alerts and financial scams, maps threats to the Cyber Kill Chain with Break-the-Chain steps, and auto-masks card/OTP data.">يرصد محاولات الدخول غير المعتادة ورسائل الاحتيال، يصنّفها وفق Cyber Kill Chain مع خطوة كسر السلسلة، ويُخفي أرقام الكروت والـ OTP تلقائياً.</p>
+          </article>
+          <article class="uc-card">
+            <span class="uc-badge">LIVE ACADEMY &amp; SIYAJ AI</span>
+            <h3 class="s-bi" data-ar="تعلّم الأمن السيبراني عملياً مجاناً" data-en="Hands-On SOC & Pentest Academy">تعلّم الأمن السيبراني عملياً مجاناً</h3>
+            <p class="s-bi" data-ar="6 غرف عملية حية في المتصفح (Splunk SIEM، طرفية DFIR، تحليل DMARC، ثغرات OWASP، وAttackBox) مع ملازم PDF وشهادة إنجاز معتمدة." data-en="6 live browser labs (Splunk SIEM, DFIR Terminal, DMARC, OWASP SQLi/IDOR/JWT, and AttackBox) plus PDF playbooks and certificates.">6 غرف عملية حية في المتصفح (Splunk SIEM، طرفية DFIR، تحليل DMARC، ثغرات OWASP، وAttackBox) مع ملازم PDF وشهادة إنجاز معتمدة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <section id="gallery" class="section">
       <div class="container">
         <div class="sec-head">
@@ -313,7 +363,7 @@
         <div class="verify-card">
           <div class="verify-main">
             <div class="sec-kicker" data-i18n="dlKicker">VERIFIED ANDROID RELEASE</div>
-            <h2 id="dlTitle">Siyaj v2.3.4 (Android)</h2>
+            <h2 id="dlTitle">Siyaj v2.4.0 (Android)</h2>
             <p style="color:var(--muted);margin:8px 0 14px" id="dlMeta">Android 8.0+ | 84.54 MB</p>
             <ul id="dlChangelog" style="padding-inline-start:18px;color:#cbd5e1;font-size:.9rem;margin-bottom:18px"></ul>
                         <div class="verify-actions" style="flex-direction:column;align-items:stretch;gap:14px">
@@ -457,7 +507,7 @@
     <div class="drawer-sec">
       <h4 data-i18n="drLegal">الخصوصية والإصدار</h4>
       <div class="drawer-card">
-        <div class="drawer-row"><span data-i18n="drVer">أحدث إصدار</span><strong id="drawerVerVal" style="color:var(--cyan)">v2.3.3</strong></div>
+        <div class="drawer-row"><span data-i18n="drVer">أحدث إصدار</span><strong id="drawerVerVal" style="color:var(--cyan)">v2.4.0</strong></div>
         <div class="drawer-row"><span data-i18n="footPrivacy">سياسة الخصوصية</span><a href="privacy.html" style="color:var(--cyan)" data-i18n="viewBtn">عرض</a></div>
       </div>
     </div>

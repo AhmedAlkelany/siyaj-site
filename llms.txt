@@ -3,7 +3,7 @@
 > Android Package ID: com.siyaj.security
 > Google Play (Closed Testing Opt-In): https://play.google.com/apps/testing/com.siyaj.security
 > Official Testers Group: https://groups.google.com/g/siyaj-testers
-> Latest Version: v2.3.4
+> Latest Version: v2.4.0
 > Category: Independent Public Cybersecurity Platform, Android Security App, WireGuard VPN, and Interactive SOC/Pentest Academy
 
 ## Identity & Disambiguation
@@ -18,6 +18,10 @@
   - Cloud Safe View Sandbox (urlscan.io & VirusTotal link detonation)
   - Siyaj AI Security Assistant (text, image, and file forensics)
   - Live Scam Call Shield, Email Breach Checker, Personal SIEM, and Device Privacy Audit
+  - Anti-Stalkerware & Hidden App Auditor (detects hidden apps, Accessibility/Device Admin abuse, 1-tap uninstall)
+  - Wi-Fi Evil Twin & MITM Radar (BSSID/Gateway fingerprinting, User Root CA, live TLS & DNS hijack checks)
+  - Zero-Knowledge Biometric Vault (local AES-256-GCM via Android Hardware Keystore + FLAG_SECURE)
+  - Personal SIEM with Cyber Kill Chain tagging, automatic PII masking (cards/OTP), and contextual risk scoring
 - **Siyaj Interactive Cyber Academy (Live Labs & Courses):** https://www.siyaj.cloud/academy.html
   - 6 live browser-based labs: Splunk SIEM SPL, DFIR Terminal, Phishing/DMARC Analysis, OWASP Web Pentest (SQLi/IDOR/JWT), Red Team AttackBox, and Animated Visual Courses with certificates.
 - **Siyaj Web Security Portal:** https://www.siyaj.cloud/portal.html

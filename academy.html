@@ -631,7 +631,17 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     <!-- ROOM 6: VIDEO COURSES & INTERACTIVE ANIMATION STUDIO -->
     <section id="room6" class="room-panel">
-      <div style="margin-bottom:14px"><span class="track-badge badge-gold">SIYAJ LMS ACADEMY • STRUCTURED COURSES WITH LESSON QUIZZES</span><h2 style="margin-top:6px;font-size:1.35rem">مسارات الكورسات المعتمدة (اختر كورس لفتح لوحة التعلم والاختبارات)</h2></div><div id="siyajLmsCatalog" class="lms-catalog"></div><div id="siyajCinemaBox" class="cinema-box" style="display:none">
+      <div style="margin-bottom:14px"><span class="track-badge badge-gold">SIYAJ LMS ACADEMY • STRUCTURED COURSES WITH LESSON QUIZZES</span><h2 style="margin-top:6px;font-size:1.35rem">مسارات الكورسات المعتمدة (اختر كورس لفتح لوحة التعلم والاختبارات)</h2></div><div id="siyajOwnerCmsBar" style="display:none;margin-bottom:14px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(0,229,255,.10));border:1px solid rgba(16,185,129,.45);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+  <div>
+    <strong style="color:#6ee7b7;font-size:.95rem;display:block">&#9881; لوحة تحكم المالك — إدارة كورسات الأكاديمية والمنصة (Live D1)</strong>
+    <span style="color:#cbd5e1;font-size:.78rem">أضف وعدّل وانشر الكورسات والدروس مباشرة في قاعدة البيانات، وتحكم في الوضع المجاني وأكواد الخصم وقاعدة الثقة.</span>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="openOwnerCmsCoursesBtn" class="btn btn-gold" type="button" style="padding:8px 14px;font-size:.82rem">+ إدارة وإضافة الكورسات</button>
+    <button id="openOwnerCmsCloudBtn" class="btn btn-ghost" type="button" style="padding:8px 14px;font-size:.82rem">الوضع المجاني والخصومات والثقة</button>
+  </div>
+</div>
+<div id="siyajLmsCatalog" class="lms-catalog"></div><div id="siyajCinemaBox" class="cinema-box" style="display:none">
         <div class="cinema-head">
           <div>
             <span class="track-badge badge-gold" id="cinBadge">EPISODE 01 • ANIMATED MOTION LESSON</span>
@@ -2045,6 +2055,8 @@ X-Forensic-Note: Enforcement policy needed on DNS _dmarc record: p=reject</div>
 
     onAuthStateChanged(auth, async (user) => {
       activeUser = user || null;
+      window.__siyajAcademyAuthUser = activeUser;
+      window.dispatchEvent(new CustomEvent("siyaj-academy-auth", { detail: { user: activeUser } }));
       if (!activeUser) {
         setBtnState("☁ تسجيل الدخول لمزامنة التقدم", "☁ Sign in to Cloud Sync", false);
         return;
@@ -3062,6 +3074,50 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
       document.querySelector('[data-room="room6"]')?.click();
       document.getElementById("siyajLmsCatalog")?.scrollIntoView({ behavior: "smooth" });
     });
+    const __BUILTIN_LMS_SNAPSHOT = LMS_COURSES.slice();
+    window.__siyajLmsBridge = {
+      mergeRemoteCourses(remoteList) {
+        if (!Array.isArray(remoteList)) return;
+        LMS_COURSES.length = 0;
+        __BUILTIN_LMS_SNAPSHOT.forEach((c) => LMS_COURSES.push(c));
+        remoteList.forEach((rc) => {
+          if (!rc || !rc.id || !rc.title) return;
+          const safeLessons = (Array.isArray(rc.lessons) && rc.lessons.length > 0 ? rc.lessons : [{
+            id: rc.id + "_l1",
+            title: "الدرس 01: مقدمة الكورس",
+            parts: [{ audio: "", head: rc.title, src: "المتدرب", mid: "أكاديمية سياج", dst: "إتقان عملي ✓", color: rc.accent || "#00e5ff", bullets: [rc.desc || "شرح عملي مباشر"], sub: rc.desc || rc.title }],
+            quiz: []
+          }]).map((ls, li) => {
+            const parts = (Array.isArray(ls.parts) && ls.parts.length > 0 ? ls.parts : [{
+              audio: "", head: ls.title || rc.title, src: "Input", mid: "Siyaj Lab", dst: "Verified ✓", color: rc.accent || "#00e5ff", bullets: [ls.title || rc.title], sub: ls.title || rc.title
+            }]).map((pt) => ({
+              audio: String(pt.audio || ""),
+              head: String(pt.head || ls.title || rc.title),
+              src: String(pt.src || "Client"),
+              mid: String(pt.mid || "Siyaj Defense"),
+              dst: String(pt.dst || "Protected ✓"),
+              color: String(pt.color || rc.accent || "#00e5ff"),
+              bullets: Array.isArray(pt.bullets) && pt.bullets.length ? pt.bullets.map(String) : [String(pt.sub || ls.title || rc.title)],
+              sub: String(pt.sub || ls.title || rc.title)
+            }));
+            const quiz = Array.isArray(ls.quiz) ? ls.quiz.filter((q) => q && q.q && Array.isArray(q.opts) && q.opts.length >= 2) : [];
+            return { id: String(ls.id || (rc.id + "_l" + (li + 1))), title: String(ls.title || ("الدرس " + (li + 1))), parts, quiz };
+          });
+          const normalized = {
+            id: String(rc.id),
+            badge: String(rc.badge || "كورس سياج • LIVE"),
+            accent: String(rc.accent || "#00e5ff"),
+            title: String(rc.title),
+            desc: String(rc.desc || ""),
+            lessons: safeLessons
+          };
+          const existingIdx = LMS_COURSES.findIndex((x) => x.id === normalized.id);
+          if (existingIdx >= 0) LMS_COURSES[existingIdx] = normalized;
+          else LMS_COURSES.push(normalized);
+        });
+        renderCatalog();
+      }
+    };
     renderCatalog();
 
     // B. STUDY GUIDES + PDF EXPORT
@@ -3843,5 +3899,453 @@ document.getElementById("lmsSpeedBtn")?.addEventListener("click", (e) => {
   });
 })();
 </script>
+  <style id="siyaj-owner-cms-css">
+    #siyajOwnerCmsModal{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+    #siyajOwnerCmsModal.open{display:flex}
+    .ocms-box{width:min(960px,100%);max-height:92vh;overflow:auto;background:#070d1b;border:1px solid rgba(0,229,255,.35);border-radius:22px;padding:20px;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+    .ocms-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px}
+    .ocms-tab{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#cbd5e1;cursor:pointer;font-weight:800;font-size:.82rem}
+    .ocms-tab.active{background:rgba(251,191,36,.18);border-color:#fbbf24;color:#fde68a}
+    .ocms-pane{display:none}.ocms-pane.active{display:block}
+    .ocms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    .ocms-input,.ocms-textarea,.ocms-select{width:100%;padding:9px 12px;border-radius:10px;background:#0b152a;border:1px solid rgba(148,163,184,.28);color:#f8fafc;font-family:inherit;font-size:.84rem;box-sizing:border-box}
+    .ocms-label{display:block;font-size:.76rem;color:#94a3b8;margin-bottom:4px;font-weight:700}
+    .ocms-card{background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:14px;margin-bottom:10px}
+    .ocms-msg{padding:10px 12px;border-radius:10px;margin:10px 0;font-size:.82rem;font-weight:700;display:none}
+    .ocms-msg.ok{display:block;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);color:#6ee7b7}
+    .ocms-msg.err{display:block;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);color:#fca5a5}
+  </style>
+  <div id="siyajOwnerCmsModal" role="dialog" aria-modal="true" aria-label="Siyaj Owner CMS">
+    <div class="ocms-box" dir="rtl">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <span class="track-badge badge-gold">SIYAJ OWNER CLOUD CMS • LIVE D1</span>
+          <h3 style="margin:6px 0 0;font-size:1.15rem">إدارة كورسات الأكاديمية والتحكم السحابي المباشر</h3>
+        </div>
+        <button id="ocmsCloseBtn" class="btn btn-ghost" type="button" style="padding:6px 12px">&times; إغلاق</button>
+      </div>
+      <div id="ocmsStatusMsg" class="ocms-msg"></div>
+      <div class="ocms-tabs">
+        <button class="ocms-tab active" type="button" data-ocms-tab="courses">&#127891; إدارة الكورسات</button>
+        <button class="ocms-tab" type="button" data-ocms-tab="free">&#128275; الوضع المجاني</button>
+        <button class="ocms-tab" type="button" data-ocms-tab="promos">&#127915; أكواد الخصم</button>
+        <button class="ocms-tab" type="button" data-ocms-tab="trust">&#128737; قاعدة الثقة</button>
+      </div>
+
+      <!-- TAB 1: ACADEMY COURSES CMS -->
+      <div class="ocms-pane active" id="ocmsPaneCourses">
+        <div class="ocms-card">
+          <strong style="color:#fde68a;display:block;margin-bottom:10px">إضافة أو تعديل كورس (يظهر فوراً في الأكاديمية)</strong>
+          <div class="ocms-grid">
+            <div><label class="ocms-label">معرّف الكورس (اتركه فارغاً للتوليد التلقائي)</label><input id="ocCourseId" class="ocms-input" placeholder="مثال: c_soc_pro" /></div>
+            <div><label class="ocms-label">الشارة (Badge)</label><input id="ocCourseBadge" class="ocms-input" value="كورس سياج • LIVE" /></div>
+            <div><label class="ocms-label">لون الكورس</label><input id="ocCourseAccent" class="ocms-input" type="color" value="#00e5ff" style="height:38px;padding:3px" /></div>
+            <div><label class="ocms-label">الترتيب</label><input id="ocCourseSort" class="ocms-input" type="number" value="10" /></div>
+          </div>
+          <div style="margin-top:10px"><label class="ocms-label">عنوان الكورس *</label><input id="ocCourseTitle" class="ocms-input" placeholder="مثال: تحليل حوادث SOC والرد السريع على الاختراق" /></div>
+          <div style="margin-top:10px"><label class="ocms-label">وصف الكورس *</label><textarea id="ocCourseDesc" class="ocms-textarea" rows="2" placeholder="وصف واضح لمحتوى الكورس وما سيتعلمه الطالب..."></textarea></div>
+          <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="font-size:.86rem;color:#67e8f9">دروس الكورس والاختبارات</strong>
+            <button id="ocAddLessonBtn" class="btn btn-ghost" type="button" style="padding:5px 12px;font-size:.78rem">+ إضافة درس جديد</button>
+          </div>
+          <div id="ocLessonsEditor" style="margin-top:8px"></div>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:6px;font-size:.82rem"><input id="ocCoursePub" type="checkbox" checked /> منشور فوراً للزوار</label>
+            <button id="ocSaveCourseBtn" class="btn btn-gold" type="button">حفظ ونشر الكورس الآن</button>
+            <button id="ocResetCourseBtn" class="btn btn-ghost" type="button">تفريغ النموذج</button>
+          </div>
+        </div>
+        <strong style="display:block;margin:12px 0 8px;color:#cbd5e1">الكورسات المحفوظة في قاعدة البيانات (D1)</strong>
+        <div id="ocCoursesList"></div>
+      </div>
+
+      <!-- TAB 2: GLOBAL FREE MODE -->
+      <div class="ocms-pane" id="ocmsPaneFree">
+        <div class="ocms-card">
+          <strong style="color:#6ee7b7;display:block;margin-bottom:8px">الوضع المجاني الشامل (Global Free Mode)</strong>
+          <p style="color:#94a3b8;font-size:.82rem;margin:0 0 12px">فتح جميع مميزات التطبيق مجاناً للجميع بدون ظهور خطط Pro/VIP، مع إمكانية تحديد تاريخ انتهاء تلقائي أو قفله يدوياً.</p>
+          <div class="ocms-grid">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:800"><input id="ocFreeEnabled" type="checkbox" style="width:18px;height:18px" /> تفعيل الوضع المجاني للجميع</label>
+            <div><label class="ocms-label">تاريخ الانتهاء التلقائي (اتركه فارغاً لوضع مفتوح بلا مدة)</label><input id="ocFreeUntil" class="ocms-input" type="date" /></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button id="ocSaveFreeBtn" class="btn btn-gold" type="button">حفظ وتطبيق فوراً</button>
+            <button id="ocFreeUnlimitedBtn" class="btn btn-ghost" type="button">فتح مفتوح بدون تاريخ</button>
+            <button id="ocFree7dBtn" class="btn btn-ghost" type="button">فتح 7 أيام</button>
+            <button id="ocFree30dBtn" class="btn btn-ghost" type="button">فتح 30 يوم</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PROMO CODES -->
+      <div class="ocms-pane" id="ocmsPanePromos">
+        <div class="ocms-card">
+          <strong style="color:#fde68a;display:block;margin-bottom:10px">إنشاء كود خصم جديد</strong>
+          <div class="ocms-grid">
+            <div><label class="ocms-label">الكود *</label><input id="ocPromoCode" class="ocms-input" placeholder="SIYAJ100" /></div>
+            <div><label class="ocms-label">نسبة الخصم % (1-100)</label><input id="ocPromoPct" class="ocms-input" type="number" value="100" min="1" max="100" /></div>
+            <div><label class="ocms-label">الباقة</label><select id="ocPromoPlan" class="ocms-select"><option value="vip">VIP</option><option value="pro">PRO</option></select></div>
+            <div><label class="ocms-label">مدة الاستفادة بالأيام (30 / 365 / 0=دائم)</label><input id="ocPromoDays" class="ocms-input" type="number" value="30" min="0" /></div>
+            <div><label class="ocms-label">تاريخ بداية الكود</label><input id="ocPromoFrom" class="ocms-input" type="date" /></div>
+            <div><label class="ocms-label">تاريخ انتهاء الكود</label><input id="ocPromoUntil" class="ocms-input" type="date" /></div>
+            <div><label class="ocms-label">أقصى عدد استخدامات (0=مفتوح)</label><input id="ocPromoMax" class="ocms-input" type="number" value="0" min="0" /></div>
+          </div>
+          <div style="margin-top:12px"><button id="ocSavePromoBtn" class="btn btn-gold" type="button">حفظ وتفعيل الكود</button></div>
+        </div>
+        <div id="ocPromosList"></div>
+      </div>
+
+      <!-- TAB 4: CLOUD TRUST DB -->
+      <div class="ocms-pane" id="ocmsPaneTrust">
+        <div class="ocms-card">
+          <strong style="color:#67e8f9;display:block;margin-bottom:10px">إدارة قاعدة الثقة / الحظر السحابية</strong>
+          <div class="ocms-grid">
+            <div><label class="ocms-label">النوع</label><select id="ocTrustType" class="ocms-select"><option value="trusted_domain">نطاق موثوق (Trusted Domain)</option><option value="trusted_package">تطبيق موثوق (Trusted Package)</option><option value="blocked_domain">نطاق محظور مؤكد (Blocked Domain)</option></select></div>
+            <div><label class="ocms-label">النطاق أو اسم الحزمة *</label><input id="ocTrustVal" class="ocms-input" placeholder="مثال: edita.com.eg أو com.example.app" /></div>
+            <div><label class="ocms-label">ملاحظة</label><input id="ocTrustNote" class="ocms-input" placeholder="شركة رسمية / متجر موثوق" /></div>
+          </div>
+          <div style="margin-top:12px"><button id="ocAddTrustBtn" class="btn btn-primary" type="button">إضافة ومزامنة لكل المستخدمين</button></div>
+        </div>
+        <div id="ocTrustList"></div>
+      </div>
+    </div>
+  </div>
+  <script id="siyaj-owner-cms-js">
+    (function () {
+      const API_BASE = "https://api.siyaj.cloud";
+      let ownerVerified = false;
+      let cachedCourses = [];
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function showMsg(text, isErr) {
+        const el = document.getElementById("ocmsStatusMsg");
+        if (!el) return;
+        el.textContent = text;
+        el.className = "ocms-msg " + (isErr ? "err" : "ok");
+      }
+
+      async function getToken() {
+        const u = window.__siyajAcademyAuthUser;
+        if (!u || typeof u.getIdToken !== "function") return null;
+        return await u.getIdToken();
+      }
+
+      async function apiCall(path, method, body) {
+        const tk = await getToken();
+        const headers = { Accept: "application/json" };
+        if (tk) headers.Authorization = "Bearer " + tk;
+        if (body !== undefined) headers["Content-Type"] = "application/json";
+        const res = await fetch(API_BASE + path, {
+          method: method || "GET",
+          headers,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+        });
+        return await res.json();
+      }
+
+      async function loadPublicCourses() {
+        try {
+          const res = await fetch(API_BASE + "/academy/courses", { cache: "no-store" });
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.courses) && window.__siyajLmsBridge) {
+            window.__siyajLmsBridge.mergeRemoteCourses(data.courses);
+          }
+        } catch (_) {}
+      }
+
+      async function checkOwnerUi() {
+        const bar = document.getElementById("siyajOwnerCmsBar");
+        if (!bar) return;
+        const tk = await getToken();
+        if (!tk) {
+          ownerVerified = false;
+          bar.style.display = "none";
+          return;
+        }
+        try {
+          const st = await apiCall("/owner/status", "GET");
+          ownerVerified = Boolean(st && st.isOwner === true);
+          bar.style.display = ownerVerified ? "flex" : "none";
+        } catch (_) {
+          ownerVerified = false;
+          bar.style.display = "none";
+        }
+      }
+
+      window.addEventListener("siyaj-academy-auth", () => { checkOwnerUi(); });
+
+      function addLessonRow(ls) {
+        const wrap = document.getElementById("ocLessonsEditor");
+        if (!wrap) return;
+        const idx = wrap.children.length + 1;
+        const p0 = (ls && Array.isArray(ls.parts) && ls.parts[0]) ? ls.parts[0] : {};
+        const q0 = (ls && Array.isArray(ls.quiz) && ls.quiz[0]) ? ls.quiz[0] : null;
+        const div = document.createElement("div");
+        div.className = "ocms-card oc-lesson-row";
+        div.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">' +
+          '<strong style="font-size:.82rem;color:#67e8f9">الدرس #' + idx + '</strong>' +
+          '<button type="button" class="btn btn-ghost oc-rm-lesson" style="padding:3px 9px;font-size:.74rem;color:#fca5a5">حذف الدرس</button>' +
+          '</div>' +
+          '<div class="ocms-grid">' +
+          '<div><label class="ocms-label">عنوان الدرس *</label><input class="ocms-input oc-l-title" value="' + esc(ls?.title || ("الدرس 0" + idx + ": ")) + '" /></div>' +
+          '<div><label class="ocms-label">رابط ملف صوتي MP3 (اختياري)</label><input class="ocms-input oc-l-audio" value="' + esc(p0.audio || "") + '" placeholder="assets/audio/... أو رابط مباشر" /></div>' +
+          '</div>' +
+          '<div style="margin-top:8px"><label class="ocms-label">الشرح المختصر للدرس *</label><textarea class="ocms-textarea oc-l-sub" rows="2">' + esc(p0.sub || "") + '</textarea></div>' +
+          '<div style="margin-top:8px"><label class="ocms-label">النقاط الرئيسية (سطر لكل نقطة — حتى 3 نقاط)</label><textarea class="ocms-textarea oc-l-bullets" rows="2">' + esc((p0.bullets || []).join("\n")) + '</textarea></div>' +
+          '<div class="ocms-grid" style="margin-top:8px">' +
+          '<div><label class="ocms-label">سؤال اختبار الدرس (اختياري)</label><input class="ocms-input oc-q-text" value="' + esc(q0?.q || "") + '" placeholder="سؤال مراجعة للدرس" /></div>' +
+          '<div><label class="ocms-label">الاختيارات مفصولة بـ | (مثال: صح|خطأ|كلاهما)</label><input class="ocms-input oc-q-opts" value="' + esc((q0?.opts || []).join("|")) + '" /></div>' +
+          '<div><label class="ocms-label">رقم الإجابة الصحيحة (0 للأول، 1 للثاني)</label><input class="ocms-input oc-q-ans" type="number" min="0" value="' + Number(q0?.ans || 0) + '" /></div>' +
+          '</div>';
+        div.querySelector(".oc-rm-lesson").addEventListener("click", () => div.remove());
+        wrap.appendChild(div);
+      }
+
+      function resetCourseForm() {
+        document.getElementById("ocCourseId").value = "";
+        document.getElementById("ocCourseBadge").value = "كورس سياج • LIVE";
+        document.getElementById("ocCourseAccent").value = "#00e5ff";
+        document.getElementById("ocCourseSort").value = "10";
+        document.getElementById("ocCourseTitle").value = "";
+        document.getElementById("ocCourseDesc").value = "";
+        document.getElementById("ocCoursePub").checked = true;
+        const wrap = document.getElementById("ocLessonsEditor");
+        wrap.innerHTML = "";
+        addLessonRow(null);
+      }
+
+      function collectLessons(courseId, accent) {
+        const rows = Array.from(document.querySelectorAll("#ocLessonsEditor .oc-lesson-row"));
+        return rows.map((row, idx) => {
+          const title = row.querySelector(".oc-l-title").value.trim() || ("الدرس " + (idx + 1));
+          const audio = row.querySelector(".oc-l-audio").value.trim();
+          const sub = row.querySelector(".oc-l-sub").value.trim() || title;
+          const bullets = row.querySelector(".oc-l-bullets").value.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 3);
+          const qText = row.querySelector(".oc-q-text").value.trim();
+          const qOpts = row.querySelector(".oc-q-opts").value.split("|").map((x) => x.trim()).filter(Boolean);
+          const qAns = Math.max(0, Number(row.querySelector(".oc-q-ans").value || 0));
+          const quiz = (qText && qOpts.length >= 2) ? [{ q: qText, opts: qOpts, ans: Math.min(qAns, qOpts.length - 1) }] : [];
+          return {
+            id: courseId + "_l" + (idx + 1),
+            title,
+            parts: [{ audio, head: title, src: "المتدرب", mid: "أكاديمية سياج", dst: "تطبيق عملي ✓", color: accent, bullets: bullets.length ? bullets : [sub], sub }],
+            quiz,
+          };
+        });
+      }
+
+      async function refreshOwnerData() {
+        if (!ownerVerified) return;
+        try {
+          const [cRes, fRes, pRes, tRes] = await Promise.all([
+            apiCall("/owner/academy/courses", "GET"),
+            apiCall("/owner/free-mode", "GET"),
+            apiCall("/owner/promos", "GET"),
+            apiCall("/owner/trust", "GET"),
+          ]);
+
+          cachedCourses = Array.isArray(cRes.courses) ? cRes.courses : [];
+          const cList = document.getElementById("ocCoursesList");
+          cList.innerHTML = cachedCourses.length === 0
+            ? '<div class="ocms-card" style="color:#94a3b8">لا توجد كورسات مضافة في قاعدة البيانات بعد. أضف أول كورس من النموذج بالأعلى.</div>'
+            : cachedCourses.map((c) =>
+              '<div class="ocms-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+              '<div><strong style="color:' + esc(c.accent) + '">' + esc(c.title) + '</strong>' +
+              '<div style="font-size:.76rem;color:#94a3b8">' + esc(c.id) + ' · ' + esc(c.badge) + ' · ' + (c.lessons?.length || 0) + ' دروس · ' + (c.published ? "منشور ✓" : "مخفي") + '</div></div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+              '<button type="button" class="btn btn-ghost oc-edit-c" data-id="' + esc(c.id) + '" style="padding:5px 10px;font-size:.76rem">تعديل</button>' +
+              '<button type="button" class="btn btn-ghost oc-pub-c" data-id="' + esc(c.id) + '" data-pub="' + (c.published ? "0" : "1") + '" style="padding:5px 10px;font-size:.76rem">' + (c.published ? "إخفاء" : "نشر") + '</button>' +
+              '<button type="button" class="btn btn-ghost oc-del-c" data-id="' + esc(c.id) + '" style="padding:5px 10px;font-size:.76rem;color:#fca5a5">حذف</button>' +
+              '</div></div>'
+            ).join("");
+
+          const pol = fRes.policy || {};
+          document.getElementById("ocFreeEnabled").checked = Boolean(pol.enabled);
+          document.getElementById("ocFreeUntil").value = pol.expiresAt > 0 ? new Date(pol.expiresAt).toISOString().slice(0, 10) : "";
+
+          const promos = Array.isArray(pRes.promos) ? pRes.promos : [];
+          document.getElementById("ocPromosList").innerHTML = promos.length === 0
+            ? '<div class="ocms-card" style="color:#94a3b8">لا توجد أكواد خصم حالياً.</div>'
+            : promos.map((pr) =>
+              '<div class="ocms-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+              '<div><strong style="color:#fde68a">' + esc(pr.code) + ' · ' + pr.discountPercent + '% ' + esc(pr.targetPlan).toUpperCase() + '</strong>' +
+              '<div style="font-size:.76rem;color:#94a3b8">المدة: ' + (pr.grantDays === 0 ? "دائم" : pr.grantDays + " يوم") + ' · استخدام: ' + pr.usedCount + '/' + (pr.maxUses === 0 ? "∞" : pr.maxUses) + ' · الحالة: ' + esc(pr.status) + '</div></div>' +
+              '<button type="button" class="btn btn-ghost oc-del-p" data-code="' + esc(pr.code) + '" style="padding:5px 10px;font-size:.76rem;color:#fca5a5">حذف</button>' +
+              '</div>'
+            ).join("");
+
+          const entries = Array.isArray(tRes.entries) ? tRes.entries : [];
+          document.getElementById("ocTrustList").innerHTML = entries.length === 0
+            ? '<div class="ocms-card" style="color:#94a3b8">لا توجد عناصر مضافة يدوياً في قاعدة الثقة السحابية بعد.</div>'
+            : entries.map((e) =>
+              '<div class="ocms-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
+              '<div><strong style="font-family:monospace">' + esc(e.value) + '</strong> <span style="font-size:.74rem;color:#67e8f9">(' + esc(e.entry_type) + ')</span>' +
+              (e.note ? '<div style="font-size:.75rem;color:#94a3b8">' + esc(e.note) + '</div>' : '') + '</div>' +
+              '<button type="button" class="btn btn-ghost oc-del-t" data-type="' + esc(e.entry_type) + '" data-val="' + esc(e.value) + '" style="padding:5px 10px;font-size:.76rem;color:#fca5a5">حذف</button>' +
+              '</div>'
+            ).join("");
+        } catch (err) {
+          showMsg("تعذّر تحميل بيانات السيرفر: " + err.message, true);
+        }
+      }
+
+      function openCmsModal(defaultTab) {
+        const modal = document.getElementById("siyajOwnerCmsModal");
+        if (!modal) return;
+        modal.classList.add("open");
+        switchTab(defaultTab || "courses");
+        if (document.getElementById("ocLessonsEditor").children.length === 0) addLessonRow(null);
+        refreshOwnerData();
+      }
+
+      function switchTab(name) {
+        document.querySelectorAll(".ocms-tab").forEach((b) => b.classList.toggle("active", b.dataset.ocmsTab === name));
+        const map = { courses: "ocmsPaneCourses", free: "ocmsPaneFree", promos: "ocmsPanePromos", trust: "ocmsPaneTrust" };
+        Object.keys(map).forEach((k) => {
+          const el = document.getElementById(map[k]);
+          if (el) el.classList.toggle("active", k === name);
+        });
+      }
+
+      document.getElementById("openOwnerCmsCoursesBtn")?.addEventListener("click", () => openCmsModal("courses"));
+      document.getElementById("openOwnerCmsCloudBtn")?.addEventListener("click", () => openCmsModal("free"));
+      document.getElementById("ocmsCloseBtn")?.addEventListener("click", () => document.getElementById("siyajOwnerCmsModal")?.classList.remove("open"));
+      document.querySelectorAll(".ocms-tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.ocmsTab)));
+      document.getElementById("ocAddLessonBtn")?.addEventListener("click", () => addLessonRow(null));
+      document.getElementById("ocResetCourseBtn")?.addEventListener("click", resetCourseForm);
+
+      document.getElementById("ocSaveCourseBtn")?.addEventListener("click", async () => {
+        const title = document.getElementById("ocCourseTitle").value.trim();
+        if (!title) { showMsg("اكتب عنوان الكورس أولاً.", true); return; }
+        const id = document.getElementById("ocCourseId").value.trim() || ("c_" + Date.now());
+        const accent = document.getElementById("ocCourseAccent").value || "#00e5ff";
+        const payload = {
+          action: "upsert",
+          id,
+          badge: document.getElementById("ocCourseBadge").value.trim() || "كورس سياج • LIVE",
+          accent,
+          sortOrder: Number(document.getElementById("ocCourseSort").value || 10),
+          title,
+          desc: document.getElementById("ocCourseDesc").value.trim(),
+          published: document.getElementById("ocCoursePub").checked,
+          lessons: collectLessons(id, accent),
+        };
+        const r = await apiCall("/owner/academy/courses", "POST", payload);
+        if (r && r.ok) {
+          showMsg("تم حفظ ونشر الكورس في قاعدة البيانات بنجاح!", false);
+          resetCourseForm();
+          await Promise.all([refreshOwnerData(), loadPublicCourses()]);
+        } else {
+          showMsg(r?.error || "فشل حفظ الكورس", true);
+        }
+      });
+
+      document.getElementById("ocCoursesList")?.addEventListener("click", async (e) => {
+        const editBtn = e.target.closest(".oc-edit-c");
+        if (editBtn) {
+          const c = cachedCourses.find((x) => x.id === editBtn.dataset.id);
+          if (!c) return;
+          document.getElementById("ocCourseId").value = c.id;
+          document.getElementById("ocCourseBadge").value = c.badge;
+          document.getElementById("ocCourseAccent").value = c.accent || "#00e5ff";
+          document.getElementById("ocCourseSort").value = c.sortOrder || 10;
+          document.getElementById("ocCourseTitle").value = c.title;
+          document.getElementById("ocCourseDesc").value = c.desc || "";
+          document.getElementById("ocCoursePub").checked = Boolean(c.published);
+          const wrap = document.getElementById("ocLessonsEditor");
+          wrap.innerHTML = "";
+          (c.lessons && c.lessons.length ? c.lessons : [null]).forEach((ls) => addLessonRow(ls));
+          showMsg("تم تحميل الكورس للتعديل — عدّل واضغط حفظ ونشر.", false);
+          return;
+        }
+        const pubBtn = e.target.closest(".oc-pub-c");
+        if (pubBtn) {
+          await apiCall("/owner/academy/courses", "POST", { action: "toggle_publish", id: pubBtn.dataset.id, published: pubBtn.dataset.pub === "1" });
+          await Promise.all([refreshOwnerData(), loadPublicCourses()]);
+          return;
+        }
+        const delBtn = e.target.closest(".oc-del-c");
+        if (delBtn && confirm("حذف هذا الكورس نهائياً من قاعدة البيانات؟")) {
+          await apiCall("/owner/academy/courses", "POST", { action: "delete", id: delBtn.dataset.id });
+          await Promise.all([refreshOwnerData(), loadPublicCourses()]);
+        }
+      });
+
+      async function saveFree(extra) {
+        const enabled = document.getElementById("ocFreeEnabled").checked;
+        const untilStr = document.getElementById("ocFreeUntil").value;
+        const payload = Object.assign({ enabled, hidePlanPaywalls: true }, extra || {});
+        if (!extra && untilStr) payload.expiresAt = Date.parse(untilStr + "T23:59:59Z");
+        if (!extra && !untilStr) payload.unlimited = true;
+        const r = await apiCall("/owner/free-mode", "POST", payload);
+        if (r && r.ok) { showMsg(r.summaryAr || "تم تحديث الوضع المجاني.", false); await refreshOwnerData(); }
+        else showMsg(r?.error || "فشل الحفظ", true);
+      }
+      document.getElementById("ocSaveFreeBtn")?.addEventListener("click", () => saveFree(null));
+      document.getElementById("ocFreeUnlimitedBtn")?.addEventListener("click", () => { document.getElementById("ocFreeEnabled").checked = true; saveFree({ enabled: true, unlimited: true }); });
+      document.getElementById("ocFree7dBtn")?.addEventListener("click", () => { document.getElementById("ocFreeEnabled").checked = true; saveFree({ enabled: true, durationDays: 7 }); });
+      document.getElementById("ocFree30dBtn")?.addEventListener("click", () => { document.getElementById("ocFreeEnabled").checked = true; saveFree({ enabled: true, durationDays: 30 }); });
+
+      document.getElementById("ocSavePromoBtn")?.addEventListener("click", async () => {
+        const code = document.getElementById("ocPromoCode").value.trim().toUpperCase();
+        if (code.length < 3) { showMsg("الكود يجب أن يكون 3 أحرف على الأقل.", true); return; }
+        const vf = document.getElementById("ocPromoFrom").value;
+        const vu = document.getElementById("ocPromoUntil").value;
+        const r = await apiCall("/owner/promos", "POST", {
+          action: "create",
+          code,
+          discountPercent: Number(document.getElementById("ocPromoPct").value || 100),
+          targetPlan: document.getElementById("ocPromoPlan").value,
+          grantDays: Number(document.getElementById("ocPromoDays").value || 30),
+          validFrom: vf ? Date.parse(vf + "T00:00:00Z") : 0,
+          validUntil: vu ? Date.parse(vu + "T23:59:59Z") : 0,
+          maxUses: Number(document.getElementById("ocPromoMax").value || 0),
+        });
+        if (r && r.ok) {
+          document.getElementById("ocPromoCode").value = "";
+          showMsg(r.summaryAr || "تم حفظ كود الخصم.", false);
+          await refreshOwnerData();
+        } else showMsg(r?.error || "فشل حفظ الكود", true);
+      });
+
+      document.getElementById("ocPromosList")?.addEventListener("click", async (e) => {
+        const b = e.target.closest(".oc-del-p");
+        if (!b) return;
+        await apiCall("/owner/promos", "POST", { action: "delete", code: b.dataset.code });
+        await refreshOwnerData();
+      });
+
+      document.getElementById("ocAddTrustBtn")?.addEventListener("click", async () => {
+        const val = document.getElementById("ocTrustVal").value.trim();
+        if (!val) return;
+        const r = await apiCall("/owner/trust", "POST", {
+          action: "add",
+          entryType: document.getElementById("ocTrustType").value,
+          value: val,
+          note: document.getElementById("ocTrustNote").value.trim(),
+        });
+        if (r && r.ok) {
+          document.getElementById("ocTrustVal").value = "";
+          document.getElementById("ocTrustNote").value = "";
+          showMsg("تمت الإضافة لقاعدة الثقة السحابية بنجاح.", false);
+          await refreshOwnerData();
+        } else showMsg(r?.error || "فشلت الإضافة", true);
+      });
+
+      document.getElementById("ocTrustList")?.addEventListener("click", async (e) => {
+        const b = e.target.closest(".oc-del-t");
+        if (!b) return;
+        await apiCall("/owner/trust", "POST", { action: "remove", entryType: b.dataset.type, value: b.dataset.val });
+        await refreshOwnerData();
+      });
+
+      loadPublicCourses();
+      setTimeout(checkOwnerUi, 1200);
+    })();
+  </script>
 </body>
 </html>

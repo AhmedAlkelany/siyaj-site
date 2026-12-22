@@ -1,29 +1,29 @@
 {
-    "appName":  "Siyaj Cybersecurity Suite",
-    "packageName":  "com.siyaj.security",
-    "versionName":  "2.4.1",
-    "versionCode":  16,
-    "minSupportedCode":  1,
-    "releaseDate":  "2026-12-16",
-    "sizeMb":  "71.51 MB",
-    "minAndroid":  "Android 8.0+",
-    "sha256":  "0161126d8de6a62c5611a7dc71218a5f3af35bf0718cc2f272a6a4130c97c58a",
-    "downloadUrl":  "https://play.google.com/apps/testing/com.siyaj.security",
-    "releaseUrl":  "https://play.google.com/apps/testing/com.siyaj.security",
-    "playUrl":  "https://play.google.com/apps/testing/com.siyaj.security",
-    "groupPlayUrl":  "https://groups.google.com/g/siyaj-testers",
-    "changelogEn":  [
-                        "Anti-Stalkerware Auditor: detect hidden apps \u0026 risky background permissions with 1-tap uninstall",
-                        "Wi-Fi Evil Twin \u0026 MITM Radar: detect spoofed APs, rogue Root CAs, SSL \u0026 DNS tampering",
-                        "Zero-Knowledge AES-256 Vault: local biometric hardware keystore for IDs, passwords \u0026 recovery codes",
-                        "Upgraded Personal SIEM: Cyber Kill Chain tagging, auto card/OTP masking \u0026 fewer false positives",
-                        "VIP \u0026 PRO status badges added next to user name \u0026 Siyaj ID"
-                    ],
-    "changelogAr":  [
-                        "كاشف تطبيقات التجسس الخفية (Anti-Stalkerware): رصد التطبيقات المخفية وصلاحيات الخلفية وإزالتها فوراً",
-                        "رادار Wi-Fi وMITM: كشف الشبكات الوهمية وشهادات SSL المزوّرة واختطاف DNS",
-                        "خزنة Zero-Knowledge بالبصمة: تشفير محلي AES-256 للبطاقة وكلمات المرور وأكواد الاسترداد",
-                        "ترقية مركز SIEM: تصنيف Cyber Kill Chain وإخفاء أرقام الكروت والـ OTP تلقائياً وتقليل الإنذارات الكاذبة",
-                        "إضافة شارة VIP وPRO بجانب الاسم ومعرّف سياج"
-                    ]
+  "appName": "Siyaj Cybersecurity Suite",
+  "packageName": "com.siyaj.security",
+  "versionName": "2.4.2",
+  "versionCode": 17,
+  "minSupportedCode": 1,
+  "releaseDate": "2026-12-22",
+  "sizeMb": "71.92 MB",
+  "minAndroid": "Android 8.0+",
+  "sha256": "a57b1a9c5bef5fc961b2c8fc02c2096f5aaaf79dd10aeb137bb5b5f4af4d1cde",
+  "downloadUrl": "https://play.google.com/apps/testing/com.siyaj.security",
+  "releaseUrl": "https://play.google.com/apps/testing/com.siyaj.security",
+  "playUrl": "https://play.google.com/apps/testing/com.siyaj.security",
+  "groupPlayUrl": "https://groups.google.com/g/siyaj-testers",
+  "changelogEn": [
+    "Upgraded Zero-Click Smishing & Remote-Access Shield: detects AnyDesk/TeamViewer scams and eliminates false alerts on verified official bank SMS links",
+    "Live Attack-Surface Score (0-100): device security audit inside Shields Hub with one-tap Android security fixes",
+    "Enhanced AI/Deepfake & Scam Call Detector: Arabic normalization, voice-cloning cues & 1-tap scam reporting to Siyaj Caller ID",
+    "Persistent Breach Radar: local storage for monitored accounts, live status badges & Scan All support",
+    "General security hardening, performance & stability improvements"
+  ],
+  "changelogAr": [
+    "ترقية درع الرسائل والتحكم عن بُعد: رصد محاولات AnyDesk/TeamViewer وتقليل الإنذارات الكاذبة لروابط البنوك الرسمية",
+    "مؤشر سطح الهجوم الحي (0-100): فحص أمان الجهاز وإعدادات الحماية داخل شاشة الدروع مع أزرار إصلاح فورية",
+    "تطوير كاشف مكالمات النصب وAI/Deepfake: تطبيع النص العربي ورصد استنساخ الصوت وزر تبليغ فوري لقاعدة سياج",
+    "رادار تسريب البيانات الدائم: حفظ الحسابات المراقَبة محلياً مع شارات الحالة الحية وميزة فحص الكل دفعة واحدة",
+    "تحسينات شاملة للأمان والأداء والاستقرار"
+  ]
 }

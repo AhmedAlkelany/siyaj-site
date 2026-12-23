@@ -1,123 +1,142 @@
 param(
-  [string]$VersionName = "",
-  [int]$VersionCode = 0,
-  [string]$ApkPath = "C:\src\projects\siyaj\build\app\outputs\flutter-apk\siyaj-release.apk",
-  [string]$SiteRoot = "C:\src\projects\siyaj-site",
-  [string]$PubspecPath = "C:\src\projects\siyaj\pubspec.yaml",
-  [string]$CommitMessage = ""
+  [string[]]$ChangelogAr = @(),
+  [string[]]$ChangelogEn = @(),
+  [switch]$NoPush
 )
 
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = 'Stop'
+$pubDir    = 'E:\src\projects\siyaj'
+$siteDir   = 'E:\src\projects\siyaj-site'
+$pubspec   = Join-Path $pubDir  'pubspec.yaml'
+$aabPath   = Join-Path $pubDir  'build\app\outputs\bundle\release\app-release.aab'
+$verPath   = Join-Path $siteDir 'version.json'
+$idxPath   = Join-Path $siteDir 'index.html'
+$appJsPath = Join-Path $siteDir 'assets\app.js'
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
-if (-not (Test-Path -LiteralPath $ApkPath)) {
-  throw "APK not found at: $ApkPath"
-}
-
-# 1) Read current version from pubspec.yaml
-$pubText = ([System.IO.File]::ReadAllText($PubspecPath, [System.Text.Encoding]::UTF8)) -replace "`r`n", "`n"
-$currentVerLine = ($pubText -split "`n" | Where-Object { $_ -match "^version:\s*(.+)$" } | Select-Object -First 1)
-
-$parsedName = "2.2.2"
-$parsedCode = 8
-if ($currentVerLine -match "^version:\s*([^\s+]+)(?:\+(\d+))?") {
-  $parsedName = $matches[1]
-  if ($matches[2]) {
-    $parsedCode = [int]$matches[2]
-  } else {
-    $parsedCode = 1
+function Invoke-NativeStep {
+  param([string]$File, [string[]]$ArgsList)
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    & $File @ArgsList | Out-Host
+    return [int]$LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $prev
   }
 }
 
-$finalName = $parsedName
-if (-not [string]::IsNullOrWhiteSpace($VersionName)) { $finalName = $VersionName.Trim() }
-
-$finalCode = $parsedCode
-if ($VersionCode -gt 0) { $finalCode = $VersionCode }
-
-$targetPubVer = "$finalName+$finalCode"
-if ($currentVerLine -ne "version: $targetPubVer") {
-  $updatedPub = [regex]::Replace($pubText, "(?m)^version:\s*.*$", "version: $targetPubVer")
-  [System.IO.File]::WriteAllText($PubspecPath, $updatedPub, $utf8NoBom)
+foreach ($f in @($pubspec, $aabPath, $verPath)) {
+  if (-not (Test-Path -LiteralPath $f)) { throw ('Required file not found: ' + $f) }
 }
 
-# 2) Compute SHA-256 and file size
-$sha256 = (Get-FileHash -LiteralPath $ApkPath -Algorithm SHA256).Hash.ToLower()
-$sizeMb = "$([math]::Round(((Get-Item -LiteralPath $ApkPath).Length / 1MB), 1)) MB"
-$today = Get-Date -Format "yyyy-MM-dd"
+# 1) Read versionName + versionCode from pubspec.yaml
+$psText = [System.IO.File]::ReadAllText($pubspec, [System.Text.Encoding]::UTF8)
+$mVer   = [regex]::Match($psText, '(?m)^version:\s*(\d+\.\d+\.\d+)\+(\d+)\s*$')
+if (-not $mVer.Success) { throw 'Could not parse version: x.y.z+N in pubspec.yaml' }
+$verName = $mVer.Groups[1].Value
+$verCode = [int]$mVer.Groups[2].Value
 
-# 3) Load existing version.json metadata
-$vPath = Join-Path $SiteRoot "version.json"
-$existing = $null
-if (Test-Path -LiteralPath $vPath) {
-  $existing = [System.IO.File]::ReadAllText($vPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+# 2) Compute exact AAB size & SHA-256
+$aabInfo = Get-Item -LiteralPath $aabPath
+$sizeMb  = ([Math]::Round($aabInfo.Length / 1MB, 2).ToString('0.00', [System.Globalization.CultureInfo]::InvariantCulture) + ' MB')
+$sha256  = (Get-FileHash -LiteralPath $aabPath -Algorithm SHA256).Hash.ToLowerInvariant()
+$today   = Get-Date -Format 'yyyy-MM-dd'
+
+Write-Host ('Detected Siyaj release: v' + $verName + ' (build ' + $verCode + ') | ' + $sizeMb) -ForegroundColor Cyan
+
+# 3) Timestamped backup
+$bakDir = Join-Path $env:TEMP ('siyaj-site-sync-bak-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+New-Item -ItemType Directory -Path $bakDir -Force | Out-Null
+Copy-Item -LiteralPath $verPath -Destination (Join-Path $bakDir 'version.json') -Force
+if (Test-Path -LiteralPath $idxPath) {
+  Copy-Item -LiteralPath $idxPath -Destination (Join-Path $bakDir 'index.html') -Force
 }
 
-$appName = "Siyaj Cybersecurity Suite"
-$packageName = "com.siyaj.security"
-$minSupportedCode = 1
-$minAndroid = "Android 8.0+"
-$downloadUrl = "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest/download/siyaj-release.apk"
-$releaseUrl = "https://github.com/AhmedAlkelany/siyaj-releases/releases/latest"
-$changelogEn = @(
-  "Added Scan QR from Gallery Image with instant VirusTotal & Siyaj AI inspection",
-  "Instant 302 canary trap redirection after logging visitor intelligence",
-  "Full-screen Browser Guard block UI with Chrome return and clear override button",
-  "Siyaj Security VPN blocked domains log, deduplicated counter, and AI input expansion"
-)
-$changelogAr = @(
-  [regex]::Unescape('\u0625\u0636\u0627\u0641\u0629 \u0641\u062D\u0635 \u0631\u0645\u0632 QR \u0645\u0646 \u0635\u0648\u0631 \u0627\u0644\u0645\u0639\u0631\u0636 \u0645\u0639 \u0627\u0644\u062A\u062D\u0644\u064A\u0644 \u0627\u0644\u0623\u0645\u0646\u064A \u0627\u0644\u0641\u0648\u0631\u064A'),
-  [regex]::Unescape('\u062A\u0648\u062C\u064A\u0647 \u0645\u0628\u0627\u0634\u0631 \u0641\u0648\u0631\u064A \u0644\u0631\u0648\u0627\u0628\u0637 \u0627\u0644\u0637\u064F\u0639\u0645 \u0628\u0639\u062F \u062A\u0633\u062C\u064A\u0644 \u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u0632\u0627\u0626\u0631'),
-  [regex]::Unescape('\u0635\u0641\u062D\u0629 \u062D\u0638\u0631 \u0645\u062A\u0643\u0627\u0645\u0644\u0629 \u0644\u062D\u0627\u0631\u0633 \u0627\u0644\u0645\u062A\u0635\u0641\u062D\u0627\u062A \u0648\u0631\u062C\u0648\u0639 \u0645\u0628\u0627\u0634\u0631 \u0644\u0644\u0645\u062A\u0635\u0641\u062D'),
-  [regex]::Unescape('\u0633\u062C\u0644 \u0627\u0644\u0646\u0637\u0627\u0642\u0627\u062A \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629 \u0644\u0644\u0640 VPN \u0648\u062A\u0648\u0633\u0639 \u062E\u0627\u0646\u0629 \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0641\u064A \u0627\u0644\u0645\u0633\u0627\u0639\u062F')
-)
-
-if ($existing) {
-  if ($existing.appName) { $appName = $existing.appName }
-  if ($existing.packageName) { $packageName = $existing.packageName }
-  if ($existing.minSupportedCode) { $minSupportedCode = [int]$existing.minSupportedCode }
-  if ($existing.minAndroid) { $minAndroid = $existing.minAndroid }
-  if ($existing.downloadUrl) { $downloadUrl = $existing.downloadUrl }
-  if ($existing.releaseUrl) { $releaseUrl = $existing.releaseUrl }
-  if ($existing.changelogEn) { $changelogEn = @($existing.changelogEn) }
-  if ($existing.changelogAr) { $changelogAr = @($existing.changelogAr) }
-}
-
-$obj = [ordered]@{
-  appName          = $appName
-  packageName      = $packageName
-  versionName      = $finalName
-  versionCode      = $finalCode
-  minSupportedCode = $minSupportedCode
+# 4) Merge & write updated version.json
+$cur = [System.IO.File]::ReadAllText($verPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+$outObj = [ordered]@{
+  appName          = $cur.appName
+  packageName      = $cur.packageName
+  versionName      = $verName
+  versionCode      = $verCode
+  minSupportedCode = [int]$cur.minSupportedCode
   releaseDate      = $today
   sizeMb           = $sizeMb
-  minAndroid       = $minAndroid
   sha256           = $sha256
-  downloadUrl      = $downloadUrl
-  releaseUrl       = $releaseUrl
-  changelogEn      = $changelogEn
-  changelogAr      = $changelogAr
+  minAndroid       = $cur.minAndroid
+  downloadUrl      = $cur.downloadUrl
+  releaseUrl       = $cur.releaseUrl
+  playUrl          = $cur.playUrl
+  groupPlayUrl     = $cur.groupPlayUrl
+  changelogEn      = $(if ($ChangelogEn.Count -gt 0) { $ChangelogEn } else { $cur.changelogEn })
+  changelogAr      = $(if ($ChangelogAr.Count -gt 0) { $ChangelogAr } else { $cur.changelogAr })
 }
+$jsonOut = $outObj | ConvertTo-Json -Depth 5
+[System.IO.File]::WriteAllText($verPath, $jsonOut, $utf8NoBom)
 
-[System.IO.File]::WriteAllText($vPath, ($obj | ConvertTo-Json -Depth 5), $utf8NoBom)
-
-# 4) Commit and push to siyaj-site
-Push-Location $SiteRoot
-try {
-  git add version.json
-  $pending = git status --porcelain version.json
-  if ($pending) {
-    $msg = "Sync release v$finalName+$finalCode ($sizeMb)"
-    if (-not [string]::IsNullOrWhiteSpace($CommitMessage)) { $msg = $CommitMessage }
-    git commit -m $msg
-    git push
-    Write-Host "`n=== [OK] Synced & Pushed version.json ===" -ForegroundColor Green
-  } else {
-    Write-Host "`n=== [OK] version.json already up to date ===" -ForegroundColor Yellow
+# 5) Sync JSON-LD softwareVersion in index.html if uniquely matched
+if (Test-Path -LiteralPath $idxPath) {
+  $idxText = [System.IO.File]::ReadAllText($idxPath, [System.Text.Encoding]::UTF8)
+  $mSw = [regex]::Matches($idxText, '"softwareVersion"\s*:\s*"\d+\.\d+\.\d+"')
+  if ($mSw.Count -eq 1) {
+    $idxText = $idxText.Remove($mSw[0].Index, $mSw[0].Length).Insert($mSw[0].Index, ('"softwareVersion": "' + $verName + '"'))
+    [System.IO.File]::WriteAllText($idxPath, $idxText, $utf8NoBom)
+    Write-Host ('  [PASS] Synced index.html softwareVersion -> ' + $verName) -ForegroundColor Green
   }
-  Write-Host "Version : $finalName+$finalCode"
-  Write-Host "Size    : $sizeMb"
-  Write-Host "SHA-256 : $sha256"
-} finally {
-  Pop-Location
 }
+
+# 6) Automated Validation
+$chk = [System.IO.File]::ReadAllText($verPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
+if ($chk.versionName -ne $verName -or [int]$chk.versionCode -ne $verCode) {
+  throw 'version.json validation failed!'
+}
+Write-Host '  [PASS] version.json validated.' -ForegroundColor Green
+
+if (Test-Path -LiteralPath $appJsPath) {
+  $rcJs = Invoke-NativeStep -File 'node' -ArgsList @('--check', $appJsPath)
+  if ($rcJs -ne 0) { throw 'assets/app.js syntax check failed!' }
+  Write-Host '  [PASS] assets/app.js node --check: 0 errors.' -ForegroundColor Green
+}
+
+if ($NoPush) {
+  Write-Host '[DONE] Local sync completed (-NoPush enabled).' -ForegroundColor Yellow
+  exit 0
+}
+
+# 7) Git commit & push (triggers Vercel deploy)
+Push-Location $siteDir
+try {
+  $rcAdd = Invoke-NativeStep -File 'git' -ArgsList @('add', 'version.json', 'index.html')
+  if ($rcAdd -ne 0) { throw 'git add failed!' }
+
+  $prev = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  $diff = (& git status --porcelain 2>&1 | Out-String).Trim()
+  $ErrorActionPreference = $prev
+
+  if ($diff) {
+    $msg = ('chore(release): sync Siyaj v' + $verName + ' (build ' + $verCode + ')')
+    $rcCom = Invoke-NativeStep -File 'git' -ArgsList @('commit', '-m', $msg)
+    if ($rcCom -ne 0) { throw 'git commit failed!' }
+  }
+
+  $rcPush = Invoke-NativeStep -File 'git' -ArgsList @('push', 'origin', 'HEAD')
+  if ($rcPush -ne 0) { throw 'git push failed!' }
+  Write-Host '  [PASS] Pushed to GitHub -> verifying Vercel live edge...' -ForegroundColor Cyan
+} finally { Pop-Location }
+
+# 8) Poll live www.siyaj.cloud/version.json
+for ($i = 1; $i -le 6; $i++) {
+  Start-Sleep -Seconds 10
+  try {
+    $ts   = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
+    $live = Invoke-RestMethod -Uri ('https://www.siyaj.cloud/version.json?t=' + $ts) -TimeoutSec 10
+    Write-Host ('  [Live ' + $i + '/6] v' + $live.versionName + ' (build ' + $live.versionCode + ')') -ForegroundColor DarkCyan
+    if ($live.versionName -eq $verName -and [int]$live.versionCode -eq $verCode) {
+      Write-Host ('`n=== [LIVE VERIFIED] www.siyaj.cloud is now on v' + $verName + ' (build ' + $verCode + ') ===') -ForegroundColor Green
+      exit 0
+    }
+  } catch {}
+}
+Write-Host '`n=== [PUSHED OK] GitHub updated; Vercel edge may take ~30s more. ===' -ForegroundColor Yellow

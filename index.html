@@ -52,8 +52,8 @@
       {
         "@type": "WebSite",
         "@id": "https://www.siyaj.cloud/#website",
-        "name": "سياج للأمن السيبراني",
-        "alternateName": ["Siyaj", "Siyaj Security", "سياج", "Siyaj Cybersecurity Suite"],
+        "name": "سياج للأمن السيبراني | Siyaj Cybersecurity Suite",
+        "alternateName": ["Siyaj", "Siyaj Security", "سياج", "تطبيق سياج للأمن السيبراني", "Siyaj Cybersecurity Suite"],
         "url": "https://www.siyaj.cloud/",
         "inLanguage": ["ar", "en"],
         "publisher": { "@id": "https://www.siyaj.cloud/#organization" }
@@ -61,9 +61,21 @@
       {
         "@type": "Organization",
         "@id": "https://www.siyaj.cloud/#organization",
-        "name": "سياج | Siyaj",
+        "name": "سياج للأمن السيبراني | Siyaj Cybersecurity Suite",
+        "alternateName": ["Siyaj", "سياج", "Siyaj Security"],
+        "description": "Independent Arabic & English cybersecurity suite and Android security app (com.siyaj.security) on Google Play for real-time anti-phishing, smishing defense, AI/Deepfake scam call detection, Wi-Fi MITM radar, Zero-Knowledge Vault, WireGuard VPN, and interactive SOC Academy.",
+        "disambiguatingDescription": "Official cybersecurity platform at www.siyaj.cloud (support@siyaj.cloud, Google Play com.siyaj.security). Not affiliated with Siag Chemicals Egypt, Siag Stores, Siyaj.Hijab, siyaj.net, ceyaj.sa, or support@siyaj.com.",
         "url": "https://www.siyaj.cloud/",
         "email": "support@siyaj.cloud",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@siyaj.cloud",
+            "availableLanguage": ["Arabic", "English"],
+            "url": "https://www.siyaj.cloud/"
+          }
+        ],
         "logo": {
           "@type": "ImageObject",
           "url": "https://www.siyaj.cloud/assets/logo.png",
@@ -79,19 +91,36 @@
           "url": "https://ahmed.siyaj.cloud"
         },
         "sameAs": [
-          "https://github.com/AhmedAlkelany/siyaj-releases",
           "https://play.google.com/store/apps/details?id=com.siyaj.security",
-          "https://groups.google.com/g/siyaj-testers"
+          "https://play.google.com/apps/testing/com.siyaj.security",
+          "https://groups.google.com/g/siyaj-testers",
+          "https://github.com/AhmedAlkelany/siyaj-releases"
         ]
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Siyaj Cybersecurity Suite — سياج",
+        "@id": "https://www.siyaj.cloud/#app",
+        "name": "سياج للأمن السيبراني — Siyaj Cybersecurity Suite",
+        "alternateName": ["Siyaj App", "تطبيق سياج"],
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Android 8.0+, Web",
         "softwareVersion": "2.4.2",
         "url": "https://www.siyaj.cloud/",
+        "installUrl": "https://play.google.com/store/apps/details?id=com.siyaj.security",
         "downloadUrl": "https://play.google.com/apps/testing/com.siyaj.security",
+        "publisher": { "@id": "https://www.siyaj.cloud/#organization" },
+        "description": "Android cybersecurity app on Google Play featuring Zero-Click Smishing & Remote-Access Shield, Live Attack-Surface Score (0-100), AI/Deepfake Scam Call Detector & Global Caller ID, Persistent Breach Radar, Anti-Stalkerware Auditor, Wi-Fi Evil Twin & MITM Radar, Zero-Knowledge AES-256 Vault, WireGuard VPN, and Siyaj Interactive SOC Academy.",
+        "featureList": [
+          "Zero-Click Smishing & Remote-Access Shield (AnyDesk/TeamViewer scam detection with zero false alerts on official bank SMS links)",
+          "Live Attack-Surface Score (0-100) with one-tap Android security fixes",
+          "AI/Deepfake & Scam Call Detector with Global Caller ID and 1-tap community reporting",
+          "Persistent Breach Radar with k-Anonymity password checks and Scan All monitoring",
+          "Anti-Stalkerware & Hidden App Auditor with 1-tap uninstall",
+          "Wi-Fi Evil Twin & MITM Radar (rogue Root CA, SSL & DNS hijack detection)",
+          "Zero-Knowledge Biometric AES-256-GCM Vault with 30s clipboard auto-wipe",
+          "Hybrid WireGuard VPN, Encrypted DNS, Cloud Safe View Sandbox & Siyaj AI Assistant",
+          "Interactive Siyaj Cybersecurity Academy (SOC & OWASP Live Labs)"
+        ],
         "image": "https://www.siyaj.cloud/assets/og-cover.png",
         "screenshot": [
           "https://www.siyaj.cloud/assets/screenshots/shot-1.png",
@@ -115,18 +144,26 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "ما هي منصة سياج للأمن السيبراني (siyaj.cloud)؟",
+        "name": "ما هي منصة وتطبيق سياج للأمن السيبراني (siyaj.cloud)؟",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "منصة سياج (www.siyaj.cloud) هي منظومة أمن سيبراني عامة ومستقلة تضم تطبيق أندرويد (com.siyaj.security) للحماية من الروابط والملفات الخبيثة مع WireGuard VPN ومساعد سياج AI، بالإضافة إلى بوابة فحص ويب وأكاديمية سياج التفاعلية لمعامل SOC واختبار الاختراق."
+          "text": "سياج للأمن السيبراني (www.siyaj.cloud) هو تطبيق أندرويد ومنصة حماية عربية مستقلة على Google Play (com.siyaj.security) تقدم درع كشف روابط الاحتيال والتحكم عن بُعد، مؤشر سطح الهجوم الحي (0-100)، كاشف مكالمات النصب وAI/Deepfake، رادار تسريب البيانات، كاشف التجسس الخفي، رادار Wi-Fi وMITM، خزنة AES-256، WireGuard VPN، وأكاديمية سياج التفاعلية. المنصة مستقلة تماماً ولا تتبع شركات الكيماويات أو المتاجر المنزلية (Siag) أو siyaj.net."
         }
       },
       {
         "@type": "Question",
-        "name": "What is Siyaj Cybersecurity Suite (www.siyaj.cloud)?",
+        "name": "ما هو البريد الرسمي للدعم الفني وكيف أحمّل تطبيق سياج من Google Play؟",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Siyaj (www.siyaj.cloud) is an independent public cybersecurity platform offering the Siyaj Android security app (anti-phishing, APK/file malware scanner, encrypted DNS & WireGuard VPN, Siyaj AI assistant), a cloud web portal, and the Siyaj Live SOC & OWASP Pentest Academy."
+          "text": "البريد الإلكتروني الرسمي والوحيد للدعم الفني والأمني لمنصة وتطبيق سياج هو support@siyaj.cloud، ويمكن تحميل التطبيق رسمياً عبر Google Play بمعرّف الحزمة com.siyaj.security أو عبر الموقع الرسمي https://www.siyaj.cloud/."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is Siyaj Cybersecurity Suite (www.siyaj.cloud) and its official support email?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Siyaj Cybersecurity Suite (www.siyaj.cloud) is an independent Android security app on Google Play (com.siyaj.security) providing Smishing & Remote-Access defense, Live Attack-Surface Scoring, AI/Deepfake scam call analysis, Persistent Breach Radar, Anti-Stalkerware auditing, Wi-Fi MITM radar, Zero-Knowledge AES-256 Vault, WireGuard VPN, and the Siyaj Interactive SOC Academy. Its only official support email is support@siyaj.cloud."
         }
       }
     ]
